@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-Throughput PII Masking · Azamat Ryskulbekov</title>
+<meta name="description" content="Production ML research on multilingual sensitive-information detection: hybrid detection, risk-aware routing, selective LLM inference and inference performance engineering.">
+<meta name="author" content="Azamat Ryskulbekov">
+<link rel="canonical" href="https://llmaza.github.io/research/pii-masking/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="High-Throughput PII Masking">
+<meta property="og:description" content="Production ML research on multilingual sensitive-information detection: hybrid detection, risk-aware routing, selective LLM inference and inference performance engineering.">
+<meta property="og:url" content="https://llmaza.github.io/research/pii-masking/">
+<meta property="og:image" content="https://llmaza.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css?v=5">
+<script>
+  // apply a saved theme choice before first paint (no flash); otherwise the system setting is used
+  try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../../site.js?v=5" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="../../">Azamat Ryskulbekov</a>
+    <nav aria-label="Sections">
+      <a href="../../#about">About</a>
+      <a href="../../#research">Research</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#talks">Talks &amp; Achievements</a>
+      <a href="../../cv.pdf" data-cv hidden>CV</a>
+      <a href="https://github.com/llmaza">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap article">
+<p class="crumb"><a href="../../#research">All research</a></p>
+<article>
+<p class="tag">Production ML research · Freedom AI Labs</p>
+<h1>High-Throughput PII Masking</h1>
+<p class="summary">Masking sensitive information in multilingual text at production scale, with privacy-critical recall as the primary objective and latency and cost as hard constraints.</p>
+
+<ul class="facts">
+  <li><b>Status</b>Production system</li>
+  <li><b>Role</b>Research through production ownership</li>
+  <li><b>Code</b>Proprietary implementation</li>
+</ul>
+
+<div class="callout"><p><strong>Disclosure scope.</strong> This page describes the problem, approach and methodology at a non-confidential level. The implementation, data, architecture specifics and quantitative results are proprietary to Freedom AI Labs and are not published here. Parts of this work were presented publicly in a technical talk on accelerating PII masking at AI Dev Day 2026.</p></div>
+
+<h2>Research problem</h2>
+<p>Large language models are strong sensitive-information detectors: they handle context, rare entity types and unusual phrasing. But running an LLM on every request is computationally expensive and adds latency that a high-volume service cannot afford. Purely lightweight detectors are fast but miss exactly the long-tail, context-dependent entities that matter most for privacy.</p>
+<p>The research question is how to keep <strong>privacy-sensitive recall high</strong>, so that critical entities do not leak, while serving traffic at <strong>production throughput and tail latency</strong>.</p>
+
+<h2>Approach</h2>
+<figure class="diagram">
+  <div class="scroll">
+  <svg viewBox="0 0 760 350" role="img" aria-labelledby="pii-dg-t">
+    <title id="pii-dg-t">Conceptual architecture: input text goes to deterministic and neural detectors, a risk-aware router sends only uncertain or high-risk cases to selective LLM inference, and all spans are merged for masking.</title>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect class="dg-box" x="10" y="120" width="130" height="64" rx="6"/>
+    <text class="dg-t" x="24" y="146">Input text</text><text class="dg-s" x="24" y="166">multilingual,</text><text class="dg-s" x="24" y="180">code-switched</text>
+
+    <rect class="dg-box" x="180" y="56" width="170" height="64" rx="6"/>
+    <text class="dg-t" x="194" y="82">Deterministic rules</text><text class="dg-s" x="194" y="102">patterns · validators</text>
+    <rect class="dg-box" x="180" y="184" width="170" height="64" rx="6"/>
+    <text class="dg-t" x="194" y="210">Neural detector</text><text class="dg-s" x="194" y="230">lightweight NER</text>
+
+    <rect class="dg-hi" x="390" y="120" width="140" height="64" rx="6"/>
+    <text class="dg-t" x="404" y="146">Risk-aware router</text><text class="dg-s" x="404" y="166">confidence · risk</text>
+
+    <rect class="dg-box" x="570" y="36" width="180" height="64" rx="6"/>
+    <text class="dg-t" x="584" y="62">Selective LLM inference</text><text class="dg-s" x="584" y="82">only uncertain cases</text>
+    <rect class="dg-box" x="570" y="204" width="180" height="64" rx="6"/>
+    <text class="dg-t" x="584" y="230">Masking</text><text class="dg-s" x="584" y="250">merged spans → output</text>
+
+    <path class="dg-line" d="M140 140 L180 96" marker-end="url(#ah)"/>
+    <path class="dg-line" d="M140 164 L180 208" marker-end="url(#ah)"/>
+    <path class="dg-line" d="M350 88 L390 136" marker-end="url(#ah)"/>
+    <path class="dg-line" d="M350 216 L390 168" marker-end="url(#ah)"/>
+    <path class="dg-line" d="M530 136 L570 76" marker-end="url(#ah)"/>
+    <text class="dg-s" x="476" y="96">uncertain /</text><text class="dg-s" x="476" y="110">high-risk</text>
+    <path class="dg-line" d="M530 168 L570 228" marker-end="url(#ah)"/>
+    <text class="dg-s" x="524" y="212">confident</text>
+    <path class="dg-line" d="M660 100 L660 204" marker-end="url(#ah)"/>
+
+    <rect class="dg-box" x="180" y="290" width="570" height="48" rx="6" style="stroke-dasharray:4 4"/>
+    <text class="dg-t" x="194" y="312">Offline loop</text><text class="dg-s" x="194" y="328">synthetic data · recall-oriented evaluation · leakage tests · GPU/CPU profiling</text>
+  </svg>
+  </div>
+  <figcaption><span class="label">Conceptual illustration.</span> A simplified view of the design pattern; it does not show the proprietary implementation.</figcaption>
+</figure>
+<ul>
+  <li><strong>Hybrid deterministic and neural detection.</strong> Rules and validators catch structured identifiers precisely; a lightweight neural detector covers names, addresses and context-dependent entities.</li>
+  <li><strong>Risk-aware routing and selective LLM inference.</strong> Most inputs are resolved by the fast path. Only uncertain or high-risk cases are escalated to an LLM, so its cost is paid where it changes the privacy outcome.</li>
+  <li><strong>Multilingual and code-switched text.</strong> Real inputs mix languages within a sentence; detection and evaluation are designed for that rather than for one language at a time.</li>
+  <li><strong>Synthetic data generation</strong> to cover rare entity types and code-switched patterns that are scarce in natural data, without using sensitive data for development.</li>
+  <li><strong>Performance engineering.</strong> GPU inference optimization for the neural and LLM components; CPU profiling and concurrency tuning for the request path, where pre- and post-processing can dominate once models are fast.</li>
+</ul>
+
+<h2>Trade-offs studied</h2>
+<div class="tradeoffs">
+  <div><h3>Privacy recall vs. false positives</h3><p>A missed entity is a privacy incident; an over-masked token costs downstream usefulness. Thresholds are set recall-first, with false positives measured rather than ignored.</p></div>
+  <div><h3>Model quality vs. latency</h3><p>Larger detectors find more of the long tail but slow every request. The design question is where extra model capacity actually changes outcomes.</p></div>
+  <div><h3>Lightweight detection vs. LLM fallback</h3><p>Routing more traffic to the LLM raises recall on hard cases and raises cost and latency for everyone. The router's operating point is an explicit, measured choice.</p></div>
+  <div><h3>Throughput vs. tail latency</h3><p>Batching and concurrency raise throughput but can inflate p99 latency. Capacity is evaluated at a tail-latency target, not at peak throughput alone.</p></div>
+</div>
+
+<h2>Evaluation methodology</h2>
+<ul>
+  <li><strong>Recall-oriented metrics</strong> per entity type, with emphasis on rare and high-risk entities rather than aggregate F1.</li>
+  <li><strong>Critical-leakage testing:</strong> targeted test sets of entities that must never pass through unmasked.</li>
+  <li><strong>Multilingual and code-switched evaluation</strong> sets, reported separately.</li>
+  <li><strong>Load testing</strong> with throughput reported together with tail latency. Benchmark configurations are stated explicitly; component-level benchmarks (for example, with an LLM stage stubbed out) are not reported as end-to-end production throughput.</li>
+</ul>
+
+<h2>My role</h2>
+<p>Ownership from research to production: problem framing, data generation, model and routing experiments, evaluation design, inference and service optimization, and deployment.</p>
+</article>
+</main>
+
+<footer class="wrap">
+  <p>Azamat Ryskulbekov · <a href="https://github.com/llmaza">GitHub</a> · <a href="https://www.linkedin.com/in/azamat-ryskulbekov/">LinkedIn</a></p>
+  <p class="muted">Static site, no tracking. Last updated December 2026.</p>
+</footer>
+</body>
+</html>

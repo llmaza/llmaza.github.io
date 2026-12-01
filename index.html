@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Azamat Ryskulbekov · ML Engineer</title>
-<meta name="description" content="Azamat Ryskulbekov, ML Engineer in Almaty working on privacy-preserving ML, efficient inference, experimental research and agent evaluation.">
+<meta name="description" content="Azamat Ryskulbekov, ML Engineer in Almaty working on privacy-preserving ML, efficient inference, conversational AI and experimental research.">
 <meta name="author" content="Azamat Ryskulbekov">
 <link rel="canonical" href="https://llmaza.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Azamat Ryskulbekov · ML Engineer">
-<meta property="og:description" content="Building reliable, efficient and privacy-preserving AI systems. Research: RepoShield, privacy-preserving codebases for AI agent training.">
+<meta property="og:description" content="Building reliable, efficient and privacy-preserving AI systems. Research: RepoShield, PII masking at scale, multimodal end-of-turn detection.">
 <meta property="og:url" content="https://llmaza.github.io/">
 <meta property="og:image" content="https://llmaza.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 <script>
   // apply a saved theme choice before first paint (no flash); otherwise the system setting is used
   try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
+<script src="site.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +33,7 @@
       <a href="#research">Research</a>
       <a href="#experience">Experience</a>
       <a href="#talks">Talks &amp; Achievements</a>
-      <!-- CV: add <a href="cv.pdf">CV</a> once an approved PDF is in the repo -->
+      <a href="cv.pdf" data-cv hidden>CV</a>
       <a href="https://github.com/llmaza">GitHub</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme">
@@ -41,22 +42,6 @@
     </button>
   </div>
 </header>
-<script>
-  (function () {
-    var btn = document.querySelector(".theme-toggle"), root = document.documentElement;
-    var mq = window.matchMedia("(prefers-color-scheme: dark)");
-    function isDark() { return root.dataset.theme ? root.dataset.theme === "dark" : mq.matches; }
-    function sync() { btn.setAttribute("aria-pressed", String(isDark())); }
-    btn.addEventListener("click", function () {
-      var next = isDark() ? "light" : "dark";
-      root.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) {}
-      sync();
-    });
-    if (mq.addEventListener) mq.addEventListener("change", sync);
-    sync();
-  })();
-</script>
 
 <main id="main">
 
@@ -69,132 +54,119 @@
       <span>Almaty, Kazakhstan</span>
       <a href="https://github.com/llmaza">GitHub</a>
       <a href="https://www.linkedin.com/in/azamat-ryskulbekov/">LinkedIn</a>
+      <a href="cv.pdf" data-cv hidden>CV (PDF)</a>
     </p>
   </div>
   <img class="portrait" src="assets/portrait.jpg" alt="Azamat Ryskulbekov speaking at a conference" width="200" height="200">
 </section>
 
 <section id="research" class="wrap block">
-  <h2 class="section">Research &amp; projects</h2>
+  <h2 class="section">Research</h2>
 
   <article class="feature">
     <p class="tag">Independent research · December 2026 · not peer-reviewed</p>
-    <h3><a href="https://github.com/llmaza/reposhield">RepoShield</a>: Privacy-Preserving Codebases for AI Agent Training</h3>
+    <h3><a href="research/reposhield/">RepoShield</a>: Privacy-Preserving Codebases for AI Agent Training</h3>
     <p class="question"><span>Question.</span> Can software repositories be sanitized without destroying their usefulness as executable AI training environments?</p>
 
     <ul class="stats" aria-label="Headline results on the fresh blind split">
       <li><b>9/444</b><span>critical entities leaked on fresh blind split E (2.0%)</span></li>
       <li><b>18×</b><span>fewer leaks than a combined standard-tool baseline (162/444)</span></li>
-      <li><b>4/4</b><span>coding-task rewards preserved, run locally through the HUD SDK</span></li>
+      <li><b>4/4</b><span>coding-task rewards preserved, validated with scripted solutions via the HUD SDK</span></li>
       <li><b>0</b><span>new failures in the 1,812-test upstream django-oscar suite</span></li>
     </ul>
 
-    <figure class="chart">
-      <figcaption>
-        <strong>Privacy vs. executable utility on blind split E.</strong> Left: critical entities (secrets and direct identifiers) leaked anywhere in the tree, git history or report, out of 444. Right: synthetic company tests still passing, out of 22.
-      </figcaption>
-      <table>
-        <thead>
-          <tr><th scope="col">Method</th><th scope="col">Critical entities leaked <span class="unit">(lower is better)</span></th><th scope="col">Company tests passing <span class="unit">(higher is better)</span></th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Regex + validators</th>
-            <td><span class="track"><span class="fill" style="--v:57.43%"></span></span><span class="val">255 · 57.4%</span></td>
-            <td><span class="track"><span class="fill" style="--v:81.82%"></span></span><span class="val">18/22</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Presidio + gitleaks + detect-secrets + GLiNER</th>
-            <td><span class="track"><span class="fill" style="--v:36.49%"></span></span><span class="val">162 · 36.5%</span></td>
-            <td><span class="track"><span class="fill" style="--v:0%"></span></span><span class="val">0/22</span></td>
-          </tr>
-          <tr>
-            <th scope="row">RepoShield detection + redaction</th>
-            <td><span class="track"><span class="fill" style="--v:1.58%"></span></span><span class="val">7 · 1.6%</span></td>
-            <td><span class="track"><span class="fill" style="--v:0%"></span></span><span class="val">0/22</span></td>
-          </tr>
-          <tr class="ours">
-            <th scope="row">RepoShield pseudonymization <span class="final">final</span></th>
-            <td><span class="track"><span class="fill" style="--v:2.03%"></span></span><span class="val">9 · 2.0%</span></td>
-            <td><span class="track"><span class="fill" style="--v:95.45%"></span></span><span class="val">21/22</span></td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="note">Coding-task rewards: pseudonymization 4/4, identical to the original repository on blind split E; redaction 0/4 (dev split). The one failing company test checks a hash over sensitive fields, which is not recomputed. Source: <a href="https://github.com/llmaza/reposhield/blob/main/research/REPORT.md">report</a>, <a href="https://github.com/llmaza/reposhield/tree/main/results">raw results</a>.</p>
-    </figure>
-
-    <div class="cols">
-      <div>
-        <h4>Approach</h4>
-        <ul>
-          <li>Hybrid detection across code, configs, data files, docs and issue exports: validated rules, encoding-aware decoding, GLiNER-PII candidates and an LLM adjudicator.</li>
-          <li>Repository-wide entity resolution that propagates each detected entity's variants everywhere.</li>
-          <li>Keyed, consistent, context-aware pseudonymization that preserves formats and checksums.</li>
-          <li>Git history rewriting of every blob, identity and message.</li>
-          <li>Independent evaluation: a leak scan over the tree and all git objects, company and upstream test suites, and fail-to-pass coding-task rewards.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Key finding</h4>
-        <p>With equivalent detection, blanket redaction destroyed executable utility: tests stopped collecting and 0/4 task rewards stayed valid. Consistent pseudonymization kept 21/22 tests and preserved all four task rewards exactly.</p>
-        <h4>Limitations</h4>
-        <p>The prototype misses its pre-registered 1% critical-leakage target on the fresh blind split and remains vulnerable to genuinely novel artifact formats (16% leakage inside them). Evaluation uses synthetic sensitive data, one upstream repository and four coding tasks. Downstream training utility was not measured.</p>
-      </div>
-    </div>
-
-    <details class="method">
-      <summary>Methodology and AI-assisted workflow</summary>
-      <p>The blind split was written by a separate LLM agent with no access to the method or results. The protocol was pre-registered, the code was hash-frozen, and the split was evaluated once. I defined the research question, constraints and acceptance criteria and reviewed the results. An AI coding agent did most of the implementation, ran the experiments and drafted the documentation. Every reported number was then re-traced to raw outputs in a dedicated <a href="https://github.com/llmaza/reposhield/blob/main/research/AUDIT.md">integrity audit</a>, which corrected several earlier claims. RepoShield uses the open-source HUD SDK and is not affiliated with HUD.</p>
-    </details>
+    <p class="lead-finding"><strong>Key finding.</strong> With equivalent detection, blanket redaction destroyed executable utility (0/22 company tests, 0/4 valid task rewards), while consistent, context-aware pseudonymization kept 21/22 tests and all four rewards.</p>
+    <p class="caveat">The 1% critical-leakage target, pre-registered for the development split and adopted in advance as the blind-split hypothesis, was not met (2.0%). Synthetic data, one upstream repository, four tasks; training utility not measured.</p>
 
     <p class="links">
-      <a href="https://github.com/llmaza/reposhield">Repository</a>
+      <a href="research/reposhield/">Case study</a>
+      <a href="https://github.com/llmaza/reposhield">GitHub</a>
       <a href="https://github.com/llmaza/reposhield/blob/main/research/REPORT.md">Research report</a>
-      <a href="https://github.com/llmaza/reposhield/tree/main/results">Experimental results</a>
-      <a href="https://github.com/llmaza/reposhield#reproducing-the-experiments">Reproduction</a>
     </p>
   </article>
 
-  <div class="projects">
+  <div class="projects two">
     <article>
-      <p class="tag">Production ML · Freedom AI Labs</p>
-      <h3>High-throughput PII masking</h3>
-      <p>Multilingual detection and masking of sensitive information. The system combines rules, neural models, learned routing and an LLM fallback, with privacy-sensitive evaluation focused on rare entities and multilingual data. I own the work from research to production, including GPU and CPU inference optimization.</p>
+      <p class="tag">Production ML research · Freedom AI Labs</p>
+      <h3><a href="research/pii-masking/">High-throughput PII masking</a></h3>
+      <p>Multilingual sensitive-information detection that keeps privacy-critical recall high without paying LLM latency on every request: hybrid deterministic and neural detection, risk-aware routing and selective LLM inference, with GPU and CPU performance engineering. Implementation proprietary.</p>
+      <a class="more" href="research/pii-masking/">Case study</a>
     </article>
     <article>
-      <p class="tag">Applied ML research · Freedom AI Labs · ongoing</p>
-      <h3>Smart Turn: multimodal end-of-turn detection</h3>
-      <p>Deciding when a speaker has finished, for conversational AI. Fuses acoustic and semantic signals, voice activity detection and streaming text understanding across languages. The research trades response latency against the risk of interrupting the user and compares model architectures experimentally.</p>
+      <p class="tag">Applied ML research · Freedom AI Labs <span class="status">ongoing</span></p>
+      <h3><a href="research/smart-turn/">Smart Turn: multimodal end-of-turn detection</a></h3>
+      <p>When should a voice agent start speaking? Fusing acoustic, voice-activity, streaming-ASR and semantic signals in a lightweight model that minimizes response latency under a strict false-interruption constraint, across languages and code-switched speech.</p>
+      <a class="more" href="research/smart-turn/">Case study</a>
+    </article>
+  </div>
+</section>
+
+<section id="oss" class="wrap block">
+  <h2 class="section">Open-source engineering</h2>
+  <div class="oss">
+    <article>
+      <h3><a href="https://github.com/llmaza/llm-speedkit">llm-speedkit</a></h3>
+      <p>A single-GPU LLM inference lab: throughput and latency sweeps, TTFT and decode-throughput benchmarks, PyTorch profiler traces, and KV-cache memory estimation for concurrency budgeting.</p>
     </article>
     <article>
-      <p class="tag">Agent evaluation infrastructure · Freedom AI Labs · in development</p>
-      <h3>Voice Arena</h3>
-      <p>Evaluation infrastructure for real-time voice agents: reproducible, task-oriented benchmarks; latency and reliability measurements; failure analysis; and comparisons of agent configurations and model choices.</p>
-    </article>
-    <article>
-      <p class="tag">Open source · inference</p>
-      <h3><a href="https://github.com/llmaza/llm-speedkit">llm-speedkit</a> and <a href="https://github.com/llmaza/ai-inference-bench">ai-inference-bench</a></h3>
-      <p>Personal single-GPU tools for LLM inference benchmarking (TTFT, decode throughput, KV-cache memory budgeting, profiling), and a workspace for comparing serving stacks (FastAPI, ONNX Runtime, Triton; TensorRT-LLM stages scoped) across BERT, RAG and small-LLM workloads.</p>
+      <h3><a href="https://github.com/llmaza/ai-inference-bench">ai-inference-bench</a></h3>
+      <p>A workspace for comparing serving stacks on one machine across BERT classification, RAG and small-LLM workloads: FastAPI, ONNX Runtime and Triton, with per-stage RAG instrumentation and TensorRT-LLM stages scoped.</p>
     </article>
   </div>
 </section>
 
 <section id="experience" class="wrap block">
   <h2 class="section">Experience</h2>
+
   <div class="role">
     <div class="role-head">
       <h3>ML Engineer, <span>Freedom AI Labs</span></h3>
-      <p class="when">June 2026 – present · Almaty</p>
+      <p class="when">June 2026 – present · Almaty, Kazakhstan</p>
     </div>
-    <ul>
-      <li>Privacy-preserving machine learning</li>
-      <li>Speech-to-speech conversational systems</li>
-      <li>Model inference optimization</li>
-      <li>Applied research and experimental design</li>
-      <li>Agent evaluation infrastructure</li>
-      <li>Technical project ownership</li>
+    <ul class="full">
+      <li>Privacy-preserving ML systems and sensitive-information detection.</li>
+      <li>GPU inference optimization and performance engineering.</li>
+      <li>Multilingual speech-to-speech conversational systems.</li>
+      <li>Multimodal end-of-turn detection.</li>
+      <li>Experimental design, model evaluation and technical project ownership.</li>
+    </ul>
+    <p class="role-links"><a class="more" href="research/pii-masking/">PII masking case study</a><a class="more" href="research/smart-turn/">Smart Turn case study</a></p>
+  </div>
+
+  <div class="role">
+    <div class="role-head">
+      <h3>GenAI / Machine Learning Engineer, <span>Alatau City Bank</span></h3>
+      <p class="when">March 2024 – June 2026 · Almaty, Kazakhstan</p>
+    </div>
+    <ul class="full">
+      <li>Developed machine learning and LLM solutions within a financial institution.</li>
+      <li>Worked on enterprise RAG systems, document classification and reusable LLM guardrails.</li>
+      <li>Investigated inference optimization with vLLM, ONNX Runtime and GPU benchmarking, including LLM serving configurations and BERT inference.</li>
+      <li>Built financial ML models for credit-notification response prediction and collections.</li>
+      <li>Developed automated data pipelines and contributed to experimentation methodology.</li>
     </ul>
   </div>
+
+  <div class="role">
+    <div class="role-head">
+      <h3>Product Analyst, <span>Sendnomad</span></h3>
+      <p class="when">November 2022 – January 2024 · international fintech startup</p>
+    </div>
+    <ul class="full">
+      <li>Built analytics pipelines integrating Firebase, BigQuery and Looker Studio.</li>
+      <li>Designed and evaluated A/B experiments with GrowthBook; cohort, retention, funnel and acquisition analysis.</li>
+      <li>Developed Streamlit analytics dashboards with MySQL caching.</li>
+      <li>Owned data and experimentation end to end alongside engineering and product in an early-stage team.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="education" class="wrap block">
+  <h2 class="section">Education</h2>
+  <ul class="edu">
+    <li><span><b>Friendship of Nations University</b> · B.Sc. in Computer Science</span><span class="when muted">2015 – 2020</span></li>
+    <li><span><b>Nazarbayev University</b> · Chemical Engineering studies (no degree)</span><span class="when muted">2013 – 2014</span></li>
+  </ul>
 </section>
 
 <section id="talks" class="wrap block">
@@ -203,18 +175,18 @@
     <div>
       <h4>Talks and service</h4>
       <ul class="plain">
-        <li><b>Secure and Intelligent Digital Ecosystems 2026</b> conference speaker</li>
-        <li><b>AI Dev Day 2026</b> technical speaker</li>
-        <li><b>FAIO 2026</b> olympiad problem author</li>
+        <li><b>Secure and Intelligent Digital Ecosystems 2026</b><span>Conference speaker on multilingual speech-to-speech agents and conversational intelligence.</span></li>
+        <li><b>AI Dev Day 2026</b><span>Technical talk on accelerating PII masking.</span></li>
+        <li><b>FAIO 2026</b><span>Olympiad problem author: Smart Router.</span></li>
       </ul>
     </div>
     <div>
       <h4>Awards and scores</h4>
       <ul class="plain">
-        <li><b>International Mendeleev Chemistry Olympiad</b> bronze medal, 2012 and 2013</li>
-        <li><b>National Chemistry Olympiad</b> gold medal, 2012</li>
-        <li><b>GRE Quantitative</b> 168/170</li>
-        <li><b>Yandex School of Data Analysis, LLM Scaling Week</b> top performer</li>
+        <li><b>International Mendeleev Chemistry Olympiad</b><span>Bronze medal, 2012 and 2013</span></li>
+        <li><b>National Chemistry Olympiad</b><span>Gold medal, 2012</span></li>
+        <li><b>GRE Quantitative Reasoning</b><span>168/170</span></li>
+        <li><b>Yandex School of Data Analysis, LLM Scaling Week</b><span>Top performer</span></li>
       </ul>
     </div>
   </div>
@@ -235,7 +207,7 @@
 
 <footer class="wrap">
   <p>Azamat Ryskulbekov · <a href="https://github.com/llmaza">GitHub</a> · <a href="https://www.linkedin.com/in/azamat-ryskulbekov/">LinkedIn</a></p>
-  <p class="muted">Photo: Kudelya Bogdan. Static site, no tracking. Last updated December 2026.</p>
+  <p class="muted">Static site, no tracking. Last updated December 2026.</p>
 </footer>
 </body>
 </html>

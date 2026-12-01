@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Turn: Multimodal End-of-Turn Detection · Azamat Ryskulbekov</title>
+<meta name="description" content="Ongoing research on deciding when a voice agent should respond: acoustic, ASR, semantic and dialogue signals under a false-interruption constraint.">
+<meta name="author" content="Azamat Ryskulbekov">
+<link rel="canonical" href="https://llmaza.github.io/research/smart-turn/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Smart Turn: Multimodal End-of-Turn Detection">
+<meta property="og:description" content="Ongoing research on deciding when a voice agent should respond: acoustic, ASR, semantic and dialogue signals under a false-interruption constraint.">
+<meta property="og:url" content="https://llmaza.github.io/research/smart-turn/">
+<meta property="og:image" content="https://llmaza.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css?v=5">
+<script>
+  // apply a saved theme choice before first paint (no flash); otherwise the system setting is used
+  try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="../../site.js?v=5" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="../../">Azamat Ryskulbekov</a>
+    <nav aria-label="Sections">
+      <a href="../../#about">About</a>
+      <a href="../../#research">Research</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#talks">Talks &amp; Achievements</a>
+      <a href="../../cv.pdf" data-cv hidden>CV</a>
+      <a href="https://github.com/llmaza">GitHub</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap article">
+<p class="crumb"><a href="../../#research">All research</a></p>
+<article>
+<p class="tag">Applied ML research · Freedom AI Labs <span class="status">ongoing</span></p>
+<h1>Smart Turn: Multimodal End-of-Turn Detection</h1>
+<p class="summary">Real-time voice agents must decide, many times per second, whether the user has finished speaking or is only pausing. This project studies how to make that decision quickly without interrupting people.</p>
+
+<ul class="facts">
+  <li><b>Status</b>Ongoing research</li>
+  <li><b>Setting</b>Multilingual speech-to-speech agents</li>
+  <li><b>Results</b>Internal; not yet published</li>
+</ul>
+
+<h2>Research problem</h2>
+<p>People pause mid-sentence to think, breathe or search for a word. A voice agent that treats every silence as the end of a turn interrupts them; an agent that waits for a long silence feels slow. <strong>Silence-only endpointing</strong> forces a choice between the two: a short timeout causes premature interruptions, a long one adds response latency to every turn.</p>
+<p>Humans resolve this with more than silence: intonation, whether the sentence is grammatically and semantically complete, and what the conversation expects next.</p>
+
+<h2>Research objective</h2>
+<p class="math">minimize &nbsp;𝔼[ end-of-turn decision latency ] &nbsp;subject to&nbsp; false-interruption rate ≤ ε</p>
+<p>Ordinary classification accuracy is not the right target. A per-frame "turn finished / not finished" classifier can score well on accuracy while still interrupting users, because errors are not symmetric and timing matters:</p>
+<ul>
+  <li><strong>A false interruption</strong> (responding while the user is still speaking) is a severe, visible failure.</li>
+  <li><strong>A late decision</strong> is a softer failure, but it is paid on every turn as response latency.</li>
+  <li><strong>The same pause</strong> can mean different things depending on what preceded it, so the decision is sequential, not independent per frame.</li>
+</ul>
+<p>The system is therefore tuned to an operating point: the earliest decision that keeps interruptions within an explicit budget.</p>
+
+<figure class="diagram">
+  <div class="scroll">
+  <svg viewBox="0 0 640 320" role="img" aria-labelledby="st-tr-t">
+    <title id="st-tr-t">Illustrative trade-off: waiting longer after the user stops speaking lowers the false-interruption rate; the operating point is the earliest decision whose interruption rate stays within the budget.</title>
+    <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <path class="dg-line" d="M70 270 L610 270" marker-end="url(#ah2)"/>
+    <path class="dg-line" d="M70 270 L70 24" marker-end="url(#ah2)"/>
+    <text class="dg-s" x="340" y="300" text-anchor="middle">decision latency after the user stops speaking →</text>
+    <text class="dg-s" x="24" y="150" text-anchor="middle" transform="rotate(-90 24 150)">false-interruption rate →</text>
+    <path class="dg-acc" d="M90 50 C150 200, 260 245, 590 258"/>
+    <path class="dg-dash" d="M70 225 L600 225"/>
+    <text class="dg-s" x="80" y="217">ε: interruption budget</text>
+    <circle class="dg-accf" cx="303" cy="225" r="5"/>
+    <path class="dg-dash" d="M303 225 L303 270"/>
+    <path class="dg-line" d="M306 219 L322 172"/>
+    <text class="dg-t" x="318" y="150">operating point</text>
+    <text class="dg-s" x="318" y="166">earliest decision within budget</text>
+    <text class="dg-s" x="128" y="62">too early: interrupts users</text>
+    <text class="dg-s" x="440" y="206">too late: sluggish responses</text>
+  </svg>
+  </div>
+  <figcaption><span class="label">Illustrative diagram, not measured data.</span> The curve shows the shape of the trade-off; actual curves differ by model, language and pause type.</figcaption>
+</figure>
+
+<h2>Approach</h2>
+<figure class="diagram">
+  <div class="scroll">
+  <svg viewBox="0 0 760 320" role="img" aria-labelledby="st-ar-t">
+    <title id="st-ar-t">Conceptual system: an audio stream feeds voice activity detection, acoustic features and streaming ASR; ASR feeds a semantic-completeness signal; these and dialogue context are fused by a lightweight turn model that decides each frame whether to respond or keep listening.</title>
+    <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect class="dg-box" x="10" y="122" width="120" height="60" rx="6"/>
+    <text class="dg-t" x="24" y="148">Audio stream</text><text class="dg-s" x="24" y="166">user speech</text>
+
+    <rect class="dg-box" x="170" y="16" width="170" height="56" rx="6"/>
+    <text class="dg-t" x="184" y="40">Voice activity</text><text class="dg-s" x="184" y="58">speech · pause</text>
+    <rect class="dg-box" x="170" y="92" width="170" height="56" rx="6"/>
+    <text class="dg-t" x="184" y="116">Acoustic features</text><text class="dg-s" x="184" y="134">prosody · pitch · energy</text>
+    <rect class="dg-box" x="170" y="168" width="170" height="56" rx="6"/>
+    <text class="dg-t" x="184" y="192">Streaming ASR</text><text class="dg-s" x="184" y="210">partial transcript</text>
+    <rect class="dg-box" x="380" y="168" width="150" height="56" rx="6"/>
+    <text class="dg-t" x="394" y="192">Semantic</text><text class="dg-s" x="394" y="210">completeness</text>
+    <rect class="dg-box" x="170" y="248" width="170" height="56" rx="6"/>
+    <text class="dg-t" x="184" y="272">Dialogue context</text><text class="dg-s" x="184" y="290">previous turns</text>
+
+    <rect class="dg-hi" x="570" y="92" width="180" height="76" rx="6"/>
+    <text class="dg-t" x="584" y="118">Lightweight turn model</text><text class="dg-s" x="584" y="136">multimodal fusion,</text><text class="dg-s" x="584" y="152">sequential decision</text>
+    <rect class="dg-box" x="570" y="216" width="180" height="56" rx="6"/>
+    <text class="dg-t" x="584" y="240">Per-frame decision</text><text class="dg-s" x="584" y="258">respond · keep listening</text>
+
+    <path class="dg-line" d="M130 140 L170 50" marker-end="url(#ah3)"/>
+    <path class="dg-line" d="M130 152 L170 120" marker-end="url(#ah3)"/>
+    <path class="dg-line" d="M130 164 L170 196" marker-end="url(#ah3)"/>
+    <path class="dg-line" d="M340 196 L380 196" marker-end="url(#ah3)"/>
+    <path class="dg-line" d="M340 44 L555 44 L590 92" marker-end="url(#ah3)"/>
+    <path class="dg-line" d="M340 120 L570 124" marker-end="url(#ah3)"/>
+    <path class="dg-line" d="M530 190 L570 156" marker-end="url(#ah3)"/>
+    <path class="dg-line" d="M340 276 L550 276 L582 168" marker-end="url(#ah3)"/>
+    <path class="dg-line" d="M660 168 L660 216" marker-end="url(#ah3)"/>
+  </svg>
+  </div>
+  <figcaption><span class="label">Conceptual illustration</span> of the signals under investigation; it is not a description of a finished production architecture.</figcaption>
+</figure>
+<ul>
+  <li><strong>Acoustic features and voice activity detection:</strong> pause structure, intonation and energy, which often signal completion before the words do.</li>
+  <li><strong>Streaming ASR and semantic completeness:</strong> whether the partial transcript forms a finished thought, evaluated incrementally as words arrive.</li>
+  <li><strong>Dialogue context:</strong> what the agent just asked changes how a short answer or a pause should be read.</li>
+  <li><strong>Multimodal fusion in lightweight classifiers,</strong> small enough to run every frame within the latency budget.</li>
+  <li><strong>Knowledge distillation</strong> from larger models into compact students.</li>
+  <li><strong>Sequential turn-decision models</strong> that accumulate evidence over time instead of classifying frames independently.</li>
+  <li><strong>Multilingual and code-switched speech,</strong> where prosodic and syntactic cues for turn completion differ between languages.</li>
+</ul>
+
+<h2>Evaluation methodology</h2>
+<ul>
+  <li><strong>Time to correct turn identification</strong> after the user actually finishes.</li>
+  <li><strong>False-interruption rate</strong> as the constrained metric.</li>
+  <li><strong>Decision quality by pause duration,</strong> separating short hesitations from genuine turn ends.</li>
+  <li><strong>Per-language evaluation,</strong> including code-switched speech.</li>
+  <li><strong>Architecture comparisons and ablations</strong> to measure what each signal contributes.</li>
+</ul>
+
+<div class="callout"><p><strong>Status.</strong> This is ongoing research. Experimental results are internal to Freedom AI Labs and are not published here.</p></div>
+</article>
+</main>
+
+<footer class="wrap">
+  <p>Azamat Ryskulbekov · <a href="https://github.com/llmaza">GitHub</a> · <a href="https://www.linkedin.com/in/azamat-ryskulbekov/">LinkedIn</a></p>
+  <p class="muted">Static site, no tracking. Last updated December 2026.</p>
+</footer>
+</body>
+</html>
