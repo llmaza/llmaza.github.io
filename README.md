@@ -18,4 +18,6 @@ Personal research portfolio of Azamat Ryskulbekov, served by GitHub Pages from `
 - **Chart:** each bar's length is the inline `--v` percentage. Update the visible value next to it as well.
 - **Link preview image:** regenerate `assets/og.png` from a 1200×630 headless-browser screenshot of the page.
 
+After editing `style.css`, bump the `?v=` number in its `<link>` tag so browsers fetch the new version.
+
 Preview locally with `python3 -m http.server` and open http://localhost:8000.
