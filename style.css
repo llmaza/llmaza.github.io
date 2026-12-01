@@ -44,6 +44,8 @@ nav a:hover { color: var(--accent); }
 
 /* hero */
 .hero { padding-top: 5.5rem; padding-bottom: 3.5rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 3rem; align-items: center; }
+.portrait { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: var(--surface); }
 .kicker { margin: 0 0 1rem; font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 h1 {
   font: 500 clamp(2rem, 4.6vw, 3.05rem)/1.12 var(--serif);
@@ -136,7 +138,8 @@ footer p { margin: .2rem 0; }
   .wrap { padding: 0 16px; }
   .bar { flex-direction: column; gap: .35rem; align-items: flex-start; }
   nav { justify-content: flex-start; gap: .1rem .9rem; }
-  .hero { padding-top: 2.8rem; padding-bottom: 2rem; }
+  .hero { padding-top: 2.8rem; padding-bottom: 2rem; grid-template-columns: 1fr; gap: 1.5rem; }
+  .portrait { order: -1; width: 120px; height: 120px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats li:nth-child(3) { border-left: 0; padding-left: 0; }
   .stats li:nth-child(n+3) { border-top: 1px solid var(--rule); }
