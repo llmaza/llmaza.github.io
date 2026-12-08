@@ -20,16 +20,25 @@
   h1 { font:700 clamp(2rem,5vw,2.9rem)/1.15 inherit; margin:2.6rem 0 .8rem; }
   h1 .g { color:var(--green); } h1 .c { background:linear-gradient(90deg,#5B6CFF,#8A5CFF 55%,#7FD6FF); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .lede { color:var(--text-2); font-size:1.12rem; max-width:60ch; margin:0 0 2.4rem; }
-  .cards { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
-  .card { display:flex; flex-direction:column; gap:.5rem; padding:1.6rem; border-radius:16px; text-decoration:none; color:var(--text); border:1px solid var(--line); transition:border-color .2s, transform .2s; }
-  .card:hover { transform: translateY(-2px); }
-  .inf { background:linear-gradient(160deg,rgba(118,185,0,.12),rgba(12,14,16,0) 60%); } .inf:hover { border-color:var(--green); }
-  .cos { background:linear-gradient(160deg,rgba(91,108,255,.16),rgba(138,92,255,.06) 40%,rgba(12,14,16,0) 70%); } .cos:hover { border-color:var(--indigo); }
-  .k { font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; } .inf .k { color:var(--green); } .cos .k { color:var(--indigo); }
-  .card h2 { margin:.2rem 0 0; font-size:1.7rem; } .card p { margin:0; color:var(--text-2); }
-  .card .tag { font-size:1.15rem; color:var(--text); margin-top:.2rem; }
-  .meta { color:var(--muted); font-size:.9rem; margin-top:auto; padding-top:1rem; }
-  .go { font-weight:600; } .inf .go { color:var(--green); } .cos .go { color:var(--indigo); }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; }
+  .card { display:flex; flex-direction:column; border-radius:20px; overflow:hidden; border:1px solid var(--line); color:var(--text); transition:border-color .2s, transform .2s; }
+  .card:hover { transform:translateY(-3px); }
+  .inf { background:#0b120a; } .inf:hover { border-color:rgba(118,185,0,.6); }
+  .cos { background:#0b0d1c; } .cos:hover { border-color:rgba(138,148,255,.6); }
+  .card img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+  .body { display:flex; flex-direction:column; gap:.35rem; padding:1.6rem 1.7rem 1.8rem; flex:1; }
+  .k { font-size:.74rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  .card h2 { margin:.15rem 0 0; font-size:clamp(1.9rem,4vw,2.5rem); letter-spacing:.04em; line-height:1.1; }
+  .inf h2 { color:var(--green); } .cos h2 { color:var(--indigo); }
+  .tag { margin:.2rem 0 0; font-size:1.15rem; color:var(--text); }
+  .topics { margin:0; color:var(--muted); font-size:.92rem; }
+  .bar { height:4px; border-radius:4px; background:rgba(255,255,255,.1); margin-top:1.3rem; overflow:hidden; }
+  .bar i { display:block; height:100%; width:var(--p,0%); border-radius:4px; }
+  .inf .bar i { background:var(--green); } .cos .bar i { background:var(--indigo); }
+  .count { margin:.5rem 0 0; color:var(--text-2); font-size:.88rem; }
+  .go { margin-top:1.3rem; display:flex; justify-content:center; align-items:center; gap:.5rem; padding:.85rem 1rem; border-radius:999px; font-weight:600; text-decoration:none; border:1px solid; transition:background .2s,color .2s; }
+  .inf .go { color:var(--green); border-color:rgba(118,185,0,.55); } .inf .go:hover { background:var(--green); color:#0b120a; }
+  .cos .go { color:var(--indigo); border-color:rgba(138,148,255,.55); } .cos .go:hover { background:var(--indigo); color:#0b0d1c; }
   footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; border-top:1px solid var(--line); margin-top:3rem; padding:1.6rem 0 2.6rem; color:var(--muted); font-size:.9rem; }
   footer a { color:var(--text-2); text-decoration:none; }
   :focus-visible { outline:2px solid var(--text); outline-offset:3px; border-radius:6px; }
@@ -45,22 +54,30 @@
   <h1><span class="g">Accelerating intelligence.</span><br><span class="c">Computing the universe.</span></h1>
   <p class="lede">Two independent research programs for 2027, sharing one discipline: a strong baseline, profiler evidence and reproducible raw results for every claim.</p>
   <div class="cards">
-    <a class="card inf" href="inference/">
-      <span class="k">CUDA &amp; Inference</span>
-      <h2>Inference</h2>
-      <p class="tag">Accelerating intelligence.</p>
-      <p>GPU kernels, LLM serving and distributed inference engineering, from a minimal decoder to upstream contributions.</p>
-      <p class="meta">30 experiments · 6 chapters · 0 published</p>
-      <span class="go">Open program →</span>
-    </a>
-    <a class="card cos" href="cosmos/">
-      <span class="k">CUDA &amp; Cosmos</span>
-      <h2>Cosmos</h2>
-      <p class="tag">Computing the universe.</p>
-      <p>Astrophysics, quantum simulation and relativity as GPU performance problems, from planetary orbits to holographic toy models.</p>
-      <p class="meta">30 experiments · 6 chapters · 0 published</p>
-      <span class="go">Open program →</span>
-    </a>
+    <article class="card inf">
+      <img src="assets/inference.jpg" width="720" height="540" alt="Glowing green circuit board around a processor die">
+      <div class="body">
+        <span class="k">Research program 01</span>
+        <h2>INFERENCE</h2>
+        <p class="tag">Accelerating artificial intelligence.</p>
+        <p class="topics">CUDA · Tensor Cores · LLMs · HPC</p>
+        <div class="bar" role="progressbar" aria-label="Inference experiments published" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" style="--p:0%"><i></i></div>
+        <p class="count">0 / 30 experiments</p>
+        <a class="go" href="inference/">Explore research <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="card cos">
+      <img src="assets/cosmos.jpg" width="719" height="540" alt="Black hole with a swirling violet accretion disk">
+      <div class="body">
+        <span class="k">Research program 02</span>
+        <h2>COSMOS</h2>
+        <p class="tag">Computing the fundamental universe.</p>
+        <p class="topics">Astrophysics · Quantum · Relativity</p>
+        <div class="bar" role="progressbar" aria-label="Cosmos experiments published" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" style="--p:0%"><i></i></div>
+        <p class="count">0 / 30 experiments</p>
+        <a class="go" href="cosmos/">Explore research <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
   </div>
   <footer><a href="../">← llmaza.github.io</a><span>Independent research. Not affiliated with NVIDIA.</span></footer>
 </div>
