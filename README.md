@@ -23,3 +23,6 @@ Personal research portfolio of Azamat Ryskulbekov, served by GitHub Pages from `
 After editing `style.css`, bump the `?v=` number on `style.css` and `site.js` in every page so browsers fetch the new version.
 
 Preview locally with `python3 -m http.server` and open http://localhost:8000.
+
+## CUDA & Cosmos program page
+`cuda/cosmos/` is a standalone dark page with its own `cosmos.css`. It is not linked from the homepage yet and carries `noindex`. Its experiments, chapters and hardware live in `tools/build_cosmos.py`. Edit that file, then run `python3 tools/build_cosmos.py cuda/cosmos/index.html`. To mark an experiment as published, change its `data-status` and update the counters and progress bars.

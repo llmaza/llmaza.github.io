@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUDA &amp; Cosmos · Azamat Ryskulbekov</title>
+<meta name="description" content="CUDA &amp; Cosmos: an independent research program on astrophysics, quantum simulation, relativity and GPU performance engineering. 30 planned experiments in six chapters.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://llmaza.github.io/cuda/cosmos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CUDA &amp; Cosmos · Computing the universe">
+<meta property="og:description" content="An independent research program on astrophysics, quantum simulation, relativity and GPU performance engineering.">
+<meta property="og:url" content="https://llmaza.github.io/cuda/cosmos/">
+<meta name="theme-color" content="#0B0F19">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="cosmos.css?v=1">
+</head>
+<body>
+<a class="skip" href="#roadmap">Skip to roadmap</a>
+<div class="page">
+
+<header class="top">
+  <a class="owner" href="../../">Azamat Ryskulbekov</a>
+  <p class="crumb"><a href="../../#research">Independent Research</a> / CUDA / Cosmos</p>
+</header>
+
+<section class="hero">
+  <p class="kicker"><span class="dot"></span>Independent research program — 2027</p>
+  <h1><span>CUDA &amp;</span><span class="accent">COSMOS</span></h1>
+  <svg class="hero-art" viewBox="0 0 1200 440" role="img" aria-label="Illustration: a black hole with a glowing accretion disk and lensed light ring, surrounded by orbit lines and stars.">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#5B6CFF" stop-opacity=".35"/><stop offset=".55" stop-color="#8A5CFF" stop-opacity=".10"/><stop offset="1" stop-color="#0B0F19" stop-opacity="0"/></radialGradient>
+    <linearGradient id="disk" x1="0" x2="1"><stop offset="0" stop-color="#8A5CFF" stop-opacity="0"/><stop offset=".25" stop-color="#8A5CFF"/><stop offset=".5" stop-color="#E8ECF8"/><stop offset=".75" stop-color="#7FD6FF"/><stop offset="1" stop-color="#7FD6FF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ring" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7FD6FF"/><stop offset=".5" stop-color="#E8ECF8"/><stop offset="1" stop-color="#8A5CFF"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <g class="grid"><path d="M0 0V440"/><path d="M60 0V440"/><path d="M120 0V440"/><path d="M180 0V440"/><path d="M240 0V440"/><path d="M300 0V440"/><path d="M360 0V440"/><path d="M420 0V440"/><path d="M480 0V440"/><path d="M540 0V440"/><path d="M600 0V440"/><path d="M660 0V440"/><path d="M720 0V440"/><path d="M780 0V440"/><path d="M840 0V440"/><path d="M900 0V440"/><path d="M960 0V440"/><path d="M1020 0V440"/><path d="M1080 0V440"/><path d="M1140 0V440"/><path d="M1200 0V440"/><path d="M0 20H1200"/><path d="M0 80H1200"/><path d="M0 140H1200"/><path d="M0 200H1200"/><path d="M0 260H1200"/><path d="M0 320H1200"/><path d="M0 380H1200"/><path d="M0 440H1200"/></g>
+  <g class="stars"><circle cx="389" cy="66" r="0.6" opacity="0.30"/><circle cx="643" cy="161" r="0.6" opacity="0.84"/><circle cx="258" cy="38" r="1.2" opacity="0.30"/><circle cx="109" cy="187" r="1.6" opacity="0.33"/><circle cx="268" cy="276" r="0.6" opacity="0.63"/><circle cx="476" cy="430" r="0.6" opacity="0.61"/><circle cx="160" cy="184" r="1.6" opacity="0.33"/><circle cx="370" cy="359" r="0.8" opacity="0.32"/><circle cx="685" cy="83" r="0.6" opacity="0.61"/><circle cx="75" cy="26" r="0.8" opacity="0.57"/><circle cx="638" cy="342" r="1.2" opacity="0.63"/><circle cx="544" cy="132" r="0.8" opacity="0.70"/><circle cx="293" cy="253" r="1.6" opacity="0.57"/><circle cx="412" cy="197" r="1.6" opacity="0.89"/><circle cx="142" cy="184" r="1.0" opacity="0.35"/><circle cx="587" cy="17" r="0.6" opacity="0.75"/><circle cx="688" cy="385" r="1.0" opacity="0.47"/><circle cx="420" cy="219" r="1.2" opacity="0.29"/><circle cx="112" cy="119" r="0.6" opacity="0.29"/><circle cx="842" cy="285" r="1.2" opacity="0.43"/><circle cx="463" cy="294" r="0.6" opacity="0.86"/><circle cx="427" cy="269" r="1.2" opacity="0.29"/><circle cx="922" cy="57" r="0.8" opacity="0.51"/><circle cx="1100" cy="218" r="0.8" opacity="0.54"/><circle cx="659" cy="389" r="1.2" opacity="0.81"/><circle cx="334" cy="183" r="1.0" opacity="0.69"/><circle cx="457" cy="102" r="0.6" opacity="0.36"/><circle cx="278" cy="103" r="1.2" opacity="0.79"/><circle cx="219" cy="124" r="0.8" opacity="0.52"/><circle cx="443" cy="249" r="0.8" opacity="0.70"/><circle cx="619" cy="272" r="0.6" opacity="0.55"/><circle cx="1045" cy="419" r="1.6" opacity="0.51"/><circle cx="479" cy="46" r="1.2" opacity="0.29"/><circle cx="81" cy="92" r="0.8" opacity="0.32"/><circle cx="721" cy="45" r="1.6" opacity="0.35"/><circle cx="122" cy="160" r="0.6" opacity="0.30"/><circle cx="250" cy="166" r="1.0" opacity="0.87"/><circle cx="723" cy="209" r="0.6" opacity="0.80"/><circle cx="1192" cy="205" r="1.2" opacity="0.45"/><circle cx="173" cy="330" r="1.0" opacity="0.56"/><circle cx="830" cy="227" r="0.8" opacity="0.87"/><circle cx="634" cy="65" r="1.6" opacity="0.84"/><circle cx="910" cy="131" r="0.6" opacity="0.70"/><circle cx="313" cy="161" r="0.8" opacity="0.48"/><circle cx="267" cy="238" r="1.6" opacity="0.46"/><circle cx="268" cy="357" r="0.8" opacity="0.77"/><circle cx="982" cy="326" r="0.8" opacity="0.38"/><circle cx="591" cy="322" r="0.6" opacity="0.76"/><circle cx="567" cy="85" r="1.6" opacity="0.87"/><circle cx="537" cy="412" r="1.0" opacity="0.87"/><circle cx="438" cy="97" r="0.8" opacity="0.56"/><circle cx="405" cy="212" r="1.6" opacity="0.80"/><circle cx="575" cy="287" r="0.6" opacity="0.79"/><circle cx="144" cy="171" r="0.8" opacity="0.56"/><circle cx="214" cy="347" r="1.0" opacity="0.31"/><circle cx="1135" cy="318" r="1.2" opacity="0.51"/><circle cx="1136" cy="319" r="0.8" opacity="0.90"/><circle cx="33" cy="260" r="1.2" opacity="0.77"/><circle cx="175" cy="364" r="1.2" opacity="0.68"/><circle cx="420" cy="241" r="0.8" opacity="0.26"/><circle cx="959" cy="320" r="0.6" opacity="0.59"/><circle cx="1120" cy="191" r="0.8" opacity="0.79"/><circle cx="253" cy="111" r="1.0" opacity="0.58"/><circle cx="916" cy="143" r="1.6" opacity="0.52"/><circle cx="157" cy="400" r="1.0" opacity="0.83"/><circle cx="795" cy="359" r="1.6" opacity="0.52"/><circle cx="1101" cy="221" r="1.6" opacity="0.35"/><circle cx="613" cy="384" r="0.8" opacity="0.65"/><circle cx="931" cy="66" r="0.8" opacity="0.56"/><circle cx="870" cy="245" r="1.0" opacity="0.69"/><circle cx="637" cy="212" r="0.6" opacity="0.82"/><circle cx="68" cy="84" r="0.6" opacity="0.75"/><circle cx="609" cy="247" r="0.6" opacity="0.54"/><circle cx="735" cy="222" r="1.6" opacity="0.38"/><circle cx="333" cy="224" r="1.2" opacity="0.58"/><circle cx="297" cy="230" r="1.0" opacity="0.85"/><circle cx="1071" cy="89" r="1.2" opacity="0.34"/><circle cx="146" cy="195" r="0.6" opacity="0.69"/><circle cx="514" cy="94" r="1.0" opacity="0.76"/><circle cx="1076" cy="68" r="1.0" opacity="0.34"/><circle cx="1059" cy="426" r="0.8" opacity="0.74"/><circle cx="113" cy="389" r="0.8" opacity="0.89"/><circle cx="999" cy="71" r="1.2" opacity="0.90"/><circle cx="485" cy="185" r="1.0" opacity="0.46"/><circle cx="867" cy="9" r="1.6" opacity="0.55"/><circle cx="844" cy="169" r="1.6" opacity="0.66"/><circle cx="615" cy="28" r="0.8" opacity="0.88"/><circle cx="126" cy="117" r="0.6" opacity="0.84"/><circle cx="218" cy="333" r="1.2" opacity="0.80"/><circle cx="811" cy="416" r="1.2" opacity="0.35"/><circle cx="1103" cy="251" r="1.0" opacity="0.31"/><circle cx="69" cy="303" r="1.2" opacity="0.83"/><circle cx="323" cy="7" r="0.6" opacity="0.77"/><circle cx="100" cy="377" r="0.6" opacity="0.42"/><circle cx="146" cy="5" r="1.6" opacity="0.52"/><circle cx="1099" cy="274" r="0.6" opacity="0.59"/><circle cx="286" cy="48" r="0.8" opacity="0.42"/><circle cx="217" cy="410" r="1.0" opacity="0.60"/><circle cx="247" cy="196" r="0.8" opacity="0.43"/><circle cx="964" cy="438" r="0.6" opacity="0.26"/><circle cx="880" cy="242" r="0.8" opacity="0.58"/><circle cx="295" cy="197" r="1.2" opacity="0.68"/><circle cx="655" cy="391" r="1.6" opacity="0.45"/><circle cx="258" cy="101" r="0.8" opacity="0.79"/><circle cx="848" cy="280" r="1.2" opacity="0.89"/><circle cx="1178" cy="368" r="0.6" opacity="0.30"/><circle cx="889" cy="112" r="0.8" opacity="0.29"/><circle cx="798" cy="168" r="1.6" opacity="0.69"/><circle cx="338" cy="107" r="1.0" opacity="0.28"/><circle cx="222" cy="118" r="0.6" opacity="0.42"/><circle cx="1154" cy="428" r="1.6" opacity="0.46"/><circle cx="41" cy="388" r="0.8" opacity="0.48"/><circle cx="1" cy="168" r="1.2" opacity="0.43"/><circle cx="787" cy="109" r="0.6" opacity="0.31"/><circle cx="980" cy="63" r="1.6" opacity="0.28"/><circle cx="27" cy="134" r="0.8" opacity="0.30"/><circle cx="1149" cy="375" r="0.8" opacity="0.68"/><circle cx="859" cy="387" r="1.2" opacity="0.75"/><circle cx="865" cy="217" r="1.0" opacity="0.72"/><circle cx="772" cy="19" r="1.6" opacity="0.66"/><circle cx="881" cy="357" r="0.8" opacity="0.84"/><circle cx="903" cy="250" r="0.6" opacity="0.79"/><circle cx="701" cy="393" r="0.8" opacity="0.31"/><circle cx="50" cy="280" r="0.6" opacity="0.49"/><circle cx="542" cy="22" r="0.6" opacity="0.66"/><circle cx="817" cy="215" r="0.6" opacity="0.55"/><circle cx="84" cy="410" r="1.6" opacity="0.31"/><circle cx="631" cy="328" r="1.2" opacity="0.41"/><circle cx="89" cy="117" r="0.8" opacity="0.40"/><circle cx="780" cy="203" r="1.2" opacity="0.30"/><circle cx="1093" cy="126" r="0.6" opacity="0.65"/><circle cx="771" cy="34" r="0.8" opacity="0.47"/><circle cx="782" cy="305" r="1.6" opacity="0.62"/><circle cx="15" cy="27" r="1.0" opacity="0.88"/><circle cx="119" cy="96" r="1.2" opacity="0.44"/><circle cx="620" cy="204" r="1.2" opacity="0.75"/><circle cx="1192" cy="242" r="1.0" opacity="0.89"/><circle cx="1124" cy="8" r="1.2" opacity="0.30"/><circle cx="608" cy="438" r="1.0" opacity="0.50"/><circle cx="1100" cy="409" r="0.6" opacity="0.63"/><circle cx="170" cy="231" r="1.0" opacity="0.34"/><circle cx="984" cy="224" r="0.6" opacity="0.71"/><circle cx="278" cy="395" r="1.2" opacity="0.51"/><circle cx="191" cy="418" r="1.2" opacity="0.51"/><circle cx="873" cy="183" r="1.2" opacity="0.46"/><circle cx="1008" cy="1" r="1.0" opacity="0.80"/><circle cx="144" cy="408" r="0.6" opacity="0.84"/><circle cx="348" cy="164" r="1.2" opacity="0.50"/><circle cx="1044" cy="34" r="1.2" opacity="0.74"/><circle cx="1025" cy="123" r="0.6" opacity="0.79"/><circle cx="343" cy="412" r="0.8" opacity="0.88"/><circle cx="523" cy="139" r="1.0" opacity="0.76"/><circle cx="513" cy="13" r="1.2" opacity="0.84"/><circle cx="1129" cy="242" r="0.6" opacity="0.28"/><circle cx="879" cy="198" r="0.8" opacity="0.67"/><circle cx="343" cy="22" r="1.6" opacity="0.33"/><circle cx="567" cy="151" r="1.0" opacity="0.42"/><circle cx="886" cy="287" r="1.2" opacity="0.68"/><circle cx="361" cy="245" r="1.2" opacity="0.33"/><circle cx="772" cy="33" r="1.6" opacity="0.84"/><circle cx="596" cy="97" r="1.0" opacity="0.90"/><circle cx="540" cy="61" r="0.8" opacity="0.41"/><circle cx="210" cy="245" r="1.0" opacity="0.41"/><circle cx="310" cy="251" r="0.6" opacity="0.74"/><circle cx="495" cy="182" r="1.6" opacity="0.39"/><circle cx="324" cy="331" r="1.2" opacity="0.43"/><circle cx="1161" cy="55" r="1.6" opacity="0.59"/><circle cx="948" cy="373" r="0.6" opacity="0.43"/><circle cx="298" cy="176" r="1.2" opacity="0.53"/><circle cx="374" cy="358" r="0.6" opacity="0.33"/></g>
+  <ellipse cx="600" cy="220" rx="420" ry="210" fill="url(#glow)"/>
+  <g class="orbits">
+    <ellipse cx="600" cy="220" rx="560" ry="120" transform="rotate(-8 600 220)"/>
+    <ellipse cx="600" cy="220" rx="470" ry="150" transform="rotate(6 600 220)"/>
+    <ellipse cx="600" cy="220" rx="340" ry="190" transform="rotate(-20 600 220)" opacity=".6"/>
+    <circle cx="160" cy="268" r="3.5" class="body"/><circle cx="1040" cy="150" r="2.5" class="body"/><circle cx="330" cy="70" r="2" class="body"/>
+  </g>
+  <!-- lensed light: back half of the disk bent over the hole -->
+  <path d="M488 214 C 500 120, 700 120, 712 214" fill="none" stroke="url(#ring)" stroke-width="7" filter="url(#soft)" opacity=".9"/>
+  <ellipse cx="600" cy="232" rx="250" ry="30" fill="none" stroke="url(#disk)" stroke-width="14" filter="url(#blur)" opacity=".7"/>
+  <circle cx="600" cy="220" r="78" fill="none" stroke="url(#ring)" stroke-width="3" filter="url(#soft)" opacity=".9"/>
+  <circle cx="600" cy="220" r="70" fill="#03050a"/>
+  <!-- front of the disk passes in front of the hole -->
+  <path d="M350 232 C 420 268, 780 268, 850 232" fill="none" stroke="url(#disk)" stroke-width="9" filter="url(#soft)"/>
+  <path d="M370 232 C 440 260, 760 260, 830 232" fill="none" stroke="#E8ECF8" stroke-width="1.5" opacity=".7"/>
+  <text x="36" y="420" class="mono">GRAVITY / QUANTUM / SPACETIME</text>
+</svg>
+  <p class="mission">Computing the universe through astrophysics, quantum simulation and GPU performance engineering.</p>
+  <p class="topics">Astrophysics · Quantum Physics · Relativity · Scientific Computing</p>
+  <p class="actions">
+    <a class="btn primary" href="#roadmap">Explore roadmap</a>
+    <a class="btn" href="https://github.com/llmaza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <button class="btn" type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
+  </p>
+</section>
+
+<section class="progress" aria-labelledby="prog-h">
+  <ul class="counters">
+    <li><b>30</b><span>Experiments</span></li>
+    <li><b>06</b><span>Chapters</span></li>
+    <li><b>00</b><span>Published</span></li>
+  </ul>
+  <div class="prog-row"><h2 id="prog-h">Research progress</h2><span class="prog-n">0 / 30</span></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" aria-label="Experiments published"><span style="width:0%"></span></div>
+  <ul class="chapter-bars"><li><span>Ch 01</span><span class="mini"><span style="width:0%"></span></span><span>0/5</span></li><li><span>Ch 02</span><span class="mini"><span style="width:0%"></span></span><span>0/5</span></li><li><span>Ch 03</span><span class="mini"><span style="width:0%"></span></span><span>0/5</span></li><li><span>Ch 04</span><span class="mini"><span style="width:0%"></span></span><span>0/5</span></li><li><span>Ch 05</span><span class="mini"><span style="width:0%"></span></span><span>0/5</span></li><li><span>Ch 06</span><span class="mini"><span style="width:0%"></span></span><span>0/5</span></li></ul>
+</section>
+
+<section id="roadmap" class="index" aria-labelledby="idx-h">
+  <h2 id="idx-h">Research index</h2>
+  <div class="filters" role="group" aria-label="Filter by status"><button type="button" data-filter="status" data-value="all" aria-pressed="true">All</button><button type="button" data-filter="status" data-value="published" aria-pressed="false">Published</button><button type="button" data-filter="status" data-value="in-progress" aria-pressed="false">In progress</button><button type="button" data-filter="status" data-value="planned" aria-pressed="false">Planned</button></div>
+  <div class="filters topic" role="group" aria-label="Filter by topic"><button type="button" data-filter="topic" data-value="astro" aria-pressed="false">Astrophysics</button><button type="button" data-filter="topic" data-value="quantum" aria-pressed="false">Quantum</button><button type="button" data-filter="topic" data-value="relativity" aria-pressed="false">Relativity</button><button type="button" data-filter="topic" data-value="sciml" aria-pressed="false">Scientific ML</button><button type="button" data-filter="topic" data-value="hpc" aria-pressed="false">HPC</button></div>
+  <p class="empty" hidden>No experiments match this filter yet. Results will appear here as studies are published.</p>
+  <details class="chapter c1" open>
+    <summary class="ch-head">
+      <span class="ch-label">Chapter 01</span>
+      <span class="ch-count">0/5 <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
+      <span class="ch-title">Building a Universe</span>
+      <span class="ch-desc">Gravity, numerical integration and parallel algorithms.</span>
+      <span class="ch-tools">CUDA C++ · Thrust · Nsight Compute</span>
+      <svg class="motif" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="40" rx="36" ry="14"/><ellipse cx="40" cy="40" rx="24" ry="9" transform="rotate(-18 40 40)"/><circle cx="40" cy="40" r="4" class="f"/><circle cx="74" cy="38" r="2" class="f"/></svg>
+    </summary>
+    <ol class="exps">
+      <li class="exp" data-status="planned" data-topics="astro">
+        <details>
+          <summary><span class="num">01</span><span class="exp-main"><span class="exp-title">Simulate the Solar System</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 01 / Experiment 01</p>
+            <p>Integrate planetary orbits with Euler, Verlet and leapfrog methods.</p>
+            <dl><dt>GPU lesson</dt><dd>Vectorize independent systems and compare CPU vs GPU launch overhead.</dd><dt>Measures</dt><dd>Energy drift, runtime vs batch size.</dd></dl>
+            <p class="chips"><span>Astrophysics</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="astro">
+        <details>
+          <summary><span class="num">02</span><span class="exp-main"><span class="exp-title">Explore the chaotic three-body problem</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 01 / Experiment 02</p>
+            <p>Integrate many nearby initial conditions and watch trajectories diverge.</p>
+            <dl><dt>GPU lesson</dt><dd>Batch thousands of trajectories; single vs double precision under chaos.</dd><dt>Measures</dt><dd>Lyapunov growth, precision sensitivity.</dd></dl>
+            <p class="chips"><span>Astrophysics</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="astro hpc">
+        <details>
+          <summary><span class="num">03</span><span class="exp-main"><span class="exp-title">Simulate 100,000 gravitational particles</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 01 / Experiment 03</p>
+            <p>All-pairs N-body gravity with softening.</p>
+            <dl><dt>GPU lesson</dt><dd>Shared-memory tiling of the O(N²) force kernel.</dd><dt>Measures</dt><dd>Interactions per second, roofline position.</dd></dl>
+            <p class="chips"><span>Astrophysics</span><span>HPC</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="astro hpc">
+        <details>
+          <summary><span class="num">04</span><span class="exp-main"><span class="exp-title">Simulate two colliding galaxies</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 01 / Experiment 04</p>
+            <p>Two disk galaxies with dark-matter halos, merging over a billion years.</p>
+            <dl><dt>GPU lesson</dt><dd>Memory-bandwidth limits at scale; initial-condition generation on GPU.</dd><dt>Measures</dt><dd>Energy conservation, throughput vs N.</dd></dl>
+            <p class="chips"><span>Astrophysics</span><span>HPC</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="astro hpc">
+        <details>
+          <summary><span class="num">05</span><span class="exp-main"><span class="exp-title">Scale to millions of stars</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 01 / Experiment 05</p>
+            <p>Tree-based gravity for N far beyond all-pairs reach.</p>
+            <dl><dt>GPU lesson</dt><dd>Barnes–Hut tree construction on GPU and multi-GPU decomposition.</dd><dt>Measures</dt><dd>Scaling efficiency, force accuracy vs opening angle.</dd></dl>
+            <p class="chips"><span>Astrophysics</span><span>HPC</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+    </ol>
+  </details>
+  <details class="chapter c2">
+    <summary class="ch-head">
+      <span class="ch-label">Chapter 02</span>
+      <span class="ch-count">0/5 <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
+      <span class="ch-title">The Quantum World</span>
+      <span class="ch-desc">Wave mechanics, entanglement and exponential memory growth.</span>
+      <span class="ch-tools">cuFFT · cuQuantum · NCCL</span>
+      <svg class="motif" viewBox="0 0 80 80" aria-hidden="true"><path d="M4 40 Q14 20 24 40 T44 40 T64 40 T84 40"/><path d="M4 40 Q14 28 24 40 T44 40 T64 40 T84 40" opacity=".5"/><circle cx="40" cy="40" r="22" opacity=".35"/></svg>
+    </summary>
+    <ol class="exps">
+      <li class="exp" data-status="planned" data-topics="quantum">
+        <details>
+          <summary><span class="num">06</span><span class="exp-main"><span class="exp-title">Reproduce the double-slit experiment</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 02 / Experiment 06</p>
+            <p>Propagate a wave packet through two slits and recover the interference pattern.</p>
+            <dl><dt>GPU lesson</dt><dd>FFT-based split-step propagation with cuFFT.</dd><dt>Measures</dt><dd>Norm conservation, runtime vs grid size.</dd></dl>
+            <p class="chips"><span>Quantum</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="quantum">
+        <details>
+          <summary><span class="num">07</span><span class="exp-main"><span class="exp-title">Simulate quantum tunneling</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 02 / Experiment 07</p>
+            <p>Transmission through potential barriers compared with analytic results.</p>
+            <dl><dt>GPU lesson</dt><dd>Stencil kernels and time-step stability.</dd><dt>Measures</dt><dd>Transmission error vs analytic, step size.</dd></dl>
+            <p class="chips"><span>Quantum</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="quantum">
+        <details>
+          <summary><span class="num">08</span><span class="exp-main"><span class="exp-title">Reproduce entanglement and Bell inequalities</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 02 / Experiment 08</p>
+            <p>Sample measurement outcomes and violate the CHSH bound.</p>
+            <dl><dt>GPU lesson</dt><dd>Parallel random-number generation and Monte Carlo sampling.</dd><dt>Measures</dt><dd>CHSH value vs sample count.</dd></dl>
+            <p class="chips"><span>Quantum</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="quantum hpc">
+        <details>
+          <summary><span class="num">09</span><span class="exp-main"><span class="exp-title">Build a 28-qubit GPU simulator</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 02 / Experiment 09</p>
+            <p>A state-vector simulator for 2²⁸ amplitudes.</p>
+            <dl><dt>GPU lesson</dt><dd>Gate kernels limited by memory bandwidth, not arithmetic.</dd><dt>Measures</dt><dd>Gates per second vs qubit count.</dd></dl>
+            <p class="chips"><span>Quantum</span><span>HPC</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="quantum hpc">
+        <details>
+          <summary><span class="num">10</span><span class="exp-main"><span class="exp-title">Build a distributed quantum simulator</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 02 / Experiment 10</p>
+            <p>Split the state vector across GPUs to pass single-device memory limits.</p>
+            <dl><dt>GPU lesson</dt><dd>Inter-GPU communication with NCCL; when gates cross device boundaries.</dd><dt>Measures</dt><dd>Scaling efficiency, communication share.</dd></dl>
+            <p class="chips"><span>Quantum</span><span>HPC</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+    </ol>
+  </details>
+  <details class="chapter c3">
+    <summary class="ch-head">
+      <span class="ch-label">Chapter 03</span>
+      <span class="ch-count">0/5 <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
+      <span class="ch-title">Black Holes and Relativity</span>
+      <span class="ch-desc">Spacetime geometry, adaptive solvers and ray tracing.</span>
+      <span class="ch-tools">CUDA C++ · adaptive ODE solvers · Nsight</span>
+      <svg class="motif" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="12" class="f" style="fill:#05070d"/><circle cx="40" cy="40" r="17"/><ellipse cx="40" cy="40" rx="36" ry="7"/><circle cx="40" cy="40" r="28" opacity=".35"/></svg>
+    </summary>
+    <ol class="exps">
+      <li class="exp" data-status="planned" data-topics="relativity">
+        <details>
+          <summary><span class="num">11</span><span class="exp-main"><span class="exp-title">Simulate relativistic time dilation</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 03 / Experiment 11</p>
+            <p>Clocks on fast trajectories and in gravitational wells.</p>
+            <dl><dt>GPU lesson</dt><dd>Numerical precision in relativistic kinematics.</dd><dt>Measures</dt><dd>Error vs analytic, float vs double.</dd></dl>
+            <p class="chips"><span>Relativity</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="relativity">
+        <details>
+          <summary><span class="num">12</span><span class="exp-main"><span class="exp-title">Calculate particle orbits near black holes</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 03 / Experiment 12</p>
+            <p>Timelike geodesics in Schwarzschild spacetime, including precession.</p>
+            <dl><dt>GPU lesson</dt><dd>Many adaptive ODE solves in parallel with divergent step sizes.</dd><dt>Measures</dt><dd>Constant-of-motion drift, warp efficiency.</dd></dl>
+            <p class="chips"><span>Relativity</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="relativity">
+        <details>
+          <summary><span class="num">13</span><span class="exp-main"><span class="exp-title">Render gravitational lensing</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 03 / Experiment 13</p>
+            <p>Trace light rays past a black hole and render the lensed sky.</p>
+            <dl><dt>GPU lesson</dt><dd>One null geodesic per pixel: embarrassingly parallel ray tracing.</dd><dt>Measures</dt><dd>Frame time vs resolution.</dd></dl>
+            <p class="chips"><span>Relativity</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="relativity hpc">
+        <details>
+          <summary><span class="num">14</span><span class="exp-main"><span class="exp-title">Render a rotating Kerr black hole</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 03 / Experiment 14</p>
+            <p>Frame dragging and the asymmetric shadow of a spinning hole.</p>
+            <dl><dt>GPU lesson</dt><dd>Register pressure and branch divergence in complex geodesic kernels.</dd><dt>Measures</dt><dd>Occupancy, frame time vs spin.</dd></dl>
+            <p class="chips"><span>Relativity</span><span>HPC</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="relativity hpc">
+        <details>
+          <summary><span class="num">15</span><span class="exp-main"><span class="exp-title">Build a real-time relativistic renderer</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 03 / Experiment 15</p>
+            <p>An interactive viewer for a black hole and its accretion disk.</p>
+            <dl><dt>GPU lesson</dt><dd>Real-time frame budgets, precomputation and graphics interop.</dd><dt>Measures</dt><dd>Frames per second at target resolution.</dd></dl>
+            <p class="chips"><span>Relativity</span><span>HPC</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+    </ol>
+  </details>
+  <details class="chapter c4">
+    <summary class="ch-head">
+      <span class="ch-label">Chapter 04</span>
+      <span class="ch-count">0/5 <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
+      <span class="ch-title">Detecting the Invisible</span>
+      <span class="ch-desc">Real observational data, signal processing and streaming AI.</span>
+      <span class="ch-tools">GWOSC open data · cuFFT · CUDA streams</span>
+      <svg class="motif" viewBox="0 0 80 80" aria-hidden="true"><path d="M2 40 H18 Q22 40 24 36 T28 40 T32 32 T36 48 T40 24 T44 56 T48 30 T52 44 T56 40 H78"/></svg>
+    </summary>
+    <ol class="exps">
+      <li class="exp" data-status="planned" data-topics="astro">
+        <details>
+          <summary><span class="num">16</span><span class="exp-main"><span class="exp-title">Reproduce the first gravitational-wave detection</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 04 / Experiment 16</p>
+            <p>Recover GW150914 from public LIGO strain data.</p>
+            <dl><dt>GPU lesson</dt><dd>FFT-based whitening and band-pass filtering of real detector data.</dd><dt>Measures</dt><dd>Recovered signal-to-noise ratio.</dd></dl>
+            <p class="chips"><span>Astrophysics</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="astro hpc">
+        <details>
+          <summary><span class="num">17</span><span class="exp-main"><span class="exp-title">Accelerate matched filtering on GPU</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 04 / Experiment 17</p>
+            <p>Correlate strain data against a bank of waveform templates.</p>
+            <dl><dt>GPU lesson</dt><dd>Batched FFT correlation across a template bank.</dd><dt>Measures</dt><dd>Templates per second, CPU vs GPU.</dd></dl>
+            <p class="chips"><span>Astrophysics</span><span>HPC</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="astro sciml">
+        <details>
+          <summary><span class="num">18</span><span class="exp-main"><span class="exp-title">Train AI to detect black hole mergers</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 04 / Experiment 18</p>
+            <p>A neural detector trained on simulated signals in real noise.</p>
+            <dl><dt>GPU lesson</dt><dd>Data pipelines and mixed-precision training.</dd><dt>Measures</dt><dd>Detection rate at fixed false-alarm rate.</dd></dl>
+            <p class="chips"><span>Astrophysics</span><span>Scientific ML</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="astro sciml">
+        <details>
+          <summary><span class="num">19</span><span class="exp-main"><span class="exp-title">Infer black hole masses from waveforms</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 04 / Experiment 19</p>
+            <p>Estimate source parameters from detected signals.</p>
+            <dl><dt>GPU lesson</dt><dd>Batched likelihood evaluation for parameter inference.</dd><dt>Measures</dt><dd>Posterior accuracy, time to posterior.</dd></dl>
+            <p class="chips"><span>Astrophysics</span><span>Scientific ML</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="astro hpc">
+        <details>
+          <summary><span class="num">20</span><span class="exp-main"><span class="exp-title">Build a streaming gravitational-wave detector</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 04 / Experiment 20</p>
+            <p>Process strain data as it arrives, with low latency.</p>
+            <dl><dt>GPU lesson</dt><dd>Overlap transfer and compute with CUDA streams.</dd><dt>Measures</dt><dd>End-to-end latency, sustained throughput.</dd></dl>
+            <p class="chips"><span>Astrophysics</span><span>HPC</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+    </ol>
+  </details>
+  <details class="chapter c5">
+    <summary class="ch-head">
+      <span class="ch-label">Chapter 05</span>
+      <span class="ch-count">0/5 <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
+      <span class="ch-title">AI Discovers Physics</span>
+      <span class="ch-desc">Scientific machine learning and training systems.</span>
+      <span class="ch-tools">PyTorch · JAX · NCCL</span>
+      <svg class="motif" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 20 L40 28" opacity=".5"/><path d="M12 20 L40 52" opacity=".5"/><path d="M12 40 L40 28" opacity=".5"/><path d="M12 40 L40 52" opacity=".5"/><path d="M12 60 L40 28" opacity=".5"/><path d="M12 60 L40 52" opacity=".5"/><path d="M40 28 L68 40" opacity=".5"/><path d="M40 52 L68 40" opacity=".5"/><circle cx="12" cy="20" r="3.5" class="f"/><circle cx="12" cy="40" r="3.5" class="f"/><circle cx="12" cy="60" r="3.5" class="f"/><circle cx="40" cy="28" r="3.5" class="f"/><circle cx="40" cy="52" r="3.5" class="f"/><circle cx="68" cy="40" r="3.5" class="f"/></svg>
+    </summary>
+    <ol class="exps">
+      <li class="exp" data-status="planned" data-topics="quantum sciml">
+        <details>
+          <summary><span class="num">21</span><span class="exp-main"><span class="exp-title">Train a neural network to solve Schrödinger&#x27;s equation</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 05 / Experiment 21</p>
+            <p>Physics-informed networks for bound states.</p>
+            <dl><dt>GPU lesson</dt><dd>Cost of autodiff derivatives inside the loss.</dd><dt>Measures</dt><dd>Energy error vs exact solution.</dd></dl>
+            <p class="chips"><span>Quantum</span><span>Scientific ML</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="quantum sciml">
+        <details>
+          <summary><span class="num">22</span><span class="exp-main"><span class="exp-title">Learn quantum ground states with neural networks</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 05 / Experiment 22</p>
+            <p>Neural-network wavefunctions with variational Monte Carlo.</p>
+            <dl><dt>GPU lesson</dt><dd>GPU sampling inside the training loop.</dd><dt>Measures</dt><dd>Ground-state energy vs exact diagonalization.</dd></dl>
+            <p class="chips"><span>Quantum</span><span>Scientific ML</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="astro sciml">
+        <details>
+          <summary><span class="num">23</span><span class="exp-main"><span class="exp-title">Let AI rediscover Newton&#x27;s gravitational law</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 05 / Experiment 23</p>
+            <p>Recover the inverse-square law from simulated orbits.</p>
+            <dl><dt>GPU lesson</dt><dd>Parallel evaluation of symbolic-regression candidates.</dd><dt>Measures</dt><dd>Recovered law, robustness to noise.</dd></dl>
+            <p class="chips"><span>Astrophysics</span><span>Scientific ML</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="astro sciml">
+        <details>
+          <summary><span class="num">24</span><span class="exp-main"><span class="exp-title">Train a surrogate for cosmological simulations</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 05 / Experiment 24</p>
+            <p>Learn to emulate expensive simulation outputs.</p>
+            <dl><dt>GPU lesson</dt><dd>Training on simulation output: I/O and data loading at scale.</dd><dt>Measures</dt><dd>Surrogate error, speed-up vs simulation.</dd></dl>
+            <p class="chips"><span>Astrophysics</span><span>Scientific ML</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="sciml hpc">
+        <details>
+          <summary><span class="num">25</span><span class="exp-main"><span class="exp-title">Scale scientific model training across GPUs</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 05 / Experiment 25</p>
+            <p>Data- and model-parallel training of a scientific model.</p>
+            <dl><dt>GPU lesson</dt><dd>Communication scaling across devices.</dd><dt>Measures</dt><dd>Scaling efficiency, time to accuracy.</dd></dl>
+            <p class="chips"><span>Scientific ML</span><span>HPC</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+    </ol>
+  </details>
+  <details class="chapter c6">
+    <summary class="ch-head">
+      <span class="ch-label">Chapter 06</span>
+      <span class="ch-count">0/5 <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
+      <span class="ch-title">Towards Fundamental Reality</span>
+      <span class="ch-desc">Many-body systems, quantum information and advanced HPC.</span>
+      <span class="ch-tools">cuTENSOR · cuSOLVER · cuQuantum</span>
+      <svg class="motif" viewBox="0 0 80 80" aria-hidden="true"><path d="M8 60 L24 44 L40 60 L56 44 L72 60 M24 44 L32 28 L48 28 L56 44 M32 28 L40 14 L48 28"/><rect x="20" y="40" width="8" height="8" class="f"/><rect x="52" y="40" width="8" height="8" class="f"/><rect x="28" y="24" width="8" height="8" class="f"/><rect x="44" y="24" width="8" height="8" class="f"/><rect x="36" y="10" width="8" height="8" class="f"/></svg>
+    </summary>
+    <ol class="exps">
+      <li class="exp" data-status="planned" data-topics="quantum">
+        <details>
+          <summary><span class="num">26</span><span class="exp-main"><span class="exp-title">Simulate quantum phase transitions</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 06 / Experiment 26</p>
+            <p>Locate a critical point in a quantum spin chain.</p>
+            <dl><dt>GPU lesson</dt><dd>Sparse matrix–vector products for exact diagonalization.</dd><dt>Measures</dt><dd>Critical point vs known value, runtime vs size.</dd></dl>
+            <p class="chips"><span>Quantum</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="quantum">
+        <details>
+          <summary><span class="num">27</span><span class="exp-main"><span class="exp-title">Calculate entanglement entropy</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 06 / Experiment 27</p>
+            <p>Entanglement scaling across a phase transition.</p>
+            <dl><dt>GPU lesson</dt><dd>Dense SVD with cuSOLVER.</dd><dt>Measures</dt><dd>Area-law vs volume-law scaling.</dd></dl>
+            <p class="chips"><span>Quantum</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="quantum">
+        <details>
+          <summary><span class="num">28</span><span class="exp-main"><span class="exp-title">Simulate quantum information scrambling</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 06 / Experiment 28</p>
+            <p>How fast local information spreads in a many-body system.</p>
+            <dl><dt>GPU lesson</dt><dd>Time evolution of many-body states at scale.</dd><dt>Measures</dt><dd>Out-of-time-order correlator growth.</dd></dl>
+            <p class="chips"><span>Quantum</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="quantum hpc">
+        <details>
+          <summary><span class="num">29</span><span class="exp-main"><span class="exp-title">Build a tensor-network quantum simulator</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 06 / Experiment 29</p>
+            <p>Matrix product states for systems too large for state vectors.</p>
+            <dl><dt>GPU lesson</dt><dd>Tensor contractions with cuTENSOR and contraction ordering.</dd><dt>Measures</dt><dd>Accuracy vs bond dimension, runtime.</dd></dl>
+            <p class="chips"><span>Quantum</span><span>HPC</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+      <li class="exp" data-status="planned" data-topics="quantum relativity">
+        <details>
+          <summary><span class="num">30</span><span class="exp-main"><span class="exp-title">Explore emergent geometry in a holographic toy model</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <div class="exp-body">
+            <p class="eyebrow">Chapter 06 / Experiment 30</p>
+            <p>Tensor-network toy models linking entanglement and geometry.</p>
+            <dl><dt>GPU lesson</dt><dd>Graph-structured tensor contractions.</dd><dt>Measures</dt><dd>Qualitative reproduction of known toy-model results.</dd></dl>
+            <p class="chips"><span>Quantum</span><span>Relativity</span></p>
+            <p class="pm-h">Planned publication materials</p>
+            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+          </div>
+        </details>
+      </li>
+    </ol>
+  </details>
+</section>
+
+<section class="philosophy" aria-labelledby="ph-h">
+  <h2 id="ph-h">Research philosophy</h2>
+  <p class="lead">Every result begins with a tested CPU reference, a strong baseline and a profiler trace.</p>
+  <div class="ph-grid">
+    <ul>
+      <li>Mathematical foundations</li>
+      <li>Reference implementation</li>
+      <li>Optimized implementation</li>
+      <li>Benchmark methodology</li>
+    </ul>
+    <ul>
+      <li>Accuracy validation</li>
+      <li>Raw measurements</li>
+      <li>Reproducibility notes</li>
+    </ul>
+  </div>
+  <p class="sign">Independent research. Openly published. All 30 experiments are planned; none has results yet.</p>
+</section>
+
+<section class="hardware" aria-labelledby="hw-h">
+  <h2 id="hw-h">Hardware laboratory</h2>
+  <ul class="hw">
+    <li><svg class="chip" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><b>RTX PRO 4500</b><span>Blackwell · 32 GB</span></li>
+    <li><svg class="chip" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><b>H200</b><span>Hopper · 141 GB</span></li>
+    <li><svg class="chip" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><b>B200</b><span>Blackwell · planned</span></li>
+    <li><svg class="chip" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><b>Multi-node</b><span>Distributed · planned</span></li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <p>Independent research. Not affiliated with NVIDIA.</p>
+  <p>Built for curiosity. Measured in precision.</p>
+  <p class="foot-links"><a href="../../">← llmaza.github.io</a><span>Accelerating intelligence. Computing the universe.</span></p>
+</footer>
+<button class="scroll-down" type="button" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+</div>
+
+<script>
+(function () {
+  // filters: one status + optional topics (any match)
+  var state = { status: "all", topics: [] };
+  var btns = document.querySelectorAll(".filters button");
+  var exps = document.querySelectorAll(".exp");
+  var chapters = document.querySelectorAll(".chapter");
+  var empty = document.querySelector(".empty");
+  function apply() {
+    var shown = 0;
+    exps.forEach(function (e) {
+      var okS = state.status === "all" || e.dataset.status === state.status;
+      var t = e.dataset.topics.split(" ");
+      var okT = !state.topics.length || state.topics.some(function (x) { return t.indexOf(x) > -1; });
+      e.hidden = !(okS && okT);
+      if (!e.hidden) shown++;
+    });
+    chapters.forEach(function (c) { c.hidden = !c.querySelector(".exp:not([hidden])"); });
+    empty.hidden = shown > 0;
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.dataset.filter === "status") {
+        state.status = b.dataset.value;
+        document.querySelectorAll('[data-filter="status"]').forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      } else {
+        var on = b.getAttribute("aria-pressed") !== "true";
+        b.setAttribute("aria-pressed", String(on));
+        state.topics = on ? state.topics.concat(b.dataset.value) : state.topics.filter(function (x) { return x !== b.dataset.value; });
+      }
+      apply();
+    });
+  });
+  // scroll-down button: one screen at a time, hidden near the end of the page
+  var sd = document.querySelector(".scroll-down");
+  sd.addEventListener("click", function () { window.scrollBy({ top: window.innerHeight * 0.8, behavior: "smooth" }); });
+  function sdSync() { sd.hidden = window.innerHeight + window.scrollY > document.body.scrollHeight - 160; }
+  window.addEventListener("scroll", sdSync, { passive: true }); sdSync();
+  // share: native share sheet where available, otherwise copy the link
+  var share = document.getElementById("share");
+  share.addEventListener("click", function () {
+    var data = { title: document.title, url: location.href };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () {
+      var s = share.querySelector("span"); s.textContent = "Link copied"; setTimeout(function () { s.textContent = "Share"; }, 1800);
+    });
+  });
+})();
+</script>
+</body>
+</html>
