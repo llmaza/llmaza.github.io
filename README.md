@@ -36,3 +36,17 @@ Each program's chapters, experiments and hardware live in a generator script:
 - Cosmos: edit `tools/build_cosmos.py`, then run `python3 tools/build_cosmos.py cuda/cosmos/index.html`.
 
 To mark an experiment as published, set its status in the generated HTML (`data-status`), then update the counters and progress bars.
+
+### GPU MODE Learning Lab (`cuda/gpumode/`)
+A personal study companion: 18 GPU fundamentals topics plus a browser for public GPU MODE problems. It is static and uses vanilla JS; progress, notes and bookmarks live in `localStorage` (`gmlab:v1`) and can be exported or imported as JSON. The AI assistant only builds prompts (copy, or open in ChatGPT). There is no backend and no API key.
+
+- **Topics:** edit `cuda/gpumode/topics.js` by hand.
+- **Problems:** `cuda/gpumode/problems.js` is generated. To refresh it:
+  ```sh
+  git clone --depth 1 https://github.com/gpu-mode/reference-kernels /tmp/rk
+  curl -s https://www.gpumode.com/api/leaderboard-summaries > /tmp/lb.json
+  python3 tools/build_gpumode_problems.py /tmp/rk /tmp/lb.json cuda/gpumode/problems.js   # needs PyYAML
+  ```
+  New upstream problems must be added to `NOTES` (skills and concepts) in the script. Only the leaderboard id, GPUs and deadline are kept from the API; no scores. Update the snapshot date in `gpumode.js` too.
+- **Licensing:** problem statements come from reference-kernels (June 9 Researcher Reciprocity License). Keep the per-problem attribution and the license link. Lectures (Apache-2.0) are linked, not copied.
+- **AI policy:** each problem has an `ai` field: `tutor` allows all actions, `concepts` disables hints and code walkthroughs, and `off` hides the assistant. If a competition's rules restrict AI help, set the field for its problems.

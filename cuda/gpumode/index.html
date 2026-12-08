@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU MODE Learning Lab · Azamat Ryskulbekov</title>
+<meta name="description" content="A personal learning companion for GPU programming fundamentals and public GPU MODE kernel competition problems. Independent; not an official GPU MODE product.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://llmaza.github.io/cuda/gpumode/">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="gpumode.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+  <header class="top">
+    <a class="owner" href="../../">Azamat Ryskulbekov</a>
+    <p class="crumb"><a href="../../#research">Independent Research</a> / <a href="../">CUDA</a> / GPU MODE Lab</p>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <p class="kicker"><span class="dot"></span>Learning workspace</p>
+      <h1>GPU MODE <span class="accent">Learning Lab</span></h1>
+      <p class="sub">Master GPU programming, understand hardware and solve real kernel optimization challenges.</p>
+      <p class="note">An independent, personal learning companion. Not an official GPU MODE product and not affiliated with GPU MODE or NVIDIA. Progress is stored only in this browser.</p>
+    </section>
+
+    <section class="progress" aria-label="My progress">
+      <div class="stat"><span class="lbl">Topics studied</span><span class="val" id="pg-topics">0 / 18</span><div class="bar"><i id="pg-topics-bar"></i></div></div>
+      <div class="stat"><span class="lbl">Problems solved</span><span class="val" id="pg-solved">0 / 0</span><div class="bar"><i id="pg-solved-bar"></i></div></div>
+      <div class="stat"><span class="lbl">Attempted</span><span class="val" id="pg-attempted">0</span></div>
+      <div class="stat"><span class="lbl">Bookmarks</span><span class="val" id="pg-bookmarks">0</span></div>
+      <div class="pg-actions">
+        <button type="button" class="btn ghost" id="export">Export progress</button>
+        <label class="btn ghost" for="import">Import<input type="file" id="import" accept="application/json" hidden></label>
+        <button type="button" class="btn ghost" id="reset">Reset</button>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Sections">
+      <a href="#fundamentals">GPU Fundamentals</a>
+      <a href="#problems">Competition Problems</a>
+      <a href="#about-ai">About the AI assistant</a>
+    </nav>
+
+    <section id="fundamentals" class="block">
+      <div class="block-head">
+        <h2>GPU Fundamentals</h2>
+        <p>Eighteen topics, ordered from beginner to advanced. Open a topic for the explanation, code, formulas, official references and an AI study prompt.</p>
+      </div>
+      <div class="filters" role="search">
+        <input type="search" id="t-q" placeholder="Search topics" aria-label="Search topics">
+        <select id="t-level" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        <select id="t-status" aria-label="Status"><option value="">Any status</option><option value="todo">Not started</option><option value="studying">Studying</option><option value="done">Studied</option></select>
+        <label class="chk"><input type="checkbox" id="t-bm"> Bookmarked</label>
+        <span class="count" id="t-count"></span>
+      </div>
+      <div id="topic-list" class="list"></div>
+    </section>
+
+    <section id="problems" class="block">
+      <div class="block-head">
+        <h2>Competition Problems</h2>
+        <p>Public problems from <a href="https://github.com/gpu-mode/reference-kernels">gpu-mode/reference-kernels</a>, with links to their leaderboards on <a href="https://www.gpumode.com/">gpumode.com</a>. Upstream publishes no difficulty ratings, so the difficulty filter uses my own rating once I set one.</p>
+      </div>
+      <div class="filters" role="search">
+        <input type="search" id="p-q" placeholder="Search problems, skills, GPUs" aria-label="Search problems">
+        <select id="p-comp" aria-label="Competition"><option value="">All competitions</option></select>
+        <select id="p-arch" aria-label="Architecture"><option value="">All architectures</option></select>
+        <select id="p-diff" aria-label="My difficulty"><option value="">Any difficulty</option><option value="easy">Easy (mine)</option><option value="medium">Medium (mine)</option><option value="hard">Hard (mine)</option><option value="none">Not rated yet</option></select>
+        <select id="p-status" aria-label="Status"><option value="">Any status</option><option value="todo">Not started</option><option value="attempted">Attempted</option><option value="solved">Solved</option></select>
+        <select id="p-open" aria-label="Leaderboard state"><option value="">Open and closed</option><option value="open">Open leaderboards</option><option value="closed">Closed leaderboards</option></select>
+        <label class="chk"><input type="checkbox" id="p-bm"> Bookmarked</label>
+        <span class="count" id="p-count"></span>
+      </div>
+      <div id="problem-list" class="list"></div>
+    </section>
+
+    <section id="about-ai" class="block about">
+      <h2>About the AI assistant</h2>
+      <p>Every topic and problem has a prompt builder. Pick a quick action, optionally add your own question, then copy the prompt or open it in ChatGPT. There is no backend and no API key: nothing leaves this page unless you choose to paste or open the prompt.</p>
+      <p>The prompt asks the model to act as a senior CUDA performance engineer teaching an ML engineer, and to explain <em>why</em> an optimization works in terms of hardware rather than hand over optimized code.</p>
+      <p>For competition problems, the prompt also tells the model not to write a complete submission. As of the snapshot date I found no rule in <a href="https://github.com/gpu-mode/reference-kernels">reference-kernels</a> or on gpumode.com that forbids AI assistance; GPU MODE publicly discusses AI-written kernels. Rules can differ per competition and sponsor, so check the competition announcement before submitting. Each problem carries an AI policy flag, so assistance can be limited or switched off for a problem if its rules require it.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p id="attribution"></p>
+    <p>Lecture material is linked, not copied, from <a href="https://github.com/gpu-mode/lectures">gpu-mode/lectures</a> (Apache-2.0). GPU MODE and NVIDIA names are used only to identify the referenced material; no endorsement implied.</p>
+    <p class="foot-nav"><a href="../">← CUDA programs</a><a href="../inference/">CUDA &amp; Inference</a><a href="../cosmos/">CUDA &amp; Cosmos</a></p>
+  </footer>
+</div>
+<noscript><p class="page">This learning lab needs JavaScript for the topic and problem browsers.</p></noscript>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="topics.js?v=1"></script>
+<script src="problems.js?v=1"></script>
+<script src="gpumode.js?v=1"></script>
+</body>
+</html>

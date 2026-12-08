@@ -39,10 +39,22 @@
   .go { margin-top:1.3rem; display:flex; justify-content:center; align-items:center; gap:.5rem; padding:.85rem 1rem; border-radius:999px; font-weight:600; text-decoration:none; border:1px solid; transition:background .2s,color .2s; }
   .inf .go { color:var(--green); border-color:rgba(118,185,0,.55); } .inf .go:hover { background:var(--green); color:#0b120a; }
   .cos .go { color:var(--indigo); border-color:rgba(138,148,255,.55); } .cos .go:hover { background:var(--indigo); color:#0b0d1c; }
+  .lab { margin-top:1.4rem; border:1px solid rgba(240,166,64,.28); border-radius:20px; padding:1.7rem 1.8rem; background:linear-gradient(135deg,rgba(240,166,64,.10),rgba(240,166,64,.02) 55%,#12100d); display:grid; grid-template-columns:1.4fr 1fr; gap:1.2rem 2rem; align-items:center; }
+  .lab .k { color:#f0a640; }
+  .lab h2 { margin:.3rem 0 .4rem; font-size:clamp(1.5rem,3.4vw,2rem); line-height:1.2; }
+  .lab h2 span { color:#f0a640; }
+  .lab p { margin:0; color:var(--text-2); }
+  .lab .lab-pg { margin-top:.7rem; font-size:.88rem; color:var(--muted); }
+  .entries { display:flex; flex-direction:column; gap:.6rem; }
+  .entry { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.9rem 1.1rem; border:1px solid rgba(240,166,64,.4); border-radius:14px; color:var(--text); text-decoration:none; transition:background .2s,border-color .2s; }
+  .entry small { display:block; color:var(--muted); font-size:.84rem; }
+  .entry b { font-weight:600; }
+  .entry span[aria-hidden] { color:#f0a640; }
+  .entry:hover { background:rgba(240,166,64,.10); border-color:#f0a640; }
   footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; border-top:1px solid var(--line); margin-top:3rem; padding:1.6rem 0 2.6rem; color:var(--muted); font-size:.9rem; }
   footer a { color:var(--text-2); text-decoration:none; }
   :focus-visible { outline:2px solid var(--text); outline-offset:3px; border-radius:6px; }
-  @media (max-width:720px) { .page { padding:0 16px; } .cards { grid-template-columns:1fr; } }
+  @media (max-width:720px) { .page { padding:0 16px; } .cards, .lab { grid-template-columns:1fr; } .lab { padding:1.4rem; } }
 </style>
 </head>
 <body>
@@ -79,7 +91,25 @@
       </div>
     </article>
   </div>
+  <section class="lab" aria-labelledby="lab-title">
+    <div>
+      <span class="k">Learning workspace</span>
+      <h2 id="lab-title">GPU MODE <span>— Learning Lab</span></h2>
+      <p>Master GPU programming, understand hardware and solve real kernel optimization challenges.</p>
+      <p class="lab-pg" id="lab-pg" hidden></p>
+    </div>
+    <div class="entries">
+      <a class="entry" href="gpumode/#fundamentals"><span><b>GPU Fundamentals</b><small>18 topics, beginner to advanced</small></span><span aria-hidden="true">→</span></a>
+      <a class="entry" href="gpumode/#problems"><span><b>Competition Problems</b><small>Public GPU MODE problem sets</small></span><span aria-hidden="true">→</span></a>
+    </div>
+  </section>
   <footer><a href="../">← llmaza.github.io</a><span>Independent research. Not affiliated with NVIDIA.</span></footer>
 </div>
+<script>
+(function(){try{var s=JSON.parse(localStorage.getItem("gmlab:v1"));if(!s)return;
+var t=Object.values(s.topics||{}).filter(function(v){return v==="done"}).length,
+p=Object.values(s.problems||{}).filter(function(v){return v==="solved"}).length,
+e=document.getElementById("lab-pg");e.textContent="My progress: "+t+" topics studied · "+p+" problems solved";e.hidden=false;}catch(_){}})();
+</script>
 </body>
 </html>
