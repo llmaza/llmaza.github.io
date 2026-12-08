@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUDA research programs · Azamat Ryskulbekov</title>
+<meta name="description" content="Two independent research programs: CUDA &amp; Inference (GPU kernels, LLM serving, distributed inference) and CUDA &amp; Cosmos (astrophysics, quantum simulation, relativity).">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://llmaza.github.io/cuda/">
+<meta name="theme-color" content="#0c0e10">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#0c0e10; --line:#22272b; --text:#eceff1; --text-2:#b8bec3; --muted:#8a9197; --green:#76b900; --indigo:#8a94ff; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 0 32px; }
+  .top { border-top:1px solid var(--line); margin-top:28px; padding-top:28px; }
+  .owner { font:600 .74rem/1 inherit; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); text-decoration:none; }
+  .crumb { margin:.6rem 0 0; color:var(--text-2); font-size:1.05rem; } .crumb a { color:inherit; text-decoration:none; }
+  h1 { font:700 clamp(2rem,5vw,2.9rem)/1.15 inherit; margin:2.6rem 0 .8rem; }
+  h1 .g { color:var(--green); } h1 .c { background:linear-gradient(90deg,#5B6CFF,#8A5CFF 55%,#7FD6FF); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede { color:var(--text-2); font-size:1.12rem; max-width:60ch; margin:0 0 2.4rem; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+  .card { display:flex; flex-direction:column; gap:.5rem; padding:1.6rem; border-radius:16px; text-decoration:none; color:var(--text); border:1px solid var(--line); transition:border-color .2s, transform .2s; }
+  .card:hover { transform: translateY(-2px); }
+  .inf { background:linear-gradient(160deg,rgba(118,185,0,.12),rgba(12,14,16,0) 60%); } .inf:hover { border-color:var(--green); }
+  .cos { background:linear-gradient(160deg,rgba(91,108,255,.16),rgba(138,92,255,.06) 40%,rgba(12,14,16,0) 70%); } .cos:hover { border-color:var(--indigo); }
+  .k { font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; } .inf .k { color:var(--green); } .cos .k { color:var(--indigo); }
+  .card h2 { margin:.2rem 0 0; font-size:1.7rem; } .card p { margin:0; color:var(--text-2); }
+  .card .tag { font-size:1.15rem; color:var(--text); margin-top:.2rem; }
+  .meta { color:var(--muted); font-size:.9rem; margin-top:auto; padding-top:1rem; }
+  .go { font-weight:600; } .inf .go { color:var(--green); } .cos .go { color:var(--indigo); }
+  footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; border-top:1px solid var(--line); margin-top:3rem; padding:1.6rem 0 2.6rem; color:var(--muted); font-size:.9rem; }
+  footer a { color:var(--text-2); text-decoration:none; }
+  :focus-visible { outline:2px solid var(--text); outline-offset:3px; border-radius:6px; }
+  @media (max-width:720px) { .page { padding:0 16px; } .cards { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="owner" href="../">Azamat Ryskulbekov</a>
+    <p class="crumb"><a href="../#research">Independent Research</a> / CUDA</p>
+  </header>
+  <h1><span class="g">Accelerating intelligence.</span><br><span class="c">Computing the universe.</span></h1>
+  <p class="lede">Two independent research programs for 2027, sharing one discipline: a strong baseline, profiler evidence and reproducible raw results for every claim.</p>
+  <div class="cards">
+    <a class="card inf" href="inference/">
+      <span class="k">CUDA &amp; Inference</span>
+      <h2>Inference</h2>
+      <p class="tag">Accelerating intelligence.</p>
+      <p>GPU kernels, LLM serving and distributed inference engineering, from a minimal decoder to upstream contributions.</p>
+      <p class="meta">30 experiments · 6 chapters · 0 published</p>
+      <span class="go">Open program →</span>
+    </a>
+    <a class="card cos" href="cosmos/">
+      <span class="k">CUDA &amp; Cosmos</span>
+      <h2>Cosmos</h2>
+      <p class="tag">Computing the universe.</p>
+      <p>Astrophysics, quantum simulation and relativity as GPU performance problems, from planetary orbits to holographic toy models.</p>
+      <p class="meta">30 experiments · 6 chapters · 0 published</p>
+      <span class="go">Open program →</span>
+    </a>
+  </div>
+  <footer><a href="../">← llmaza.github.io</a><span>Independent research. Not affiliated with NVIDIA.</span></footer>
+</div>
+</body>
+</html>

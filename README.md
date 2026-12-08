@@ -24,5 +24,15 @@ After editing `style.css`, bump the `?v=` number on `style.css` and `site.js` in
 
 Preview locally with `python3 -m http.server` and open http://localhost:8000.
 
-## CUDA & Cosmos program page
-`cuda/cosmos/` is a standalone dark page with its own `cosmos.css`. It is not linked from the homepage yet and carries `noindex`. Its experiments, chapters and hardware live in `tools/build_cosmos.py`. Edit that file, then run `python3 tools/build_cosmos.py cuda/cosmos/index.html`. To mark an experiment as published, change its `data-status` and update the counters and progress bars.
+## CUDA research programs
+- **`cuda/`:** a hub page linking the two programs.
+- **`cuda/inference/`:** experiment content taken from the author's "CUDA & Inference" roadmap (Dec 2026).
+- **`cuda/cosmos/`:** the second program.
+
+All three pages are standalone dark pages with their own CSS. None is linked from the homepage yet, and all carry `noindex`; remove that tag and add a nav link when you're ready.
+
+Each program's chapters, experiments and hardware live in a generator script:
+- Inference: edit `tools/build_inference.py`, then run `python3 tools/build_inference.py cuda/inference/index.html`.
+- Cosmos: edit `tools/build_cosmos.py`, then run `python3 tools/build_cosmos.py cuda/cosmos/index.html`.
+
+To mark an experiment as published, set its status in the generated HTML (`data-status`), then update the counters and progress bars.
