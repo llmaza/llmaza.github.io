@@ -72,22 +72,41 @@ PM = "".join(f'<li><span>{x}</span>{LOCK}</li>' for x in ["Technical article","S
 INFO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>'
 CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>'
 
+# Experiments that have started. Keys are experiment numbers (1-30).
+# status: "in-progress" | "published"; dir is relative to cuda/cosmos/.
+STATUS = {
+    3: {"status": "in-progress", "label": "Measured · E00–E08", "dir": "experiments/03-nbody", "story": "experiments/03-nbody/story/"},
+}
+
 chap_html=[]
 n=0
 for ci,(title,desc,tools,kind,exps) in enumerate(CHAPTERS,1):
     rows=[]
     for (t,d,lesson,measures,topics) in exps:
         n+=1
-        rows.append(f'''      <li class="exp" data-status="planned" data-topics="{topics}">
+        st = STATUS.get(n)
+        status_key, status_label = (st["status"], st["label"]) if st else ("planned", "Planned")
+        if st:
+            gh = "https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/" + st["dir"]
+            story = (f'<p class="exp-read"><a class="btn primary" href="{st["story"]}">Read the story →</a>'
+                     f'<a class="btn" href="{st["dir"]}/">Lab notes</a></p>') if st.get("story") else ""
+            materials = (story + f'<p class="pm-h">Publication materials</p><ul class="pm">'
+                         + (f'<li><a href="{st["story"]}">Illustrated story</a><span class="pm-s">Published</span></li>' if st.get("story") else "")
+                         + f'<li><a href="{st["dir"]}/">Lab notes (technical article)</a><span class="pm-s">{st["label"]}</span></li>'
+                         f'<li><a href="{gh}/EXPERIMENT.md">Research notebook</a><span class="pm-s">13 sections</span></li>'
+                         f'<li><a href="{gh.replace("/blob/", "/tree/")}/src">Source code</a><span class="pm-s">CUDA + FP64 reference</span></li>'
+                         f'<li><a href="{gh.replace("/blob/", "/tree/")}/results">Raw benchmark data</a><span class="pm-s">E00–E08</span></li></ul>')
+        else:
+            materials = f'<p class="pm-h">Planned publication materials</p>\n            <ul class="pm">{PM}</ul>'
+        rows.append(f'''      <li class="exp" data-status="{status_key}" data-topics="{topics}">
         <details>
-          <summary><span class="num">{n:02d}</span><span class="exp-main"><span class="exp-title">{html.escape(t)}</span><span class="exp-status">Planned</span></span>{INFO}</summary>
+          <summary><span class="num">{n:02d}</span><span class="exp-main"><span class="exp-title">{html.escape(t)}</span><span class="exp-status">{status_label}</span></span>{INFO}</summary>
           <div class="exp-body">
             <p class="eyebrow">Chapter {ci:02d} / Experiment {n:02d}</p>
             <p>{html.escape(d)}</p>
             <dl><dt>GPU lesson</dt><dd>{html.escape(lesson)}</dd><dt>Measures</dt><dd>{html.escape(measures)}</dd></dl>
             <p class="chips">{"".join(f'<span>{TOPIC_NAME[t]}</span>' for t in topics.split())}</p>
-            <p class="pm-h">Planned publication materials</p>
-            <ul class="pm">{PM}</ul>
+            {materials}
           </div>
         </details>
       </li>''')
@@ -158,7 +177,7 @@ PAGE=f'''<!doctype html>
 <meta property="og:url" content="https://llmaza.github.io/cuda/cosmos/">
 <meta name="theme-color" content="#0B0F19">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="cosmos.css?v=1">
+<link rel="stylesheet" href="cosmos.css?v=3">
 </head>
 <body>
 <a class="skip" href="#roadmap">Skip to roadmap</a>
@@ -173,6 +192,7 @@ PAGE=f'''<!doctype html>
   <p class="kicker"><span class="dot"></span>Independent research program — 2027</p>
   <h1><span>CUDA &amp;</span><span class="accent">COSMOS</span></h1>
   {HERO}
+  <a class="feature" href="experiments/03-nbody/story/"><span class="feature-k">New · Experiment 03</span><span class="feature-t">100,000 Bodies: a gravity simulation on the GPU</span><span class="feature-s">The optimization that made it slower, the one line that hid a 1.33× speedup, and an honest race against NVIDIA&rsquo;s own code.</span><span class="feature-go">Read the story →</span></a>
   <p class="mission">Computing the universe through astrophysics, quantum simulation and GPU performance engineering.</p>
   <p class="topics">Astrophysics · Quantum Physics · Relativity · Scientific Computing</p>
   <p class="actions">
@@ -217,7 +237,7 @@ PAGE=f'''<!doctype html>
       <li>Reproducibility notes</li>
     </ul>
   </div>
-  <p class="sign">Independent research. Openly published. All 30 experiments are planned; none has results yet.</p>
+  <p class="sign">Independent research. Openly published. Experiment 03 has measured results (E00–E08) and a published story; its completion gate is still open.</p>
 </section>
 
 <section class="hardware" aria-labelledby="hw-h">

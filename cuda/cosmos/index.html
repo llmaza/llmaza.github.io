@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://llmaza.github.io/cuda/cosmos/">
 <meta name="theme-color" content="#0B0F19">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="cosmos.css?v=1">
+<link rel="stylesheet" href="cosmos.css?v=3">
 </head>
 <body>
 <a class="skip" href="#roadmap">Skip to roadmap</a>
@@ -54,6 +54,7 @@
   <path d="M370 232 C 440 260, 760 260, 830 232" fill="none" stroke="#E8ECF8" stroke-width="1.5" opacity=".7"/>
   <text x="36" y="420" class="mono">GRAVITY / QUANTUM / SPACETIME</text>
 </svg>
+  <a class="feature" href="experiments/03-nbody/story/"><span class="feature-k">New · Experiment 03</span><span class="feature-t">100,000 Bodies: a gravity simulation on the GPU</span><span class="feature-s">The optimization that made it slower, the one line that hid a 1.33× speedup, and an honest race against NVIDIA&rsquo;s own code.</span><span class="feature-go">Read the story →</span></a>
   <p class="mission">Computing the universe through astrophysics, quantum simulation and GPU performance engineering.</p>
   <p class="topics">Astrophysics · Quantum Physics · Relativity · Scientific Computing</p>
   <p class="actions">
@@ -115,16 +116,15 @@
           </div>
         </details>
       </li>
-      <li class="exp" data-status="planned" data-topics="astro hpc">
+      <li class="exp" data-status="in-progress" data-topics="astro hpc">
         <details>
-          <summary><span class="num">03</span><span class="exp-main"><span class="exp-title">Simulate 100,000 gravitational particles</span><span class="exp-status">Planned</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
+          <summary><span class="num">03</span><span class="exp-main"><span class="exp-title">Simulate 100,000 gravitational particles</span><span class="exp-status">Measured · E00–E08</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg></summary>
           <div class="exp-body">
             <p class="eyebrow">Chapter 01 / Experiment 03</p>
             <p>All-pairs N-body gravity with softening.</p>
             <dl><dt>GPU lesson</dt><dd>Shared-memory tiling of the O(N²) force kernel.</dd><dt>Measures</dt><dd>Interactions per second, roofline position.</dd></dl>
             <p class="chips"><span>Astrophysics</span><span>HPC</span></p>
-            <p class="pm-h">Planned publication materials</p>
-            <ul class="pm"><li><span>Technical article</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Source code</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li><li><span>Raw benchmark data</span><svg class="lock" viewBox="0 0 24 24" aria-label="not yet available"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></li></ul>
+            <p class="exp-read"><a class="btn primary" href="experiments/03-nbody/story/">Read the story →</a><a class="btn" href="experiments/03-nbody/">Lab notes</a></p><p class="pm-h">Publication materials</p><ul class="pm"><li><a href="experiments/03-nbody/story/">Illustrated story</a><span class="pm-s">Published</span></li><li><a href="experiments/03-nbody/">Lab notes (technical article)</a><span class="pm-s">Measured · E00–E08</span></li><li><a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/EXPERIMENT.md">Research notebook</a><span class="pm-s">13 sections</span></li><li><a href="https://github.com/llmaza/llmaza.github.io/tree/main/cuda/cosmos/experiments/03-nbody/src">Source code</a><span class="pm-s">CUDA + FP64 reference</span></li><li><a href="https://github.com/llmaza/llmaza.github.io/tree/main/cuda/cosmos/experiments/03-nbody/results">Raw benchmark data</a><span class="pm-s">E00–E08</span></li></ul>
           </div>
         </details>
       </li>
@@ -559,7 +559,7 @@
       <li>Reproducibility notes</li>
     </ul>
   </div>
-  <p class="sign">Independent research. Openly published. All 30 experiments are planned; none has results yet.</p>
+  <p class="sign">Independent research. Openly published. Experiment 03 has measured results (E00–E08) and a published story; its completion gate is still open.</p>
 </section>
 
 <section class="hardware" aria-labelledby="hw-h">
