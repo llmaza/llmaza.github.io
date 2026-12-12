@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU Microscope · CUDA research</title>
+<meta name="description" content="GPU Microscope: counterfactual GPU kernel performance analysis without hardware performance counters. Measurement core, A/A noise floor and sm_120 Tensor Core rates.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0e10">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#0c0e10; --line:#22272b; --text:#eceff1; --text-2:#b8bec3; --muted:#8a9197; --green:#76b900; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif; }
+  .page { max-width: 860px; margin: 0 auto; padding: 0 32px 64px; }
+  .top { border-top:1px solid var(--line); margin-top:28px; padding-top:28px; }
+  .crumb { margin:0; color:var(--text-2); } .crumb a { color:inherit; text-decoration:none; }
+  h1 { font:700 clamp(1.9rem,5vw,2.6rem)/1.15 inherit; margin:2.2rem 0 .6rem; }
+  h2 { font:600 1.2rem/1.3 inherit; margin:2.4rem 0 .6rem; }
+  p, li { color:var(--text-2); } b, strong { color:var(--text); }
+  .k { font:600 .72rem/1 inherit; letter-spacing:.16em; text-transform:uppercase; color:var(--green); }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; margin:.6rem 0 1rem; }
+  th, td { text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; } td { color:var(--text-2); font-variant-numeric: tabular-nums; }
+  code { font:.88em ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--text); }
+  footer { margin-top:3rem; border-top:1px solid var(--line); padding-top:1.2rem; color:var(--muted); font-size:.85rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  footer a { color:inherit; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top"><p class="crumb"><a href="../">CUDA research</a> / GPU Microscope</p></header>
+  <span class="k">Research instrument · status: MS-02</span>
+  <h1>GPU Microscope</h1>
+  <p>Which change will make this GPU kernel faster, by how much, under what conditions, and how sure are we? GPU Microscope tries to answer that <strong>without hardware performance counters</strong>. It uses controlled interventions, calibrated microbenchmarks, static SASS analysis and power-aware timing. Every number carries its uncertainty. Predictions are written to a hash-chained ledger <em>before</em> they are measured.</p>
+
+  <h2>Approach</h2>
+  <ul>
+    <li><b>Counterfactual output.</b> A predicted change in run time for a named intervention, with an interval. Not a bottleneck label.</li>
+    <li><b>Resource-sensitivity vector.</b> How time responds to each resource (clock, DRAM, L2, shared memory, each pipe, occupancy), including interactions between them.</li>
+    <li><b>Separate uncertainty types.</b> Measurement, hardware model, compiler model, ambiguity between explanations, and distribution shift. Calibration is checked only on held-out kernel families.</li>
+  </ul>
+
+  <h2>MS-01: measurement core (RTX PRO 4500 Blackwell, sm_120)</h2>
+  <p>13 predictions were pre-registered: 10 passed, 3 failed. The failures are kept and investigated.</p>
+  <table>
+    <tr><th>Test</th><th>Result</th></tr>
+    <tr><td>Reproduce the Cosmos E03 latency plateaus</td><td>38.0 / 350.1 / 843 cycles (E03: 38 / 350 / 841)</td></tr>
+    <tr><td>Reproduce the E08 timing-window effect</td><td>burst 1.0717, sustained 1.0000</td></tr>
+    <tr><td>A/A minimum detectable effect, 30 pairs, sustained</td><td>0.04% (DRAM copy) – 0.22% (FMA) – 4.8% (3 µs kernel)</td></tr>
+    <tr><td>Memory clock fixed under load?</td><td><b>No:</b> P1 at 13,365 MHz, not 14,001 (prediction failed)</td></tr>
+    <tr><td>Analysis regenerates byte-identically</td><td>yes</td></tr>
+  </table>
+
+  <h2>MS-01A: Tensor Core instruction rates</h2>
+  <p>Register-only <code>mma.sync</code> chains. Rates are MMAs per SM clock, so they don't depend on the clock frequency. A structural SASS check covers all 45 timed kernels. Correctness was checked narrowly: a single MMA per form, exactly representable inputs and a zero initial accumulator, bit-for-bit against a double-precision reference.</p>
+  <table>
+    <tr><th>Form</th><th>SASS</th><th>MMA/clk/SM</th><th>dense FLOP/clk/SM</th></tr>
+    <tr><td>FP16 m16n8k16, FP32 accumulate</td><td><code>HMMA.16816.F32</code></td><td>0.2498</td><td>1023</td></tr>
+    <tr><td>FP8 e4m3 m16n8k32, FP32 accumulate</td><td><code>QMMA.16832.F32.E4M3.E4M3</code></td><td>0.2498</td><td>2046</td></tr>
+    <tr><td>FP8 e4m3, FP16 accumulate</td><td><code>QMMA.16832.F16.E4M3.E4M3</code></td><td>0.2498</td><td>2046</td></tr>
+    <tr><td>FP8 block-scaled (unit scales)</td><td><code>QMMA.SF.16832.F32.E4M3.E4M3.E8</code></td><td>0.2479</td><td>2031</td></tr>
+  </table>
+  <p>On this workstation GPU, FP8 with FP32 accumulate issues at the same rate as FP16 accumulate. <a href="https://github.com/NVIDIA/cutlass/issues/3732">CUTLASS #3732</a> reports half rate on GeForce cards. Together with another user's RTX PRO 6000 result, this is consistent with product-specific behaviour, not with a property of SM120; it doesn't prove the cause. The block-scaled form is 0.78% slower here. This is an instruction-issue microbenchmark and implies no GEMM speedup.</p>
+
+  <h2>MS-02: Proton trace units vs physical time</h2>
+  <p>Triton's Proton profiler writes scope lengths as cycles/1000 in fields that the Chrome trace format defines as microseconds, while CTA start times are global-timer nanoseconds. Compared with <code>%globaltimer</code> and <code>%clock64</code> read in the same kernel:</p>
+  <ul>
+    <li>All 9,840 of 9,840 same-SM CTA pairs that ran one after another appear to overlap in the trace at about 2.8 GHz.</li>
+    <li>Proton's cycle counts are right: within 0.03% of <code>%clock64</code> in the worst case.</li>
+    <li>Without locked clocks, the best single postmortem frequency is still off by up to ±24.7%. An earlier version of this analysis used the harmonic midpoint (32.8%). It was corrected in a versioned correction, with a regression test.</li>
+  </ul>
+
+  <h2>Upstream contributions</h2>
+  <p>None of these has been merged. Reproduction packages are in <a href="https://github.com/llmaza/gpu-microscope">github.com/llmaza/gpu-microscope</a>.</p>
+  <table>
+    <tr><th>Contribution</th><th>Link</th><th>Status</th></tr>
+    <tr><td>FP8 <code>mma.sync</code> rates on RTX PRO 4500 (data point)</td><td><a href="https://github.com/NVIDIA/cutlass/issues/3732#issuecomment-7650993281">CUTLASS #3732</a></td><td>comment posted</td></tr>
+    <tr><td>Proton trace units: measurements and a docs change</td><td><a href="https://github.com/triton-lang/triton/pull/9660#issuecomment-7651011798">Triton #9660</a></td><td>comment posted; docs PR offered</td></tr>
+    <tr><td>Proton SIGFPE for a kernel without scopes after a scoped kernel</td><td><a href="https://github.com/triton-lang/triton/issues/13238">issue #13238</a>, <a href="https://github.com/triton-lang/triton/pull/13239">PR #13239</a></td><td>open</td></tr>
+    <tr><td>Proton KeyError for a kernel loaded in an earlier session</td><td><a href="https://github.com/triton-lang/triton/issues/13240">issue #13240</a>, <a href="https://github.com/triton-lang/triton/pull/13241">PR #13241</a></td><td>open</td></tr>
+  </table>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>One GPU model, one machine, one driver and CUDA version. Nothing here is a claim about other products.</li>
+    <li>Clocks could not be locked on this platform, and hardware performance counters were not available.</li>
+    <li>The microbenchmarks measure instruction issue and trace units, not application performance.</li>
+  </ul>
+
+  <h2>Principles</h2>
+  <p>No bypassing of profiling permissions. No profiling of other users' processes. No device-level setting changes. Negative results and corrections are published. Code is Apache-2.0.</p>
+
+  <footer><a href="../">← CUDA research</a><span>Independent research. Not affiliated with NVIDIA.</span></footer>
+</div>
+</body>
+</html>
