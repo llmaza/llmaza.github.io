@@ -81,6 +81,13 @@ h1 { font: 900 clamp(3.4rem, 13vw, 9.4rem)/.86 var(--display); letter-spacing: -
 .panel .lbl b { color: var(--acc-l); font-weight: 900; }
 .panel .t { position: absolute; right: 12px; bottom: 10px; font: 500 .72rem var(--mono); color: #6E675D; }
 .panel.dark .t { color: #A39A8B; }
+.vid video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+.vid-note { display: flex; align-items: flex-end; }
+.vid-text { padding: 4.2rem 1.6rem 1.6rem; color: #161412; font: 400 1rem/1.55 var(--display); }
+.vid-text p { margin: .7rem 0 0; color: #3B3631; }
+.vid-text .vid-h { font: 900 clamp(1.5rem, 3vw, 2.3rem)/1.05 var(--display); letter-spacing: -.02em; color: #161412; margin: 0; }
+.vid-text .vid-m { font: 500 .78rem var(--mono); color: #6E675D; }
+@media (max-width: 760px) { .poster .row2.vidrow { grid-template-columns: 1fr; } .poster .vid-note.sq { aspect-ratio: auto; } .vid-text { padding-top: 3.6rem; } }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .sq { aspect-ratio: 1 / 1; }
 .wide { aspect-ratio: 2000 / 860; }
@@ -246,6 +253,21 @@ ol.lessons li strong { display: block; font: 800 1.12rem/1.3 var(--display); mar
     <img src="../assets/story/collapse_t04.00.png" alt="Snapshot at t = 4.0: a compact core surrounded by a wide spray of escaping particles." width="2000" height="860">
     <span class="lbl"><b>03</b>It bounces, and throws about a quarter of its mass into space.</span>
     <span class="t">t = 4.0</span>
+  </div>
+  <div class="row2 vidrow">
+    <div class="panel dark sq vid">
+      <video id="collapse-video" controls muted loop playsinline preload="metadata" poster="../assets/e07_collapse_poster.png" aria-label="Animation of the full cold collapse of 100,000 particles">
+        <source src="../assets/e07_collapse_100k.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="panel sq vid-note">
+      <span class="lbl"><b>04</b>Watch the whole collapse.</span>
+      <div class="vid-text">
+        <p class="vid-h">All 201 snapshots, one film.</p>
+        <p>The same 100,000-particle run as the photos above, from the motionless ball to the bounce and the escaping spray. Brighter colour means more particles along the line of sight.</p>
+        <p class="vid-m">GPU leapfrog · time step 0.001 · 4,000 steps</p>
+      </div>
+    </div>
   </div>
 </section>
 <div class="poster-foot">
@@ -553,14 +575,8 @@ for (int j = 0; j &lt; tile_size; ++j) {
   <figcaption>Simulation data: a Plummer cluster, N = 100,000, before and after 2,000 steps. Nothing should change, and nothing does (virial ratio 0.993–1.001).</figcaption>
 </figure>
 
-<p>The second test is the dramatic one at the top of this page: a cold, motionless ball let go all at once. It follows the exact free-fall solution within 0.7% until the shells cross, is most compressed at about 1.1 free-fall times, then bounces and flings out 21–28% of its mass. That figure agrees with published cold-collapse studies.</p>
+<p>The second test is the dramatic one at the top of this page: a cold, motionless ball let go all at once (the animation is at the top, under the photos). It follows the exact free-fall solution within 0.7% until the shells cross, is most compressed at about 1.1 free-fall times, then bounces and flings out 21–28% of its mass. That figure agrees with published cold-collapse studies.</p>
 
-<figure class="imgfig">
-  <video controls preload="none" playsinline poster="../assets/e07_collapse_poster.png">
-    <source src="../assets/e07_collapse_100k.mp4" type="video/mp4">
-  </video>
-  <figcaption>Simulation data: the full cold collapse, N = 100,000, rendered from 201 snapshots (colour shows projected density).</figcaption>
-</figure>
 
 <p>Then I asked the question this whole detour into accuracy was for: does a more accurate force give a better simulation?</p>
 
@@ -784,6 +800,15 @@ for (int j = 0; j &lt; tile_size; ++j) {
     const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8);
     tip.style.left = x + 'px'; tip.style.top = (e.clientY + 16) + 'px';
   });
+  const vid = document.getElementById('collapse-video');
+  if (vid && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let userPaused = false;
+    vid.addEventListener('pause', () => { if (vid.dataset.auto !== '1') userPaused = true; vid.dataset.auto = ''; });
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !userPaused) vid.play().catch(() => {});
+      else if (!e.isIntersecting && !vid.paused) { vid.dataset.auto = '1'; vid.pause(); }
+    }), { threshold: 0.4 }).observe(vid);
+  }
   const root = document.documentElement, tbtn = document.querySelector('.theme-toggle');
   const mq = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
