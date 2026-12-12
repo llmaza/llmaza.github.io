@@ -214,7 +214,7 @@ PAGE = f'''<!doctype html>
 <a href="https://github.com/llmaza">GitHub</a>
 <button class="tt" type="button" aria-label="Dark theme" aria-pressed="false" title="Toggle dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></header>
 
-<section class="hero"><h1>CUDA <span class="cd" role="img" aria-label="and"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="14"/><circle cx="50" cy="50" r="14" fill="var(--acc)"/></svg></span><br><i>Cosmos</i></h1>
+<section class="hero"><h1>CUDA <span class="cd" role="img" aria-label="and"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg></span><br><i>Cosmos</i></h1>
 <div><p>Thirty experiments that compute the universe, from planetary orbits to holographic toy models, each built on a tested reference, a strong baseline and raw data.</p>
 <div class="counter"><b>{measured:02d}/{n}</b><span>experiments<br>measured</span></div></div></section>
 
