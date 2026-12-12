@@ -1,0 +1,17 @@
+naive_nc64  N=100000 kernel median 12.0962 ms p05 12.0693 p95 12.1058  e2e 12.2219 ms  826.70 Ginter/s  regs=40 smem=0 occ=1.00
+naive_nc128 N=100000 kernel median 12.0599 ms p05 12.0322 p95 12.0791  e2e 12.1906 ms  829.19 Ginter/s  regs=40 smem=0 occ=1.00
+naive_nc256 N=100000 kernel median 12.1517 ms p05 12.1004 p95 12.1628  e2e 12.2794 ms  822.92 Ginter/s  regs=40 smem=0 occ=1.00
+naive_nc_ftz64 N=100000 kernel median 10.9335 ms p05 10.8994 p95 10.9504  e2e 11.0597 ms  914.61 Ginter/s  regs=40 smem=0 occ=1.00
+naive_nc_ftz128 N=100000 kernel median 10.9303 ms p05 10.8961 p95 10.9403  e2e 11.0609 ms  914.88 Ginter/s  regs=40 smem=0 occ=1.00
+naive_nc_ftz256 N=100000 kernel median 10.7893 ms p05 10.7711 p95 10.8354  e2e 10.9361 ms  926.83 Ginter/s  regs=40 smem=0 occ=1.00
+tiled_nc64  N=100000 kernel median 9.9047 ms p05 9.8687 p95 9.9238  e2e 10.0274 ms  1009.61 Ginter/s  regs=40 smem=1024 occ=1.00
+tiled_nc128 N=100000 kernel median 9.7048 ms p05 9.6576 p95 9.7212  e2e 9.8269 ms  1030.40 Ginter/s  regs=40 smem=2048 occ=1.00
+tiled_nc256 N=100000 kernel median 9.3820 ms p05 9.3414 p95 9.4046  e2e 9.5149 ms  1065.86 Ginter/s  regs=40 smem=4096 occ=1.00
+tiled_nc_ftz64 N=100000 kernel median 8.5207 ms p05 8.4866 p95 8.5405  e2e 8.6517 ms  1173.60 Ginter/s  regs=40 smem=1024 occ=1.00
+tiled_nc_ftz128 N=100000 kernel median 8.3230 ms p05 8.2934 p95 8.3413  e2e 8.4523 ms  1201.47 Ginter/s  regs=40 smem=2048 occ=1.00
+tiled_nc_ftz256 N=100000 kernel median 8.0997 ms p05 8.0764 p95 8.1177  e2e 8.2262 ms  1234.61 Ginter/s  regs=40 smem=4096 occ=1.00
+Collecting data...
+Generating '/tmp/nsys-report-40ee.qdstrm'
+[1/1] [0%                          ] e04_n100000.nsys-rep[1/1] [0%                          ] e04_n100000.nsys-rep[1/1] [===========50%              ] e04_n100000.nsys-rep[1/1] [===========51%              ] e04_n100000.nsys-rep[1/1] [========================100%] e04_n100000.nsys-rep[1/1] [========================100%] e04_n100000.nsys-rep
+Generated:
+	/workspace/cosmos-exp03/results/e04/nsys/e04_n100000.nsys-rep

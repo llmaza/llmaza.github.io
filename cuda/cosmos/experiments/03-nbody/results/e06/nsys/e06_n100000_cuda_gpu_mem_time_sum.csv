@@ -1,0 +1,3 @@
+Time (%),Total Time (ns),Count,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Operation
+52.2,31070924,481,64596.5,59648.0,57824,169569,13364.0,[CUDA memcpy Host-to-Device]
+47.8,28403787,480,59174.6,56768.0,56736,315618,14260.2,[CUDA memcpy Device-to-Host]

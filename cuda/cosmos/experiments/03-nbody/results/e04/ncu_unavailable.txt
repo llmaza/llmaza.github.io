@@ -1,0 +1,1 @@
+Nsight Compute: unavailable (ERR_NVGPUCTRPERM on this pod; not bypassed). No stall-reason or pipe-utilization claims are made.

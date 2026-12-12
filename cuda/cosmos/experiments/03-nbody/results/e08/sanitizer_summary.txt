@@ -1,0 +1,5 @@
+memcheck force N=1000: exit 0
+racecheck force N=1000: exit 0
+synccheck force N=1000: exit 0
+initcheck force N=1000: exit 0
+memcheck step N=1000: exit 0

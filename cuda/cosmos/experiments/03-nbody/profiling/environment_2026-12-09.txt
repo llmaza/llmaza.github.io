@@ -1,0 +1,72 @@
+# Environment snapshot: CUDA & Cosmos experiment 03 (raw command output)
+# Captured: 2026-12-09T18:01:43+00:00 on pod via SSH. Process list intentionally omitted (contains credentials).
+
+$ nvidia-smi
+Wed Dec  9 18:01:43 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX PRO 4500 Blac...    On  |   00000000:82:00.0 Off |                  Off |
+| 30%   29C    P8              4W /  200W |       2MiB /  32623MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+$ nvidia-smi --query-gpu=name,compute_cap,memory.total,driver_version,clocks.max.sm,clocks.max.mem,power.limit --format=csv
+name, compute_cap, memory.total [MiB], driver_version, clocks.max.sm [MHz], clocks.max.memory [MHz], power.limit [W]
+NVIDIA RTX PRO 4500 Blackwell, 12.0, 32623 MiB, 595.112.07, 3090 MHz, 14001 MHz, 200.00 W
+
+$ nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Feb_21_20:23:50_PST_2025
+Cuda compilation tools, release 12.8, V12.8.93
+Build cuda_12.8.r12.8/compiler.35583870_0
+
+$ nsys --version
+NVIDIA Nsight Systems version 2025.6.3.541-256337736014v0
+
+$ ncu --version
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.1.1.0 (build 35528883) (public-release)
+
+$ compute-sanitizer --version
+NVIDIA (R) Compute Sanitizer
+Copyright (c) 2020-2025 NVIDIA Corporation
+Version 2025.1.0.0 (build 35583870) (public-release)
+
+$ df -h / /workspace /dev/shm /tmp
+Filesystem                            Size  Used Avail Use% Mounted on
+overlay                                50G   41G  9.8G  81% /
+e6a0433b-f67b-400d-9c63-66c0e731c4d5  1.0P     0  1.0P   0% /workspace
+shm                                    29G     0   29G   0% /dev/shm
+overlay                                50G   41G  9.8G  81% /
+
+$ python3 / torch / triton
+python 3.12.3
+torch 2.8.0+cu128 (CUDA 12.8) cuda_available= True capability= (12, 0)
+triton 3.4.0
+
+$ GPU performance-counter policy
+RmProfilingAdminOnly: 1
+CapEff:	00000000a80425fb
+
+$ OS / CPU / memory
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+6.8.0-149-generic
+CPUs: 64
+Model name:                              AMD EPYC 7513 32-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:           251Gi        29Gi       107Gi        45Mi       114Gi       221Gi

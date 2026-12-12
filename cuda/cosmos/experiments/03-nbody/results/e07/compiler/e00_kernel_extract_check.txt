@@ -1,0 +1,2 @@
+E00 kernel extracted from src/e00_baseline.cu: 22 lines
+identical to gravity_naive in src/nbody.cu: yes

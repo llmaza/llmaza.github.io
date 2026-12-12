@@ -1,0 +1,6 @@
+gpu  N=  1024 kernel median 0.0519 ms p95 0.0544  e2e median 0.0649 ms  20.18 Ginter/s  regs=40 occ=1.00
+Collecting data...
+Generating '/tmp/nsys-report-20ac.qdstrm'
+[1/1] [0%                          ] e00_gpu_n1024.nsys-rep[1/1] [0%                          ] e00_gpu_n1024.nsys-rep[1/1] [5%                          ] e00_gpu_n1024.nsys-rep[1/1] [===========51%              ] e00_gpu_n1024.nsys-rep[1/1] [===========52%              ] e00_gpu_n1024.nsys-rep[1/1] [========================100%] e00_gpu_n1024.nsys-rep[1/1] [========================100%] e00_gpu_n1024.nsys-rep
+Generated:
+	/workspace/cosmos-exp03/results/e00/nsys/e00_gpu_n1024.nsys-rep

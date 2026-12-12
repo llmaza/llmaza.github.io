@@ -1,0 +1,5 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+29.5,831937016,69,12057058.2,12087421.0,11411479,12177917,143474.3,"k_default::gravity_naive_nocheck(const float4 *, float4 *, int, float)"
+26.6,748501404,69,10847846.4,10892883.0,10224430,10965172,137853.7,"k_ftz::gravity_naive_nocheck(const float4 *, float4 *, int, float)"
+23.6,664254643,69,9626878.9,9693194.0,8887747,9929419,240193.1,"k_default::gravity_tiled_nocheck(const float4 *, float4 *, int, float)"
+20.3,571906515,69,8288500.2,8316704.0,7835644,8541410,186221.7,"k_ftz::gravity_tiled_nocheck(const float4 *, float4 *, int, float)"

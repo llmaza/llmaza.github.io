@@ -1,0 +1,9 @@
+E08 render regeneration check (2026-12-11T19:16:07Z)
+Regenerated with the documented E07 render command from the stored snapshots into /root/e08render; compared with results/e07/render by sha256.
+e07_collapse_100k.mp4 64ba53ffc761212023b61210f1aae8f0011d7d385e940338236c0e590b025aff identical
+e07_collapse_montage.png 0f1ab68913272449a13a0d21f76614e1bed83afa486ec53a492fee7eb64816fc identical
+e07_collapse_poster.png 7264dd185108c6793aa85411997036e05f74e755a3eacef37d8393155ecda526 identical
+e07_plummer_montage.png fb14667a48e976487bf72e3ad6080aabc6d87fd7a419db67737fc1a07e343e4a identical
+snapshots_sub: 32/32 files identical (sha256 list cmp)
+frames: 201 regenerated (not stored; mp4 identical implies identical encode input)
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers

@@ -1,0 +1,17 @@
+naive64     N=  1024 kernel median 0.0548 ms p05 0.0535 p95 0.0576  e2e 0.0648 ms  19.12 Ginter/s  regs=40 smem=0 occ=1.00
+naive128    N=  1024 kernel median 0.0537 ms p05 0.0531 p95 0.0547  e2e 0.0653 ms  19.50 Ginter/s  regs=40 smem=0 occ=1.00
+naive256    N=  1024 kernel median 0.0532 ms p05 0.0521 p95 0.0537  e2e 0.0646 ms  19.69 Ginter/s  regs=40 smem=0 occ=1.00
+naive_nc64  N=  1024 kernel median 0.0539 ms p05 0.0530 p95 0.0566  e2e 0.0645 ms  19.45 Ginter/s  regs=40 smem=0 occ=1.00
+naive_nc128 N=  1024 kernel median 0.0541 ms p05 0.0532 p95 0.0542  e2e 0.0647 ms  19.36 Ginter/s  regs=40 smem=0 occ=1.00
+naive_nc256 N=  1024 kernel median 0.0520 ms p05 0.0510 p95 0.0531  e2e 0.0646 ms  20.15 Ginter/s  regs=40 smem=0 occ=1.00
+tiled64     N=  1024 kernel median 0.0613 ms p05 0.0600 p95 0.0662  e2e 0.0762 ms  17.08 Ginter/s  regs=25 smem=1024 occ=1.00
+tiled128    N=  1024 kernel median 0.0603 ms p05 0.0591 p95 0.0604  e2e 0.0683 ms  17.39 Ginter/s  regs=25 smem=2048 occ=1.00
+tiled256    N=  1024 kernel median 0.0603 ms p05 0.0593 p95 0.0614  e2e 0.0690 ms  17.38 Ginter/s  regs=25 smem=4096 occ=1.00
+tiled_nc64  N=  1024 kernel median 0.0234 ms p05 0.0227 p95 0.0235  e2e 0.0320 ms  44.84 Ginter/s  regs=40 smem=1024 occ=1.00
+tiled_nc128 N=  1024 kernel median 0.0219 ms p05 0.0208 p95 0.0235  e2e 0.0299 ms  47.82 Ginter/s  regs=40 smem=2048 occ=1.00
+tiled_nc256 N=  1024 kernel median 0.0255 ms p05 0.0246 p95 0.0266  e2e 0.0397 ms  41.10 Ginter/s  regs=40 smem=4096 occ=1.00
+Collecting data...
+Generating '/tmp/nsys-report-d6de.qdstrm'
+[1/1] [0%                          ] e02_n1024.nsys-rep[1/1] [0%                          ] e02_n1024.nsys-rep[1/1] [===========50%              ] e02_n1024.nsys-rep[1/1] [===========51%              ] e02_n1024.nsys-rep[1/1] [========================100%] e02_n1024.nsys-rep[1/1] [========================100%] e02_n1024.nsys-rep
+Generated:
+	/workspace/cosmos-exp03/results/e02/nsys/e02_n1024.nsys-rep

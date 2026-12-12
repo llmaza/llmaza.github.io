@@ -1,0 +1,23 @@
+plummer N=1024 sweep (incl. CPU FP64 reference): 972/972 state hashes identical (reference has 972 matching records, rerun 972)
+collapse N=16384 seed 1 FP32 decomposition: 656/656 state hashes identical (reference has 656 matching records, rerun 656)
+collapse N=100000 e04 dt 0.001: 41/41 state hashes identical (reference has 41 matching records, rerun 41)
+plummer N=1024: diag records with a different E or dx_rms_rel: 0
+collapse snapshots: 201/201 sha256 identical (rerun wrote 201)
+check records: 57 rerun vs 57 reference; identical after removing timing fields: 57
+check pass flags in rerun: 56/56
+perf (steps/s): reference median over 3 repeats vs rerun (1 repeat)
+  N=  1024 e00   ref    19975.7 [19974.7-20011.0]  rerun    19972.0  ratio 0.9998
+  N=  1024 e04   ref    50804.4 [50793.3-50808.6]  rerun    50800.2  ratio 0.9999
+  N=  1024 e04d  ref    43479.3 [43470.4-43480.1]  rerun    43477.0  ratio 0.9999
+  N=  1024 k8    ref    49198.6 [49195.1-49200.6]  rerun    49197.1  ratio 1.0000
+  N=  1024 p32   ref   117397.7 [113702.1-133571.8]  rerun   131011.9  ratio 1.1160
+  N= 16384 e00   ref     1142.5 [1142.5-1146.9]  rerun     1142.6  ratio 1.0001
+  N= 16384 e04   ref     3379.3 [3377.8-3389.3]  rerun     3371.9  ratio 0.9978
+  N= 16384 e04d  ref     2905.3 [2899.5-2912.2]  rerun     2894.5  ratio 0.9963
+  N= 16384 k8    ref     3280.8 [3280.0-3289.8]  rerun     3271.6  ratio 0.9972
+  N= 16384 p32   ref     3553.3 [3550.8-3562.3]  rerun     3540.6  ratio 0.9964
+  N=100000 e00   ref       81.4 [81.4-81.5]  rerun       81.3  ratio 0.9983
+  N=100000 e04   ref      121.1 [121.0-121.2]  rerun      121.0  ratio 0.9987
+  N=100000 e04d  ref      104.9 [104.9-105.0]  rerun      104.8  ratio 0.9992
+  N=100000 k8    ref      121.1 [121.1-121.3]  rerun      121.0  ratio 0.9994
+  N=100000 p32   ref       92.5 [92.3-92.6]  rerun       92.4  ratio 0.9992

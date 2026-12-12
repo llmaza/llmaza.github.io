@@ -1,0 +1,11 @@
+naive64   N=100000 kernel median 12.1784 ms p05 12.1225 p95 12.1910  e2e 12.3181 ms  821.12 Ginter/s  regs=40 smem=0 occ=1.00
+naive128  N=100000 kernel median 12.1891 ms p05 12.1066 p95 12.2033  e2e 12.3306 ms  820.40 Ginter/s  regs=40 smem=0 occ=1.00
+naive256  N=100000 kernel median 12.2543 ms p05 12.2061 p95 12.2884  e2e 12.3919 ms  816.03 Ginter/s  regs=40 smem=0 occ=1.00
+tiled64   N=100000 kernel median 13.3437 ms p05 13.2673 p95 13.3847  e2e 13.5031 ms  749.41 Ginter/s  regs=25 smem=1024 occ=1.00
+tiled128  N=100000 kernel median 13.1329 ms p05 13.0661 p95 13.1642  e2e 13.2846 ms  761.44 Ginter/s  regs=25 smem=2048 occ=1.00
+tiled256  N=100000 kernel median 12.5346 ms p05 12.4919 p95 12.5751  e2e 12.6905 ms  797.78 Ginter/s  regs=25 smem=4096 occ=1.00
+Collecting data...
+Generating '/tmp/nsys-report-d3de.qdstrm'
+[1/1] [0%                          ] e01_n100000.nsys-rep[1/1] [0%                          ] e01_n100000.nsys-rep[1/1] [===========51%              ] e01_n100000.nsys-rep[1/1] [========================100%] e01_n100000.nsys-rep[1/1] [========================100%] e01_n100000.nsys-rep
+Generated:
+	/workspace/cosmos-exp03/results/e01/nsys/e01_n100000.nsys-rep

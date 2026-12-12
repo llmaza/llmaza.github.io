@@ -1,0 +1,38 @@
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e01_tiled.cu 
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e01_tiled.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _ZN41_GLOBAL__N__d95ef2fb_12_e01_tiled_cu_main13gravity_tiledEPK6float4PS0_if:
+  REG:25 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN41_GLOBAL__N__d95ef2fb_12_e01_tiled_cu_main13gravity_naiveEPK6float4PS0_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = src/e01_tiled.cu
+ptxasOptions = -v  --generate-line-info 

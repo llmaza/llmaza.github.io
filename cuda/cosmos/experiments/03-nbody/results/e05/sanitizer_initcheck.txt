@@ -1,0 +1,7 @@
+========= COMPUTE-SANITIZER
+analytic + partial-tile + reference checks: 2348, all pass: yes
+substantive within-K bitwise differences so far (partial tiles, coincident): 0
+N=   257  substantive within-K bitwise differences: 0  K1 2.399e-07  K2 1.593e-07  K4 1.201e-07  K8 9.910e-08  K16 8.912e-08  (0.1s)
+N=  1000  substantive within-K bitwise differences: 0  K1 4.802e-07  K2 2.680e-07  K4 1.624e-07  K8 1.138e-07  K16 8.850e-08  (0.1s)
+substantive within-K bitwise differences (all inputs): 0
+========= ERROR SUMMARY: 0 errors

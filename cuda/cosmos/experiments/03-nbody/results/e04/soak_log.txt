@@ -1,0 +1,4 @@
+soak naive_nc256 N=100000: 860 launches in 10.1 s
+soak naive_nc256 N=100000: 860 launches in 10.0 s
+soak naive_nc256 N=100000: 840 launches in 10.0 s
+soak naive_nc256 N=100000: 840 launches in 10.0 s

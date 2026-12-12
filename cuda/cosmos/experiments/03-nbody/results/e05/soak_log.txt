@@ -1,0 +1,3 @@
+soak t_e04_b256 N=100000: 1240 launches in 10.0 s
+soak t_e04_b256 N=100000: 1220 launches in 10.1 s
+soak t_e04_b256 N=100000: 1220 launches in 10.1 s

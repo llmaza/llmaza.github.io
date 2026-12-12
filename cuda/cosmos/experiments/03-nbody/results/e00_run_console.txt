@@ -1,0 +1,91 @@
+mv: preserving times for '/workspace/cosmos-exp03/results/e00/environment.txt': Operation not permitted
+mv: failed to preserve ownership for '/workspace/cosmos-exp03/results/e00/environment.txt': Operation not permitted
+mv: preserving permissions for ‘/workspace/cosmos-exp03/results/e00/environment.txt’: Operation not permitted
+== correctness
+two_body/fp64_vs_exact                                  1.724e-16  tol  1.0e-13  PASS
+two_body/fp32_scalar_vs_exact                           9.523e-08  tol  4.0e-06  PASS
+two_body/fp32_omp_vs_exact                              9.523e-08  tol  4.0e-06  PASS
+two_body/gpu_vs_exact                                   2.216e-07  tol  4.0e-06  PASS
+two_body/gpu_vs_closed_form                             2.216e-07  tol  4.0e-06  PASS
+two_body/fp64_vs_closed_form                            1.724e-16  tol  1.0e-13  PASS
+two_body/gpu_third_law_residual                         7.855e-08  tol  4.0e-06  PASS
+cube8/fp64_vs_exact                                     4.281e-17  tol  1.0e-13  PASS
+cube8/fp32_scalar_vs_exact                              1.605e-07  tol  4.0e-06  PASS
+cube8/fp32_omp_vs_exact                                 1.605e-07  tol  4.0e-06  PASS
+cube8/gpu_vs_exact                                      1.975e-07  tol  4.0e-06  PASS
+cube8/gpu_magnitude_spread                              4.186e-08  tol  4.0e-06  PASS
+cube8/gpu_max_angle_from_center_rad                     2.581e-08  tol  1.0e-05  PASS
+cube8/gpu_net_force_ratio                               0.000e+00  tol  4.0e-06  PASS
+octahedron6/fp64_vs_exact                               1.501e-16  tol  1.0e-13  PASS
+octahedron6/fp32_scalar_vs_exact                        2.524e-08  tol  4.0e-06  PASS
+octahedron6/fp32_omp_vs_exact                           2.524e-08  tol  4.0e-06  PASS
+octahedron6/gpu_vs_exact                                1.300e-07  tol  4.0e-06  PASS
+octahedron6/gpu_magnitude_spread                        1.054e-07  tol  4.0e-06  PASS
+octahedron6/gpu_max_angle_from_center_rad               0.000e+00  tol  1.0e-05  PASS
+octahedron6/gpu_net_force_ratio                         4.947e-09  tol  4.0e-06  PASS
+inversion1024/gpu_max_antisymmetry_residual             2.599e-06  tol  1.0e-04  PASS
+inversion1024/gpu_vs_exact                              3.189e-06  tol  1.0e-04  PASS
+fp64_parallel_equals_scalar_n2048                       0.000e+00  tol  0.0e+00  PASS
+N=   256  gpu vs fp64: rel_l2=2.514e-07 max_abs=6.819e-07  (0.0s)
+N=   512  gpu vs fp64: rel_l2=3.369e-07 max_abs=5.537e-07  (0.0s)
+N=  1024  gpu vs fp64: rel_l2=4.590e-07 max_abs=8.875e-07  (0.0s)
+N=  2048  gpu vs fp64: rel_l2=6.716e-07 max_abs=1.404e-06  (0.0s)
+N=  4096  gpu vs fp64: rel_l2=9.361e-07 max_abs=2.015e-06  (0.1s)
+N=  8192  gpu vs fp64: rel_l2=1.312e-06 max_abs=3.117e-06  (0.2s)
+N= 16384  gpu vs fp64: rel_l2=1.876e-06 max_abs=4.770e-06  (0.9s)
+N= 32768  gpu vs fp64: rel_l2=2.642e-06 max_abs=6.461e-06  (0.4s)
+N= 65536  gpu vs fp64: rel_l2=3.713e-06 max_abs=7.967e-06  (1.5s)
+N=100000  gpu vs fp64: rel_l2=4.586e-06 max_abs=1.097e-05  (3.5s)
+== starter test suite (src/nbody.cu, unchanged)
+GPU: NVIDIA RTX PRO 4500 Blackwell (SM 12.0, VRAM 32126 MiB)
+Testing GPU forces against independent FP64 CPU reference:
+  N=2  force relative L2=1.69701e-07  normalized net force=0
+  N=32  force relative L2=1.27588e-07  normalized net force=9.46981e-09
+  N=257  force relative L2=2.39864e-07  normalized net force=1.12136e-08
+  N=1024  force relative L2=4.58983e-07  normalized net force=6.69556e-09
+  FP64 two-body leapfrog: relative energy drift=3.2412e-14
+  FP32 CUDA two-body leapfrog: relative energy drift=4.98755e-07
+PASS
+== GPU sweep
+gpu  N=   256 kernel median 0.0100 ms p95 0.0110  e2e median 0.0215 ms  6.53 Ginter/s  regs=40 occ=1.00
+gpu  N=   512 kernel median 0.0243 ms p95 0.0263  e2e median 0.0340 ms  10.76 Ginter/s  regs=40 occ=1.00
+gpu  N=  1024 kernel median 0.0504 ms p95 0.0530  e2e median 0.0583 ms  20.78 Ginter/s  regs=40 occ=1.00
+gpu  N=  2048 kernel median 0.1029 ms p95 0.1059  e2e median 0.1103 ms  40.75 Ginter/s  regs=40 occ=1.00
+gpu  N=  4096 kernel median 0.2116 ms p95 0.2137  e2e median 0.2210 ms  79.26 Ginter/s  regs=40 occ=1.00
+gpu  N=  8192 kernel median 0.4304 ms p95 0.4316  e2e median 0.4447 ms  155.89 Ginter/s  regs=40 occ=1.00
+gpu  N= 16384 kernel median 0.8628 ms p95 0.8647  e2e median 0.8870 ms  311.12 Ginter/s  regs=40 occ=1.00
+gpu  N= 32768 kernel median 1.7795 ms p95 1.7857  e2e median 1.8321 ms  603.38 Ginter/s  regs=40 occ=1.00
+gpu  N= 65536 kernel median 5.0336 ms p95 5.1525  e2e median 5.2336 ms  853.24 Ginter/s  regs=40 occ=1.00
+gpu  N=100000 kernel median 11.8676 ms p95 11.9344  e2e median 12.0320 ms  842.62 Ginter/s  regs=40 occ=1.00
+== CPU sweep
+cpu_fp64_scalar  N=   256 median 0.263 ms p95 0.318  0.248 Ginter/s  threads=1
+cpu_fp32_scalar  N=   256 median 0.194 ms p95 0.200  0.337 Ginter/s  threads=1
+cpu_fp32_omp     N=   256 median 0.010 ms p95 0.011  6.594 Ginter/s  threads=13
+cpu_fp64_scalar  N=   512 median 1.042 ms p95 1.051  0.251 Ginter/s  threads=1
+cpu_fp32_scalar  N=   512 median 0.801 ms p95 0.806  0.326 Ginter/s  threads=1
+cpu_fp32_omp     N=   512 median 0.024 ms p95 0.024  11.109 Ginter/s  threads=13
+cpu_fp64_scalar  N=  1024 median 4.171 ms p95 4.214  0.251 Ginter/s  threads=1
+cpu_fp32_scalar  N=  1024 median 3.119 ms p95 3.126  0.336 Ginter/s  threads=1
+cpu_fp32_omp     N=  1024 median 0.042 ms p95 0.046  25.103 Ginter/s  threads=13
+cpu_fp64_scalar  N=  2048 median 16.629 ms p95 16.635  0.252 Ginter/s  threads=1
+cpu_fp32_scalar  N=  2048 median 12.515 ms p95 12.543  0.335 Ginter/s  threads=1
+cpu_fp32_omp     N=  2048 median 0.257 ms p95 0.318  16.331 Ginter/s  threads=13
+cpu_fp64_scalar  N=  4096 median 66.544 ms p95 66.631  0.252 Ginter/s  threads=1
+cpu_fp32_scalar  N=  4096 median 50.339 ms p95 50.387  0.333 Ginter/s  threads=1
+cpu_fp32_omp     N=  4096 median 0.841 ms p95 0.846  19.952 Ginter/s  threads=13
+cpu_fp64_scalar  N=  8192 median 265.892 ms p95 265.926  0.252 Ginter/s  threads=1
+cpu_fp32_scalar  N=  8192 median 200.794 ms p95 200.977  0.334 Ginter/s  threads=1
+cpu_fp32_omp     N=  8192 median 2.258 ms p95 2.663  29.712 Ginter/s  threads=13
+cpu_fp64_scalar  N= 16384 median 1068.191 ms p95 1072.126  0.251 Ginter/s  threads=1
+cpu_fp32_scalar  N= 16384 median 798.991 ms p95 801.917  0.336 Ginter/s  threads=1
+cpu_fp32_omp     N= 16384 median 7.283 ms p95 8.564  36.855 Ginter/s  threads=13
+cpu_fp32_omp     N= 32768 median 30.769 ms p95 30.884  34.896 Ginter/s  threads=13
+cpu_fp32_omp     N= 65536 median 123.127 ms p95 123.157  34.882 Ginter/s  threads=13
+cpu_fp32_omp     N=100000 median 284.649 ms p95 286.719  35.131 Ginter/s  threads=13
+== Nsight Systems: small / medium / large
+== compute-sanitizer (small N)
+memcheck: exit 0
+initcheck: exit 0
+racecheck: exit 0
+synccheck: exit 0
+done

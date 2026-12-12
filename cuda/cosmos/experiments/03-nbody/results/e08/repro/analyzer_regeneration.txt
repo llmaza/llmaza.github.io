@@ -1,0 +1,13 @@
+Stage E08, H8(b): regeneration of every stage's tables and plots from the stored raw data (2026-12-11, local machine).
+Procedure: copy results/ and benchmarks/ to a scratch directory; run, from there,
+  python3 benchmarks/e0{0,1,2}_analyze.py results/e0{0,1,2}          (system python3, standard library)
+  /usr/local/bin/python3 benchmarks/e0{3..7}_analyze.py results/e0{3..7}   (python 3.11 + matplotlib/numpy)
+then compare every regenerated file with the stored one.
+All 8 analyzers exited 0.
+summary.md / summary_*.csv files: 26 compared, 26 byte-identical.
+analyzer plots (*.png under results/*/plots): 19 compared, 19 byte-identical.
+other analyzer outputs: results/e03/sass_chain_check.json, results/e03/h6_inputs.json byte-identical.
+Not covered here: the 3 render images and the MP4 (benchmarks/e07_render.py, run on the pod from the full snapshots);
+see render_regeneration.txt.
+3.11.4 3.8.2 1.26.2
+Python 3.11.7

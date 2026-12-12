@@ -1,0 +1,6 @@
+OMP_NUM_THREADS=13 OMP_PROC_BIND=close OMP_PLACES=cores
+1360000 100000
+configs=cn_p1:64,cn_p1:128,cn_p1:256,cn_p2:64,cn_p2:128,cn_p2:256,cn_p4:64,cn_p4:128,cn_p4:256,cn_p8:64,cn_p8:128,cn_p8:256,cn_p16:64,cn_p16:128,cn_p16:256,cn_p32:64,cn_p32:128,cn_p32:256,ct_p1:64,ct_p1:128,ct_p1:256,ct_p2:64,ct_p2:128,ct_p2:256,ct_p4:64,ct_p4:128,ct_p4:256,ct_p8:64,ct_p8:128,ct_p8:256,ct_p16:64,ct_p16:128,ct_p16:256,ct_p32:64,ct_p32:128,ct_p32:256,t_e04:64,t_e04:128,t_e04:256,n_e04:64,n_e04:128,n_e04:256,t_k8u16:64,t_k8u16:128,t_k8u16:256,t_k2u16:256,t_k4u16:256,t_k16u16:256
+gpu: warmup 5 reps 30 per config, 48 configs interleaved and rotated per N (E02/E04/E05 protocol)
+sweep repeats=3, each preceded by a 10s heat soak (t_e04:256, N=100000)
+sustained windows: 3s per config at N=100000, 16384 and 2048, subset t_e04:256,t_k8u16:256,ct_p1:256,ct_p8:256,ct_p32:256,cn_p1:256,cn_p8:256,cn_p16:256,cn_p32:256, order rotated by 3 per repeat

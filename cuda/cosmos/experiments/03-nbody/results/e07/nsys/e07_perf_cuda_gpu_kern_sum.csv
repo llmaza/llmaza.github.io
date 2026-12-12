@@ -1,0 +1,10 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+48.0,10317104250,30,343903475.0,343112722.5,1397995,693182473,348359997.1,"<unnamed>::force_f64(const double4 *, double4 *, int, double)"
+13.1,2817468229,1046,2693564.3,47937.0,47200,12540547,5085362.8,"e00k::gravity_naive(const float4 *, float4 *, int, float)"
+11.4,2443020733,1046,2335583.9,2944.0,2880,11119384,4484722.7,"void e06::coop_naive<(int)32>(const float4 *, float4 *, int, float)"
+10.1,2169514628,1046,2074105.8,20864.0,20704,9727821,3947071.9,"k_default::gravity_tiled_nocheck(const float4 *, float4 *, int, float)"
+8.7,1880013875,1046,1797336.4,18176.0,18112,8491906,3420391.3,"void e05::tiled_acc<(int)8, (int)16>(const float4 *, float4 *, int, float)"
+8.7,1875155921,1046,1792692.1,17472.0,17376,8419810,3412765.8,"e05_base::gravity_tiled_nocheck(const float4 *, float4 *, int, float)"
+0.0,5945732,5200,1143.4,768.0,704,2944,744.0,"<unnamed>::kd32(float4 *, float4 *, const float4 *, int, float, float)"
+0.0,4496480,5200,864.7,672.0,640,1728,354.4,"<unnamed>::k32(float4 *, const float4 *, int, float)"
+0.0,65474,30,2182.5,2160.5,896,4032,1254.5,"<unnamed>::to_f64(const float4 *, double4 *, int)"

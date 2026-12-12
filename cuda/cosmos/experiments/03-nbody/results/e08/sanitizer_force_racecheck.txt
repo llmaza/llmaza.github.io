@@ -1,0 +1,17 @@
+========= COMPUTE-SANITIZER
+[force] cube N=  1000 e00_b256     median 0.5475 ms  1.8 G/s  relL2 4.802e-07
+[force] cube N=  1000 t_e04_b64    median 269.6680 ms  0.0 G/s  relL2 4.802e-07
+[force] cube N=  1000 t_e04_b128   median 328.2278 ms  0.0 G/s  relL2 4.802e-07
+[force] cube N=  1000 t_e04_b256   median 488.5892 ms  0.0 G/s  relL2 4.802e-07
+[force] cube N=  1000 t_e04d_b256  median 492.4933 ms  0.0 G/s  relL2 4.802e-07
+[force] cube N=  1000 t_k8u16_b256 median 540.4932 ms  0.0 G/s  relL2 1.138e-07
+[force] cube N=  1000 ct_p16_b256  median 249.2225 ms  0.0 G/s  relL2 8.850e-08
+[force] cube N=  1000 cn_p32_b128  median 1.9209 ms  0.5 G/s  relL2 7.810e-08
+[force] cube N=  1000 cn_p16_b128  median 1.2276 ms  0.8 G/s  relL2 8.850e-08
+[force] cube N=  1000 cn_p8_b64    median 0.8851 ms  1.1 G/s  relL2 1.138e-07
+[force] cube N=  1000 cn_p32_b256  median 2.2144 ms  0.5 G/s  relL2 7.810e-08
+[force] cube N=  1000 nv_b64       median 275.7839 ms  0.0 G/s  relL2 4.810e-07
+[force] cube N=  1000 nv_b128      median 361.5945 ms  0.0 G/s  relL2 4.810e-07
+[force] cube N=  1000 nv_b256      median 518.5769 ms  0.0 G/s  relL2 4.810e-07
+[force] cube N=  1000 nv_ftz_b256  median 521.8569 ms  0.0 G/s  relL2 4.810e-07
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

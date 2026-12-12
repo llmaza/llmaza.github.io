@@ -1,0 +1,571 @@
+group,x,y,n,block,speedup_x_over_y_median,min,max,separation
+unroll (K=1) vs t_e04,t_k1u1,t_e04,256,64,0.5236,0.5211,0.5236,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,256,128,0.5224,0.5217,0.5237,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,256,256,0.5224,0.5211,0.5249,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,512,64,0.4675,0.4675,0.4705,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,512,128,0.5144,0.4842,0.5144,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,512,256,0.5045,0.4781,0.5388,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,1024,64,0.4573,0.4573,0.4581,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,1024,128,0.4117,0.4092,0.4304,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,1024,256,0.5081,0.5065,0.5087,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,2048,64,0.4401,0.4159,0.4402,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,2048,128,0.4007,0.3989,0.4030,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,2048,256,0.4776,0.4774,0.4780,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,4096,64,0.4177,0.4175,0.4177,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,4096,128,0.3941,0.3940,0.3942,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,4096,256,0.4691,0.4688,0.4691,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,8192,64,0.4112,0.4108,0.4132,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,8192,128,0.3866,0.3863,0.3879,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,8192,256,0.4590,0.4589,0.4617,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,16384,64,0.5019,0.5003,0.5028,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,16384,128,0.4673,0.4652,0.4684,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,16384,256,0.4602,0.4600,0.4611,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,32768,64,0.7878,0.7873,0.7879,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,32768,128,0.7741,0.7739,0.7741,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,32768,256,0.7190,0.7183,0.7198,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,65536,64,0.7871,0.7858,0.7874,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,65536,128,0.7774,0.7764,0.7779,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,65536,256,0.7799,0.7790,0.7802,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,100000,64,0.7884,0.7883,0.7888,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,100000,128,0.7839,0.7834,0.7839,slower
+unroll (K=1) vs t_e04,t_k1u1,t_e04,100000,256,0.7849,0.7848,0.7852,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,256,64,0.7701,0.7664,0.7701,overlap
+unroll (K=1) vs t_e04,t_k1u2,t_e04,256,128,0.7664,0.7636,0.7678,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,256,256,0.7692,0.7664,0.7715,overlap
+unroll (K=1) vs t_e04,t_k1u2,t_e04,512,64,0.7258,0.7253,0.7314,overlap
+unroll (K=1) vs t_e04,t_k1u2,t_e04,512,128,0.7267,0.7259,0.7307,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,512,256,0.7393,0.7296,0.8513,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,1024,64,0.6996,0.6988,0.6999,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,1024,128,0.6762,0.6747,0.6768,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,1024,256,0.8022,0.7735,0.8374,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,2048,64,0.7011,0.6725,0.7124,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,2048,128,0.6573,0.6548,0.6591,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,2048,256,0.7534,0.7527,0.7535,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,4096,64,0.6825,0.6823,0.6825,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,4096,128,0.6467,0.6464,0.6544,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,4096,256,0.7619,0.7594,0.7621,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,8192,64,0.6716,0.6714,0.6716,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,8192,128,0.6473,0.6472,0.6487,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,8192,256,0.7403,0.7400,0.7473,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,16384,64,0.7767,0.7759,0.7799,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,16384,128,0.7691,0.7676,0.7698,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,16384,256,0.7464,0.7451,0.7479,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,32768,64,0.9145,0.9135,0.9163,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,32768,128,0.9033,0.9029,0.9037,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,32768,256,0.8907,0.8899,0.8910,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,65536,64,0.8897,0.8895,0.8897,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,65536,128,0.8883,0.8881,0.8894,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,65536,256,0.8984,0.8965,0.8985,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,100000,64,0.8934,0.8934,0.8936,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,100000,128,0.8890,0.8887,0.8894,slower
+unroll (K=1) vs t_e04,t_k1u2,t_e04,100000,256,0.8972,0.8970,0.8974,slower
+unroll (K=1) vs t_e04,t_k1u4,t_e04,256,64,1.0000,1.0000,1.0000,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,256,128,0.9953,0.9953,1.0048,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,256,256,0.9953,0.9906,1.0048,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,512,64,0.9971,0.9175,0.9985,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,512,128,1.0044,1.0030,1.0304,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,512,256,1.0000,1.0000,1.0132,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,1024,64,1.0000,1.0000,1.0017,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,1024,128,1.0019,1.0000,1.0028,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,1024,256,1.0000,1.0000,1.0015,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,2048,64,1.0000,0.9449,1.0009,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,2048,128,0.9429,0.9385,0.9990,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,2048,256,1.0000,0.9983,1.0004,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,4096,64,0.9695,0.9688,0.9695,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,4096,128,0.9670,0.9670,0.9677,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,4096,256,1.0000,1.0000,1.0009,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,8192,64,0.9559,0.9557,0.9629,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,8192,128,0.9661,0.9645,0.9665,slower
+unroll (K=1) vs t_e04,t_k1u4,t_e04,8192,256,0.9999,0.9948,1.0000,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,16384,64,0.9938,0.9905,0.9954,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,16384,128,0.9926,0.9906,0.9931,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,16384,256,0.9987,0.9943,1.0001,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,32768,64,0.9997,0.9988,1.0011,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,32768,128,0.9942,0.9941,0.9944,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,32768,256,0.9959,0.9955,0.9960,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,65536,64,0.9987,0.9967,0.9996,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,65536,128,1.0001,0.9982,1.0002,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,65536,256,1.0026,1.0016,1.0028,overlap
+unroll (K=1) vs t_e04,t_k1u4,t_e04,100000,64,0.9788,0.9783,0.9790,slower
+unroll (K=1) vs t_e04,t_k1u4,t_e04,100000,128,0.9826,0.9822,0.9826,slower
+unroll (K=1) vs t_e04,t_k1u4,t_e04,100000,256,0.9880,0.9879,0.9881,slower
+unroll (K=1) vs t_e04,t_k1u8,t_e04,256,64,1.0000,1.0000,1.0048,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,256,128,1.0000,0.9976,1.0000,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,256,256,0.9953,0.9953,1.0048,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,512,64,1.0000,0.9985,1.0848,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,512,128,1.0044,1.0000,1.0272,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,512,256,1.0013,1.0000,1.0162,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,1024,64,1.0000,0.9992,1.0008,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,1024,128,1.0009,1.0000,1.0019,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,1024,256,1.0000,0.9977,1.0008,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,2048,64,1.0175,1.0010,1.0599,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,2048,128,1.0010,1.0000,1.0041,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,2048,256,1.0000,1.0000,1.0000,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,4096,64,1.0002,0.9995,1.0002,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,4096,128,1.0354,1.0345,1.0354,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,4096,256,1.0011,1.0002,1.0027,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,8192,64,0.9852,0.9851,0.9978,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,8192,128,1.0306,1.0287,1.0359,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,8192,256,0.9998,0.9985,1.0008,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,16384,64,0.9631,0.9605,0.9652,slower
+unroll (K=1) vs t_e04,t_k1u8,t_e04,16384,128,0.9827,0.9804,0.9859,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,16384,256,0.9955,0.9934,0.9999,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,32768,64,1.0141,1.0132,1.0178,faster
+unroll (K=1) vs t_e04,t_k1u8,t_e04,32768,128,1.0146,1.0144,1.0148,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,32768,256,0.9995,0.9986,1.0000,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,65536,64,0.9985,0.9975,1.0003,overlap
+unroll (K=1) vs t_e04,t_k1u8,t_e04,65536,128,1.0069,1.0050,1.0078,faster
+unroll (K=1) vs t_e04,t_k1u8,t_e04,65536,256,1.0074,1.0066,1.0079,faster
+unroll (K=1) vs t_e04,t_k1u8,t_e04,100000,64,0.9824,0.9822,0.9825,slower
+unroll (K=1) vs t_e04,t_k1u8,t_e04,100000,128,0.9911,0.9905,0.9912,slower
+unroll (K=1) vs t_e04,t_k1u8,t_e04,100000,256,0.9946,0.9945,0.9947,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,256,64,1.0000,1.0000,1.0024,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,256,128,1.0000,0.9953,1.0000,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,256,256,1.0000,0.9953,1.0072,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,512,64,0.9971,0.9483,0.9985,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,512,128,1.0030,1.0030,1.0338,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,512,256,1.0067,1.0029,1.0192,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,1024,64,0.9983,0.9983,1.0000,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,1024,128,1.0028,1.0009,1.0028,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,1024,256,1.1076,1.1057,1.1078,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,2048,64,0.9991,0.9436,1.0000,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,2048,128,1.0036,0.9990,1.0387,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,2048,256,1.0582,1.0579,1.0588,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,4096,64,0.9686,0.9677,0.9695,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,4096,128,1.0351,1.0348,1.0354,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,4096,256,1.0601,1.0597,1.0613,faster
+unroll (K=1) vs t_e04,t_k1u16,t_e04,8192,64,0.9432,0.9424,0.9551,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,8192,128,1.0353,1.0290,1.0362,faster
+unroll (K=1) vs t_e04,t_k1u16,t_e04,8192,256,1.0626,1.0619,1.0626,faster
+unroll (K=1) vs t_e04,t_k1u16,t_e04,16384,64,0.9690,0.9662,0.9710,slower
+unroll (K=1) vs t_e04,t_k1u16,t_e04,16384,128,1.0203,1.0175,1.0211,faster
+unroll (K=1) vs t_e04,t_k1u16,t_e04,16384,256,1.0542,1.0526,1.0552,faster
+unroll (K=1) vs t_e04,t_k1u16,t_e04,32768,64,0.9686,0.9685,0.9733,slower
+unroll (K=1) vs t_e04,t_k1u16,t_e04,32768,128,0.9883,0.9875,0.9887,slower
+unroll (K=1) vs t_e04,t_k1u16,t_e04,32768,256,0.9967,0.9966,0.9976,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,65536,64,0.9690,0.9678,0.9704,slower
+unroll (K=1) vs t_e04,t_k1u16,t_e04,65536,128,0.9933,0.9917,0.9936,overlap
+unroll (K=1) vs t_e04,t_k1u16,t_e04,65536,256,1.0113,1.0096,1.0115,faster
+unroll (K=1) vs t_e04,t_k1u16,t_e04,100000,64,0.9519,0.9516,0.9520,slower
+unroll (K=1) vs t_e04,t_k1u16,t_e04,100000,128,0.9775,0.9772,0.9776,slower
+unroll (K=1) vs t_e04,t_k1u16,t_e04,100000,256,0.9963,0.9958,0.9964,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,256,64,0.9976,0.9976,1.0000,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,256,128,1.0000,1.0000,1.0048,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,256,256,0.9976,0.9953,1.0000,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,512,64,0.9597,0.8954,0.9971,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,512,128,0.9985,0.9984,1.0000,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,512,256,1.0000,0.9971,1.0582,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,1024,64,0.9043,0.9043,0.9078,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,1024,128,1.0000,0.9981,1.0009,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,1024,256,1.0000,0.9975,1.0000,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,2048,64,0.9458,0.9453,0.9462,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,2048,128,0.9995,0.9628,1.0000,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,2048,256,0.9453,0.9448,0.9986,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,4096,64,0.9454,0.9442,0.9454,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,4096,128,0.9653,0.9613,0.9661,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,4096,256,0.9704,0.9702,0.9706,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,8192,64,0.9703,0.9696,0.9704,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,8192,128,0.9501,0.9485,0.9558,slower
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,8192,256,0.9566,0.9558,0.9690,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,16384,64,0.9714,0.9713,0.9761,slower
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,16384,128,0.9665,0.9664,0.9670,slower
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,16384,256,0.9650,0.9638,0.9696,slower
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,32768,64,0.9938,0.9931,0.9947,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,32768,128,0.9978,0.9968,0.9980,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,32768,256,0.9959,0.9959,0.9971,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,65536,64,0.9989,0.9988,0.9993,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,65536,128,0.9986,0.9985,0.9989,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,65536,256,0.9966,0.9965,0.9966,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,100000,64,0.9989,0.9984,0.9993,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,100000,128,0.9974,0.9972,0.9975,overlap
+K at U=16 vs t_k1u16,t_k2u16,t_k1u16,100000,256,0.9946,0.9943,0.9947,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,256,64,0.7664,0.7655,0.7701,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,256,128,0.9953,0.9953,1.0000,overlap
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,256,256,0.7664,0.7646,0.7673,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,512,64,0.8408,0.8181,0.8422,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,512,128,0.8408,0.8282,0.8429,overlap
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,512,256,0.8412,0.8408,0.9907,overlap
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,1024,64,0.8230,0.8230,0.8232,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,1024,128,0.8058,0.8035,0.8096,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,1024,256,0.8316,0.8226,0.8318,overlap
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,2048,64,0.8127,0.8120,0.8129,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,2048,128,0.8356,0.8050,0.8359,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,2048,256,0.8519,0.8513,0.8527,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,4096,64,0.8099,0.8079,0.8262,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,4096,128,0.8014,0.7956,0.8016,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,4096,256,0.8686,0.8661,0.8690,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,8192,64,0.8257,0.8250,0.8265,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,8192,128,0.7882,0.7877,0.7972,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,8192,256,0.8476,0.8433,0.8534,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,16384,64,0.8915,0.8910,0.8918,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,16384,128,0.8681,0.8659,0.8695,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,16384,256,0.8573,0.8570,0.8575,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,32768,64,0.9726,0.9711,0.9729,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,32768,128,0.9680,0.9670,0.9691,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,32768,256,0.9675,0.9659,0.9685,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,65536,64,0.9706,0.9704,0.9707,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,65536,128,0.9693,0.9691,0.9700,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,65536,256,0.9735,0.9734,0.9746,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,100000,64,0.9770,0.9766,0.9774,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,100000,128,0.9729,0.9728,0.9730,slower
+K at U=16 vs t_k1u16,t_k4u16,t_k1u16,100000,256,0.9741,0.9736,0.9743,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,256,64,0.7673,0.7664,0.7682,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,256,128,1.0000,0.9953,1.0048,overlap
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,256,256,0.9905,0.9813,0.9953,overlap
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,512,64,0.8412,0.8408,0.9250,overlap
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,512,128,0.9971,0.8349,1.0000,overlap
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,512,256,0.8412,0.8387,0.9894,overlap
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,1024,64,0.8230,0.8230,0.8232,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,1024,128,0.8914,0.8910,0.8924,overlap
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,1024,256,0.9029,0.9006,0.9044,overlap
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,2048,64,0.8521,0.8520,0.8530,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,2048,128,0.8831,0.8519,0.8843,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,2048,256,0.8963,0.8962,0.9434,overlap
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,4096,64,0.8478,0.8475,0.8492,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,4096,128,0.8496,0.8489,0.8502,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,4096,256,0.9169,0.9167,0.9173,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,8192,64,0.8690,0.8611,0.8695,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,8192,128,0.8422,0.8411,0.8465,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,8192,256,0.9035,0.9028,0.9139,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,16384,64,0.9157,0.9141,0.9158,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,16384,128,0.9180,0.9163,0.9191,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,16384,256,0.9171,0.9166,0.9173,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,32768,64,0.9777,0.9745,0.9780,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,32768,128,0.9768,0.9767,0.9772,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,32768,256,0.9876,0.9875,0.9879,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,65536,64,0.9820,0.9810,0.9828,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,65536,128,0.9800,0.9797,0.9824,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,65536,256,0.9864,0.9864,0.9882,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,100000,64,0.9857,0.9854,0.9857,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,100000,128,0.9856,0.9853,0.9857,slower
+K at U=16 vs t_k1u16,t_k8u16,t_k1u16,100000,256,0.9893,0.9887,0.9894,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,256,64,0.7664,0.7655,0.7673,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,256,128,0.7636,0.7636,0.7673,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,256,256,0.7674,0.7664,0.7701,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,512,64,0.7267,0.7253,0.7574,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,512,128,0.7238,0.7068,0.7245,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,512,256,0.7567,0.7340,0.8505,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,1024,64,0.6995,0.6992,0.7000,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,1024,128,0.6745,0.6728,0.6747,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,1024,256,0.7565,0.7551,0.7573,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,2048,64,0.6843,0.6831,0.6844,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,2048,128,0.6561,0.6328,0.6564,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,2048,256,0.7436,0.7428,0.7756,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,4096,64,0.6781,0.6763,0.6893,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,4096,128,0.6359,0.6323,0.6387,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,4096,256,0.7516,0.7515,0.7680,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,8192,64,0.6700,0.6673,0.6701,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,8192,128,0.6263,0.6248,0.6293,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,8192,256,0.7450,0.7447,0.7453,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,16384,64,0.7860,0.7854,0.7877,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,16384,128,0.7868,0.7834,0.7870,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,16384,256,0.7515,0.7512,0.7516,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,32768,64,0.9433,0.9418,0.9442,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,32768,128,0.9376,0.9374,0.9382,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,32768,256,0.9331,0.9328,0.9332,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,65536,64,0.9208,0.9207,0.9211,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,65536,128,0.9207,0.9203,0.9212,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,65536,256,0.9242,0.9241,0.9252,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,100000,64,0.9418,0.9417,0.9418,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,100000,128,0.9400,0.9395,0.9403,slower
+K at U=16 vs t_k1u16,t_k16u16,t_k1u16,100000,256,0.9437,0.9437,0.9439,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,256,64,0.9928,0.9928,0.9964,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,256,128,1.0000,0.9982,1.0055,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,256,256,0.9964,0.9945,0.9964,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,512,64,0.9957,0.9224,0.9979,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,512,128,1.0011,1.0011,1.0023,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,512,256,0.9957,0.8766,1.0000,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,1024,64,0.9988,0.9971,0.9994,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,1024,128,0.9364,0.9319,0.9981,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,1024,256,0.9237,0.9179,0.9300,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,2048,64,0.9599,0.9593,0.9663,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,2048,128,0.9613,0.9582,0.9635,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,2048,256,0.9239,0.9236,0.9444,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,4096,64,0.9590,0.9563,0.9594,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,4096,128,0.9781,0.9666,0.9787,overlap
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,4096,256,0.9205,0.9200,0.9244,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,8192,64,0.9594,0.9593,0.9689,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,8192,128,0.9670,0.9626,0.9691,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,8192,256,0.9282,0.9238,0.9292,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,16384,64,0.9429,0.9409,0.9439,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,16384,128,0.9026,0.9004,0.9050,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,16384,256,0.9258,0.9253,0.9285,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,32768,64,0.9743,0.9728,0.9748,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,32768,128,0.9744,0.9740,0.9744,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,32768,256,0.9757,0.9751,0.9771,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,65536,64,0.9670,0.9660,0.9684,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,65536,128,0.9647,0.9644,0.9662,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,65536,256,0.9692,0.9689,0.9698,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,100000,64,0.9780,0.9777,0.9781,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,100000,128,0.9785,0.9782,0.9787,slower
+diagonal K=U vs K=1 at same U,t_k2u2,t_k1u2,100000,256,0.9802,0.9795,0.9805,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,256,64,0.7687,0.7664,0.7687,overlap
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,256,128,0.7673,0.7628,0.7687,overlap
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,256,256,0.7673,0.7664,0.7737,overlap
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,512,64,0.7275,0.7269,0.8239,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,512,128,0.8387,0.7123,0.8396,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,512,256,0.8416,0.8405,0.8562,overlap
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,1024,64,0.7557,0.7551,0.7557,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,1024,128,0.7341,0.7320,0.7352,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,1024,256,0.8372,0.8365,0.8379,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,2048,64,0.7426,0.7425,0.7747,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,2048,128,0.7602,0.7187,0.7643,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,2048,256,0.8211,0.8204,0.8216,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,4096,64,0.7519,0.7519,0.7521,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,4096,128,0.7229,0.7179,0.7329,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,4096,256,0.8151,0.8141,0.8153,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,8192,64,0.7453,0.7447,0.7503,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,8192,128,0.7208,0.7199,0.7252,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,8192,256,0.8102,0.8101,0.8139,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,16384,64,0.8467,0.8461,0.8468,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,16384,128,0.8342,0.8304,0.8361,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,16384,256,0.8150,0.8113,0.8170,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,32768,64,0.9860,0.9852,0.9861,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,32768,128,0.9806,0.9800,0.9817,overlap
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,32768,256,0.9579,0.9572,0.9579,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,65536,64,0.9319,0.9307,0.9322,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,65536,128,0.9314,0.9312,0.9320,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,65536,256,0.9444,0.9444,0.9455,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,100000,64,0.9594,0.9590,0.9598,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,100000,128,0.9556,0.9554,0.9557,slower
+diagonal K=U vs K=1 at same U,t_k4u4,t_k1u4,100000,256,0.9619,0.9619,0.9628,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,256,64,0.7636,0.7636,0.7645,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,256,128,0.7664,0.7655,0.7664,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,256,256,0.7673,0.7664,0.7673,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,512,64,0.7238,0.6352,0.7238,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,512,128,0.7258,0.7122,0.7259,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,512,256,0.7281,0.7275,0.8502,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,1024,64,0.6986,0.6981,0.6988,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,1024,128,0.6756,0.6756,0.6764,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,1024,256,0.7748,0.7738,0.7753,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,2048,64,0.6449,0.6445,0.6716,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,2048,128,0.6561,0.6559,0.6562,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,2048,256,0.7527,0.7524,0.7534,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,4096,64,0.6544,0.6478,0.6546,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,4096,128,0.6248,0.6242,0.6252,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,4096,256,0.7459,0.7436,0.7460,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,8192,64,0.6539,0.6482,0.6539,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,8192,128,0.6227,0.6192,0.6261,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,8192,256,0.7343,0.7330,0.7392,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,16384,64,0.7664,0.7647,0.7667,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,16384,128,0.7567,0.7562,0.7570,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,16384,256,0.7436,0.7408,0.7440,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,32768,64,0.8987,0.8955,0.8987,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,32768,128,0.9036,0.9036,0.9041,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,32768,256,0.8991,0.8986,0.9001,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,65536,64,0.8803,0.8803,0.8803,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,65536,128,0.8855,0.8852,0.8856,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,65536,256,0.9082,0.9082,0.9093,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,100000,64,0.9188,0.9187,0.9194,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,100000,128,0.9213,0.9211,0.9215,slower
+diagonal K=U vs K=1 at same U,t_k8u8,t_k1u8,100000,256,0.9333,0.9331,0.9334,slower
+naive,n_k1u16,n_e04,256,64,1.0101,1.0025,1.0113,overlap
+naive,n_k1u16,n_e04,256,128,1.0059,1.0030,1.0089,overlap
+naive,n_k1u16,n_e04,256,256,0.9964,0.9945,1.0000,overlap
+naive,n_k1u16,n_e04,512,64,1.0958,1.0902,1.1899,faster
+naive,n_k1u16,n_e04,512,128,1.1002,1.0988,1.2011,faster
+naive,n_k1u16,n_e04,512,256,1.1066,1.1059,1.2197,faster
+naive,n_k1u16,n_e04,1024,64,1.1948,1.1948,1.1954,faster
+naive,n_k1u16,n_e04,1024,128,1.1495,1.1494,1.1501,faster
+naive,n_k1u16,n_e04,1024,256,1.1478,1.1471,1.1479,faster
+naive,n_k1u16,n_e04,2048,64,1.1731,1.1497,1.1740,faster
+naive,n_k1u16,n_e04,2048,128,1.1689,1.1475,1.1734,faster
+naive,n_k1u16,n_e04,2048,256,1.1682,1.1670,1.1960,faster
+naive,n_k1u16,n_e04,4096,64,1.1603,1.1549,1.1640,faster
+naive,n_k1u16,n_e04,4096,128,1.1726,1.1726,1.1727,faster
+naive,n_k1u16,n_e04,4096,256,1.1786,1.1780,1.1805,faster
+naive,n_k1u16,n_e04,8192,64,1.1777,1.1774,1.1785,faster
+naive,n_k1u16,n_e04,8192,128,1.1760,1.1721,1.1762,faster
+naive,n_k1u16,n_e04,8192,256,1.1827,1.1821,1.1836,faster
+naive,n_k1u16,n_e04,16384,64,1.1859,1.1854,1.1877,faster
+naive,n_k1u16,n_e04,16384,128,1.1849,1.1849,1.1856,faster
+naive,n_k1u16,n_e04,16384,256,1.1845,1.1824,1.1845,faster
+naive,n_k1u16,n_e04,32768,64,1.1558,1.1552,1.1674,faster
+naive,n_k1u16,n_e04,32768,128,1.1612,1.1609,1.1704,faster
+naive,n_k1u16,n_e04,32768,256,1.1673,1.1670,1.1777,faster
+naive,n_k1u16,n_e04,65536,64,0.9938,0.9923,0.9945,slower
+naive,n_k1u16,n_e04,65536,128,1.1067,1.1049,1.1070,faster
+naive,n_k1u16,n_e04,65536,256,1.1039,1.1023,1.1040,faster
+naive,n_k1u16,n_e04,100000,64,1.0735,1.0717,1.0739,faster
+naive,n_k1u16,n_e04,100000,128,1.0750,1.0749,1.0756,faster
+naive,n_k1u16,n_e04,100000,256,1.0830,1.0828,1.0833,faster
+naive,n_k4u16,n_k1u16,256,64,0.9925,0.9913,1.0000,overlap
+naive,n_k4u16,n_k1u16,256,128,0.9941,0.9941,0.9985,overlap
+naive,n_k4u16,n_k1u16,256,256,1.0018,1.0000,1.0036,overlap
+naive,n_k4u16,n_k1u16,512,64,0.9971,0.9142,0.9986,overlap
+naive,n_k4u16,n_k1u16,512,128,0.9992,0.9976,1.0000,overlap
+naive,n_k4u16,n_k1u16,512,256,1.0017,0.9053,1.0017,overlap
+naive,n_k4u16,n_k1u16,1024,64,0.9549,0.9537,0.9552,overlap
+naive,n_k4u16,n_k1u16,1024,128,0.9977,0.9973,0.9992,overlap
+naive,n_k4u16,n_k1u16,1024,256,1.0000,1.0000,1.0000,overlap
+naive,n_k4u16,n_k1u16,2048,64,0.9760,0.9754,0.9763,overlap
+naive,n_k4u16,n_k1u16,2048,128,0.9796,0.9758,0.9981,overlap
+naive,n_k4u16,n_k1u16,2048,256,0.9755,0.9535,0.9782,overlap
+naive,n_k4u16,n_k1u16,4096,64,0.9874,0.9756,0.9877,overlap
+naive,n_k4u16,n_k1u16,4096,128,0.9758,0.9755,0.9758,overlap
+naive,n_k4u16,n_k1u16,4096,256,0.9615,0.9542,0.9654,slower
+naive,n_k4u16,n_k1u16,8192,64,0.9715,0.9703,0.9716,slower
+naive,n_k4u16,n_k1u16,8192,128,0.9732,0.9717,0.9762,slower
+naive,n_k4u16,n_k1u16,8192,256,0.9557,0.9555,0.9561,slower
+naive,n_k4u16,n_k1u16,16384,64,0.9579,0.9576,0.9581,slower
+naive,n_k4u16,n_k1u16,16384,128,0.9583,0.9582,0.9585,slower
+naive,n_k4u16,n_k1u16,16384,256,0.9550,0.9539,0.9558,slower
+naive,n_k4u16,n_k1u16,32768,64,0.9569,0.9540,0.9570,slower
+naive,n_k4u16,n_k1u16,32768,128,0.9625,0.9605,0.9631,slower
+naive,n_k4u16,n_k1u16,32768,256,0.9484,0.9463,0.9487,slower
+naive,n_k4u16,n_k1u16,65536,64,1.0809,1.0808,1.0829,faster
+naive,n_k4u16,n_k1u16,65536,128,0.9683,0.9675,0.9686,slower
+naive,n_k4u16,n_k1u16,65536,256,0.9843,0.9841,0.9854,slower
+naive,n_k4u16,n_k1u16,100000,64,0.9902,0.9891,0.9914,slower
+naive,n_k4u16,n_k1u16,100000,128,0.9865,0.9864,0.9871,slower
+naive,n_k4u16,n_k1u16,100000,256,0.9960,0.9958,0.9967,overlap
+naive,n_k16u16,n_k1u16,256,64,0.9888,0.9876,0.9950,overlap
+naive,n_k16u16,n_k1u16,256,128,0.9985,0.9970,1.0015,overlap
+naive,n_k16u16,n_k1u16,256,256,1.0000,0.9982,1.0036,overlap
+naive,n_k16u16,n_k1u16,512,64,0.9180,0.9142,0.9972,overlap
+naive,n_k16u16,n_k1u16,512,128,0.9114,0.9080,0.9127,slower
+naive,n_k16u16,n_k1u16,512,256,0.9043,0.8849,0.9050,overlap
+naive,n_k16u16,n_k1u16,1024,64,0.9113,0.9103,0.9114,slower
+naive,n_k16u16,n_k1u16,1024,128,0.9125,0.9088,0.9527,slower
+naive,n_k16u16,n_k1u16,1024,256,0.9523,0.9523,0.9527,slower
+naive,n_k16u16,n_k1u16,2048,64,0.9102,0.9093,0.9299,slower
+naive,n_k16u16,n_k1u16,2048,128,0.9304,0.9139,0.9308,slower
+naive,n_k16u16,n_k1u16,2048,256,0.9319,0.9106,0.9340,slower
+naive,n_k16u16,n_k1u16,4096,64,0.9200,0.9187,0.9211,slower
+naive,n_k16u16,n_k1u16,4096,128,0.9305,0.9300,0.9312,slower
+naive,n_k16u16,n_k1u16,4096,256,0.9224,0.9123,0.9233,slower
+naive,n_k16u16,n_k1u16,8192,64,0.9261,0.9260,0.9269,slower
+naive,n_k16u16,n_k1u16,8192,128,0.9269,0.9266,0.9275,slower
+naive,n_k16u16,n_k1u16,8192,256,0.9195,0.9174,0.9209,slower
+naive,n_k16u16,n_k1u16,16384,64,0.9115,0.9112,0.9117,slower
+naive,n_k16u16,n_k1u16,16384,128,0.9123,0.9117,0.9129,slower
+naive,n_k16u16,n_k1u16,16384,256,0.9181,0.9175,0.9181,slower
+naive,n_k16u16,n_k1u16,32768,64,0.9275,0.9220,0.9282,slower
+naive,n_k16u16,n_k1u16,32768,128,0.9283,0.9232,0.9285,slower
+naive,n_k16u16,n_k1u16,32768,256,0.9133,0.9083,0.9141,slower
+naive,n_k16u16,n_k1u16,65536,64,0.6444,0.6440,0.6449,slower
+naive,n_k16u16,n_k1u16,65536,128,0.5950,0.5936,0.5953,slower
+naive,n_k16u16,n_k1u16,65536,256,0.6407,0.6404,0.6423,slower
+naive,n_k16u16,n_k1u16,100000,64,0.9382,0.9379,0.9398,slower
+naive,n_k16u16,n_k1u16,100000,128,0.9376,0.9375,0.9381,slower
+naive,n_k16u16,n_k1u16,100000,256,0.9154,0.9148,0.9157,slower
+"tiled vs naive at same (K,U)",t_e04,n_e04,256,64,1.9100,1.9100,1.9143,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,256,128,1.6143,1.6143,1.6190,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,256,256,1.3024,1.2986,1.3048,overlap
+"tiled vs naive at same (K,U)",t_e04,n_e04,512,64,2.3269,2.2434,2.3289,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,512,128,2.1386,2.1327,2.3593,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,512,256,1.9100,1.8507,1.9382,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,1024,64,2.6128,2.6091,2.6162,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,1024,128,2.8070,2.8002,2.8071,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,1024,256,2.2625,2.2595,2.2662,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,2048,64,2.7355,2.7335,2.8346,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,2048,128,3.0893,3.0835,3.0983,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,2048,256,2.6385,2.6348,2.6402,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,4096,64,2.8736,2.8600,2.8837,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,4096,128,3.2541,3.2540,3.2555,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,4096,256,2.8096,2.7886,2.8140,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,8192,64,3.0368,3.0223,3.0375,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,8192,128,3.3735,3.3629,3.3809,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,8192,256,2.9638,2.9484,2.9665,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,16384,64,2.5449,2.5354,2.5505,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,16384,128,2.7952,2.7875,2.8096,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,16384,256,2.9731,2.9676,2.9735,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,32768,64,1.4756,1.4748,1.4844,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,32768,128,1.5385,1.5379,1.5477,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,32768,256,1.6510,1.6497,1.6674,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,65536,64,1.1458,1.1428,1.1478,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,65536,128,1.2080,1.2062,1.2104,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,65536,256,1.2013,1.1989,1.2025,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,100000,64,1.2993,1.2988,1.2996,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,100000,128,1.3289,1.3281,1.3296,faster
+"tiled vs naive at same (K,U)",t_e04,n_e04,100000,256,1.3449,1.3448,1.3452,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,256,64,1.8952,1.8886,1.9097,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,256,128,1.6048,1.6019,1.6048,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,256,256,1.3079,1.3033,1.3095,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,512,64,1.9499,1.9413,2.1331,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,512,128,1.9497,1.9467,2.0305,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,512,256,1.7566,1.5275,1.7604,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,1024,64,2.1837,2.1832,2.1849,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,1024,128,2.4444,2.4431,2.4476,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,1024,256,2.1815,2.1795,2.1870,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,2048,64,2.3281,2.3266,2.3300,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,2048,128,2.6973,2.6474,2.7345,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,2048,256,2.3892,2.3314,2.3955,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,4096,64,2.4050,2.3822,2.4099,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,4096,128,2.8729,2.8722,2.8732,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,4096,256,2.5299,2.5031,2.5324,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,8192,64,2.4311,2.4301,2.4517,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,8192,128,2.9692,2.9582,2.9730,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,8192,256,2.6590,2.6504,2.6652,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,16384,64,2.0769,2.0763,2.0779,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,16384,128,2.4004,2.4003,2.4198,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,16384,256,2.6437,2.6421,2.6509,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,32768,64,1.2366,1.2364,1.2376,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,32768,128,1.3084,1.3074,1.3092,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,32768,256,1.4100,1.4099,1.4111,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,65536,64,1.1172,1.1169,1.1175,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,65536,128,1.0846,1.0839,1.0847,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,65536,256,1.1001,1.0997,1.1006,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,100000,64,1.1522,1.1517,1.1536,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,100000,128,1.2078,1.2077,1.2087,faster
+"tiled vs naive at same (K,U)",t_k1u16,n_k1u16,100000,256,1.2374,1.2363,1.2376,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,256,64,1.4635,1.4618,1.4672,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,256,128,1.6066,1.6043,1.6066,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,256,256,1.0000,0.9964,1.0018,overlap
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,512,64,1.7960,1.5927,1.7963,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,512,128,1.6434,1.6381,1.6858,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,512,256,1.4776,1.4752,1.6715,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,1024,64,1.8826,1.8824,1.8838,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,1024,128,1.9719,1.9712,1.9825,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,1024,256,1.8130,1.7990,1.8141,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,2048,64,1.9391,1.9366,1.9398,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,2048,128,2.2583,2.2560,2.2590,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,2048,256,2.0847,2.0831,2.0887,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,4096,64,1.9727,1.9712,2.0175,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,4096,128,2.3601,2.3417,2.3604,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,4096,256,2.2789,2.2785,2.2797,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,8192,64,2.0700,2.0664,2.0818,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,8192,128,2.4050,2.3990,2.4268,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,8192,256,2.3572,2.3523,2.3665,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,16384,64,1.9330,1.9325,1.9334,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,16384,128,2.1779,2.1740,2.1868,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,16384,256,2.3724,2.3702,2.3823,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,32768,64,1.2571,1.2568,1.2598,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,32768,128,1.3159,1.3144,1.3191,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,32768,256,1.4395,1.4382,1.4403,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,65536,64,1.0030,1.0016,1.0031,overlap
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,65536,128,1.0858,1.0857,1.0863,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,65536,256,1.0884,1.0869,1.0890,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,100000,64,1.1375,1.1350,1.1388,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,100000,128,1.1913,1.1910,1.1914,faster
+"tiled vs naive at same (K,U)",t_k4u16,n_k4u16,100000,256,1.2095,1.2094,1.2098,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,256,64,1.4690,1.4673,1.4691,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,256,128,1.2273,1.2273,1.2291,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,256,256,1.0037,1.0000,1.0055,overlap
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,512,64,1.5515,1.5498,1.6017,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,512,128,1.5477,1.5460,1.5807,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,512,256,1.4680,1.4289,1.4687,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,1024,64,1.6769,1.6761,1.6782,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,1024,128,1.8058,1.7313,1.8119,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,1024,256,1.7332,1.7324,1.7341,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,2048,64,1.7505,1.7120,1.7505,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,2048,128,1.9004,1.8598,1.9020,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,2048,256,1.9071,1.9043,1.9856,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,4096,64,1.7716,1.7704,1.7874,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,4096,128,1.9635,1.9527,1.9704,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,4096,256,2.0614,2.0612,2.1073,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,8192,64,1.7589,1.7585,1.7651,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,8192,128,2.0071,2.0021,2.0089,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,8192,256,2.1586,2.1440,2.1602,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,16384,64,1.7900,1.7898,1.7962,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,16384,128,2.0704,2.0693,2.0792,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,16384,256,2.1632,2.1628,2.1713,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,32768,64,1.2577,1.2577,1.2642,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,32768,128,1.3220,1.3220,1.3278,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,32768,256,1.4399,1.4393,1.4497,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,65536,64,1.5957,1.5952,1.5984,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,65536,128,1.6794,1.6762,1.6818,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,65536,256,1.5875,1.5836,1.5881,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,100000,64,1.1561,1.1560,1.1569,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,100000,128,1.2108,1.2105,1.2113,faster
+"tiled vs naive at same (K,U)",t_k16u16,n_k16u16,100000,256,1.2756,1.2752,1.2759,faster

@@ -1,0 +1,3 @@
+soak naive256 N=100000: 840 launches in 10.1 s
+soak naive256 N=100000: 830 launches in 10.1 s
+soak naive256 N=100000: 820 launches in 10.0 s

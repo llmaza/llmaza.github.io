@@ -1,0 +1,28 @@
+========= COMPUTE-SANITIZER
+two_body/fp64_vs_exact                                  1.724e-16  tol  1.0e-13  PASS
+two_body/fp32_scalar_vs_exact                           9.523e-08  tol  4.0e-06  PASS
+two_body/fp32_omp_vs_exact                              9.523e-08  tol  4.0e-06  PASS
+two_body/gpu_vs_exact                                   2.216e-07  tol  4.0e-06  PASS
+two_body/gpu_vs_closed_form                             2.216e-07  tol  4.0e-06  PASS
+two_body/fp64_vs_closed_form                            1.724e-16  tol  1.0e-13  PASS
+two_body/gpu_third_law_residual                         7.855e-08  tol  4.0e-06  PASS
+cube8/fp64_vs_exact                                     4.281e-17  tol  1.0e-13  PASS
+cube8/fp32_scalar_vs_exact                              1.605e-07  tol  4.0e-06  PASS
+cube8/fp32_omp_vs_exact                                 1.605e-07  tol  4.0e-06  PASS
+cube8/gpu_vs_exact                                      1.975e-07  tol  4.0e-06  PASS
+cube8/gpu_magnitude_spread                              4.186e-08  tol  4.0e-06  PASS
+cube8/gpu_max_angle_from_center_rad                     2.581e-08  tol  1.0e-05  PASS
+cube8/gpu_net_force_ratio                               0.000e+00  tol  4.0e-06  PASS
+octahedron6/fp64_vs_exact                               1.501e-16  tol  1.0e-13  PASS
+octahedron6/fp32_scalar_vs_exact                        2.524e-08  tol  4.0e-06  PASS
+octahedron6/fp32_omp_vs_exact                           2.524e-08  tol  4.0e-06  PASS
+octahedron6/gpu_vs_exact                                1.300e-07  tol  4.0e-06  PASS
+octahedron6/gpu_magnitude_spread                        1.054e-07  tol  4.0e-06  PASS
+octahedron6/gpu_max_angle_from_center_rad               0.000e+00  tol  1.0e-05  PASS
+octahedron6/gpu_net_force_ratio                         4.947e-09  tol  4.0e-06  PASS
+inversion1024/gpu_max_antisymmetry_residual             2.599e-06  tol  1.0e-04  PASS
+inversion1024/gpu_vs_exact                              3.189e-06  tol  1.0e-04  PASS
+fp64_parallel_equals_scalar_n2048                       0.000e+00  tol  0.0e+00  PASS
+N=   256  gpu vs fp64: rel_l2=2.514e-07 max_abs=6.819e-07  (0.0s)
+N=  1024  gpu vs fp64: rel_l2=4.590e-07 max_abs=8.875e-07  (0.0s)
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

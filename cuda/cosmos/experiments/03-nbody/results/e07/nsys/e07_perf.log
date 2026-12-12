@@ -1,0 +1,15 @@
+[perf] rep 0 n=1024 e00 step 0.0500367 ms, force 0.050752 ms
+[perf] rep 0 n=1024 e04 step 0.0196301 ms, force 0.020896 ms
+[perf] rep 0 n=1024 e04d step 0.0230134 ms, force 0.022912 ms
+[perf] rep 0 n=1024 k8 step 0.0204329 ms, force 0.02048 ms
+[perf] rep 0 n=1024 p32 step 0.0126202 ms, force 0.008928 ms
+[perf] rep 0 n=100000 e00 step 12.4861 ms, force 12.5108 ms
+[perf] rep 0 n=100000 e04 step 8.38048 ms, force 8.40662 ms
+[perf] rep 0 n=100000 e04d step 9.69069 ms, force 9.71056 ms
+[perf] rep 0 n=100000 k8 step 8.40037 ms, force 8.42915 ms
+[perf] rep 0 n=100000 p32 step 11.0011 ms, force 11.034 ms
+Collecting data...
+Generating '/tmp/nsys-report-cf04.qdstrm'
+[1/1] [0%                          ] e07_perf.nsys-rep[1/1] [0%                          ] e07_perf.nsys-rep[1/1] [12%                         ] e07_perf.nsys-rep[1/1] [====25%                     ] e07_perf.nsys-rep[1/1] [=======37%                  ] e07_perf.nsys-rep[1/1] [===========50%              ] e07_perf.nsys-rep[1/1] [========================100%] e07_perf.nsys-rep[1/1] [========================100%] e07_perf.nsys-rep
+Generated:
+	/workspace/cosmos-exp03/results/e07/nsys/e07_perf.nsys-rep

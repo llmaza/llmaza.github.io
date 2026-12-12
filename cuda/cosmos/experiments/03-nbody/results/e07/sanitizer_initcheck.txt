@@ -1,0 +1,13 @@
+========= COMPUTE-SANITIZER
+[sweep] plummer n=1000 seed=1 e00/f32 dt=0.01 steps=5 t_steps=0.00750497s diag=0.00544062s
+[sweep] plummer n=1000 seed=1 e04/f32 dt=0.01 steps=5 t_steps=0.000659805s diag=0.00422128s
+[sweep] plummer n=1000 seed=1 e04d/f32 dt=0.01 steps=5 t_steps=0.000575214s diag=0.00373003s
+[sweep] plummer n=1000 seed=1 k8/f32 dt=0.01 steps=5 t_steps=0.000518704s diag=0.00367062s
+[sweep] plummer n=1000 seed=1 p32/f32 dt=0.01 steps=5 t_steps=0.000942647s diag=0.00352121s
+[sweep] plummer n=1000 seed=1 e00/f64 dt=0.01 steps=5 t_steps=0.0079036s diag=0.00681168s
+[sweep] plummer n=1000 seed=1 e04/f64 dt=0.01 steps=5 t_steps=0.000595465s diag=0.00694558s
+[sweep] plummer n=1000 seed=1 e04d/f64 dt=0.01 steps=5 t_steps=0.000758276s diag=0.00707198s
+[sweep] plummer n=1000 seed=1 k8/f64 dt=0.01 steps=5 t_steps=0.000743986s diag=0.00714441s
+[sweep] plummer n=1000 seed=1 p32/f64 dt=0.01 steps=5 t_steps=0.00114593s diag=0.00710126s
+[sweep] plummer n=1000 seed=1 f64/f64 dt=0.01 steps=5 t_steps=0.00790434s diag=0.00395926s
+========= ERROR SUMMARY: 0 errors

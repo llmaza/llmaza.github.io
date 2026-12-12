@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 03 · Simulating 100,000 gravitational particles · CUDA &amp; Cosmos</title>
+<meta name="description" content="CUDA &amp; Cosmos experiment 03: a direct, softened, all-pairs gravitational N-body solver in CUDA. In progress; baseline (E00), shared-memory tiling (E01, negative), the self-interaction-check control (E02, tiling 1.33× faster), latency microbenchmarks (E03) flush-to-zero (E04, 1,244 G interactions/s) multiple accumulators (E05, 8× lower force error for 1.5% time) cooperative threads per particle (E06, 2.7–3.3× faster at N = 1,024–4,096) the full GPU-resident simulation with conservation checks (E07, 121 steps/s at N = 100,000) and a matched comparison with NVIDIA's CUDA Samples nbody plus a reproducibility review (E08) measured.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://llmaza.github.io/cuda/cosmos/experiments/03-nbody/">
+<meta name="theme-color" content="#0B0F19">
+<link rel="icon" href="../../../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../cosmos.css?v=1">
+<style>
+  .art { max-width: 760px; }
+  .status-pill { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ice); border: 1px solid rgba(127,214,255,.35); border-radius: 999px; padding: .3rem .8rem; }
+  .status-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ice); }
+  .art h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 1rem 0 1rem; }
+  .art h2 { font: 700 1.45rem/1.25 var(--sans); margin: 2.8rem 0 .8rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+  .art h2 .n { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: .5rem; }
+  .art p, .art li { color: var(--text-2); }
+  .art .lede { font-size: 1.15rem; color: var(--text); }
+  .eq { font: 1rem/1.7 var(--mono); color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem; overflow-x: auto; white-space: nowrap; }
+  pre { background: #070a12; border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; overflow-x: auto; font: .84rem/1.55 var(--mono); color: #d6dcf0; }
+  .gate { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+  .gate li { display: grid; grid-template-columns: 1.4rem 1fr auto; gap: .6rem; align-items: baseline; padding: .55rem .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .gate .s { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+  .gate .s.ok { color: var(--ice); }
+  .gate li::before { content: "○"; color: var(--muted); }
+  .gate li.ok::before { content: "◐"; color: var(--ice); }
+  table.t { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  .t th, .t td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .t th { color: var(--muted); font-weight: 500; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+  .t td.pending { color: var(--muted); font-style: italic; }
+  .tw { overflow-x: auto; }
+  .note { font-size: .88rem; color: var(--muted); }
+  .placeholder { border: 1px dashed var(--line-2); border-radius: 12px; padding: 1.4rem; color: var(--muted); text-align: center; }
+  .diagram { width: 100%; height: auto; background: #070a12; border: 1px solid var(--line); border-radius: 12px; }
+  .diagram text { font: 13px var(--sans); fill: #b9c0d6; }
+  .diagram .lbl { font: 600 13px var(--sans); fill: #E8ECF8; }
+  .fig { margin: 1.2rem 0; }
+  .fig img, .fig video { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; background: #000; }
+  .fig figcaption { font-size: .85rem; color: var(--muted); margin-top: .45rem; }
+  .tag-data { display: inline-block; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ice); border: 1px solid rgba(127,214,255,.35); border-radius: 999px; padding: .05rem .5rem; margin-right: .4rem; }
+  .links-list { padding-left: 1.1rem; }
+  .links-list li { margin: .3rem 0; }
+  @media (max-width: 720px) { .gate li { grid-template-columns: 1.4rem 1fr; } .gate .s { grid-column: 2; white-space: normal; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+<header class="top">
+  <a class="owner" href="../../../../">Azamat Ryskulbekov</a>
+  <p class="crumb"><a href="../../../../#research">Independent Research</a> / <a href="../../../">CUDA</a> / <a href="../../">Cosmos</a> / Experiment 03</p>
+</header>
+
+<main id="main" class="art">
+  <section class="hero">
+    <p class="kicker"><span class="dot"></span>Chapter 01 · Building a Universe · Experiment 03</p>
+    <span class="status-pill">Measured · E00–E08</span>
+    <p class="note"><a href="story/">Read the illustrated story version →</a> (the same results, written for a general reader)</p>
+    <h1>Simulating 100,000 gravitational particles</h1>
+    <p class="lede">Can shared-memory tiling accelerate a softened, direct, all-pairs gravitational N-body solver on an RTX 4500 without unacceptable force error?</p>
+    <p class="note">Status: nine stages have been measured on an NVIDIA RTX PRO 4500 Blackwell (sm_120). The first three are E00, the naive baseline; E01, shared-memory tiling, which came out <strong>slower</strong>; and E02, a controlled test showing that E01's slowdown came from a single <code>if (i == j)</code> check. Without that check, tiling is <strong>1.33× faster</strong> at N = 100,000 and up to 3.1× faster at N = 8,192, with bitwise-identical forces. E03 measured the GPU's load latencies with microbenchmarks. E04 compiled the kernels with flush-to-zero, which removes a 3-instruction subnormal guard: <strong>1,244 G interactions/s</strong> at N = 100,000 (1.50× the check-free naive kernel), still bitwise identical on this workload. E05 split each force sum into K independent partial sums: the force error falls almost exactly as 1/K (8× lower at K = 8, for 1.5% more time), but the extra independent chains never made the kernel faster. E06 gave each particle up to 32 threads that share its sum: <strong>2.7–3.3× faster</strong> than the best E04 kernel at N = 1,024–4,096, where one thread per particle leaves most of the GPU idle, and no faster at N ≥ 32,768. E07 ran the full simulation on the GPU, up to 100,000 particles: the more accurate force sums improve momentum conservation 10–100× but leave energy conservation unchanged, because the time step, not the force, sets the energy error. E08 compared everything with NVIDIA&rsquo;s own CUDA Samples N-body code under matched conditions: at large N our speed advantage over it turned out to be <strong>one compiler flag</strong> (with the same flag NVIDIA&rsquo;s kernel is 2–3% faster than ours), while at small N the threads-per-particle kernels are <strong>1.7–3.8× faster</strong>, an approach GPU Gems 3 already described. E08 also reran the documented commands: every state hash, snapshot, table, plot and render came out byte-identical. Every number on this page comes from raw files in <a href="https://github.com/llmaza/llmaza.github.io/tree/main/cuda/cosmos/experiments/03-nbody/results">results/</a>.</p>
+  </section>
+
+  <h2><span class="n">01</span>Progress against the completion gate</h2>
+  <ul class="gate">
+    <li class="ok"><span>Theory and equations written down</span><span class="s ok">Drafted</span></li>
+    <li class="ok"><span>Reference implementation (FP64 CPU) and naive CUDA kernel</span><span class="s ok">Validated (24/24 checks)</span></li>
+    <li class="ok"><span>Correctness tests (forces, momentum symmetry, two-body energy drift)</span><span class="s ok">Pass on sm_120, plus compute-sanitizer clean</span></li>
+    <li class="ok"><span>Environment recorded and baseline measured</span><span class="s ok">E00 done</span></li>
+    <li><span>Bottleneck identified with profiler evidence</span><span class="s">Indirect only: hardware counters unavailable on the pod</span></li>
+    <li class="ok"><span>Optimization (shared-memory tiling)</span><span class="s ok">E01 negative; E02 explains it, and tiling wins without the check</span></li>
+    <li class="ok"><span>Domain-specific compiler optimization (flush-to-zero)</span><span class="s ok">E04: 1.10–1.19× for tiled, bitwise identical on the standard workload</span></li>
+    <li class="ok"><span>Accuracy vs speed (multiple accumulators)</span><span class="s ok">E05: error ∝ 1/K; no speedup; Pareto frontier measured</span></li>
+    <li class="ok"><span>More parallelism at small N (threads per particle)</span><span class="s ok">E06: 2.7–3.3× at N = 1,024–4,096; no gain at large N</span></li>
+    <li class="ok"><span>Full simulation, conservation and timestep convergence</span><span class="s ok">E07: 121 steps/s at N = 100,000; FP64 references; animation rendered from simulation snapshots</span></li>
+    <li class="ok"><span>External baseline (NVIDIA CUDA Samples nbody, matched)</span><span class="s ok">E08: at parity at equal flags for large N; 1.7–3.8× at small N</span></li>
+    <li class="ok"><span>Final results, reproducibility, lessons and open questions</span><span class="s ok">E08: reruns byte-identical; claims audited. The latency mechanism has only indirect support</span></li>
+  </ul>
+
+  <h2><span class="n">02</span>The physics</h2>
+  <p>Each particle feels the gravity of every other particle. To keep the force finite when two particles pass close to each other, the distance is <em>softened</em> by a small length ε:</p>
+  <div class="eq">a<sub>i</sub> = G Σ<sub>j≠i</sub> m<sub>j</sub> (r<sub>j</sub> − r<sub>i</sub>) / ( |r<sub>j</sub> − r<sub>i</sub>|² + ε² )<sup>3/2</sup></div>
+  <p>Units are dimensionless: G = 1, ε = 0.02, and total mass 1 (every particle has m = 1/N). Initial positions are drawn uniformly from the cube [−1, 1]³ with a fixed seed (42), starting at rest. This "cold uniform cloud" is a toy initial condition, not an equilibrium galaxy.</p>
+  <p>Motion is integrated with the leapfrog (kick-drift-kick) scheme, which is symplectic, so it tracks energy well over long runs:</p>
+  <div class="eq">v<sub>n+½</sub> = v<sub>n</sub> + ½Δt·a(x<sub>n</sub>) &nbsp;·&nbsp; x<sub>n+1</sub> = x<sub>n</sub> + Δt·v<sub>n+½</sub> &nbsp;·&nbsp; v<sub>n+1</sub> = v<sub>n+½</sub> + ½Δt·a(x<sub>n+1</sub>)</div>
+  <p>Correctness is checked through conserved quantities. Total energy</p>
+  <div class="eq">E = Σ<sub>i</sub> ½ m<sub>i</sub> |v<sub>i</sub>|² − Σ<sub>i&lt;j</sub> m<sub>i</sub> m<sub>j</sub> / √( |r<sub>j</sub> − r<sub>i</sub>|² + ε² )</div>
+  <p>should drift only slightly, and the net force Σ m<sub>i</sub> a<sub>i</sub> should vanish because of Newton's third law.</p>
+
+  <h2><span class="n">03</span>The computation</h2>
+  <p>Direct summation evaluates every ordered pair, so one force evaluation costs N(N−1) interactions. At N = 100,000 that is 9,999,900,000 interactions, about 10<sup>10</sup>, for every time step. The algorithm is O(N²); tree methods (Barnes–Hut, FMM) would reduce that, but they are outside this experiment's scope.</p>
+  <p>In the naive kernel, each of the N threads loads all N particle positions (16 bytes each), so the threads <em>request</em> about 16·N² bytes per force evaluation (≈160 GB at N = 100,000). That is the requested traffic, not what reaches DRAM: caches serve repeated reads, and only profiler counters can show the actual DRAM traffic. Measuring that gap is one of this experiment's goals.</p>
+  <svg class="diagram" viewBox="0 0 760 250" role="img" aria-label="Diagram: naive kernel, each thread reads every particle from global memory; tiled kernel, a block loads a tile of particles into shared memory once and all its threads reuse it.">
+    <text x="20" y="28" class="lbl">Naive: every thread streams all j from global memory</text>
+    <g fill="none" stroke="#5B6CFF" stroke-width="1.2">
+      <rect x="20" y="44" width="300" height="34" rx="6"/>
+    </g>
+    <text x="32" y="66">global memory: positions[0 … N−1]</text>
+    <g stroke="#7FD6FF" stroke-width="1" opacity=".75">
+      <path d="M60 78 L60 150"/><path d="M110 78 L110 150"/><path d="M160 78 L160 150"/><path d="M210 78 L210 150"/><path d="M260 78 L260 150"/>
+    </g>
+    <g fill="#12182A" stroke="#2a3352"><rect x="40" y="150" width="40" height="28" rx="5"/><rect x="90" y="150" width="40" height="28" rx="5"/><rect x="140" y="150" width="40" height="28" rx="5"/><rect x="190" y="150" width="40" height="28" rx="5"/><rect x="240" y="150" width="40" height="28" rx="5"/></g>
+    <text x="40" y="200">thread i: N loads each (via L1/L2)</text>
+
+    <text x="410" y="28" class="lbl">Tiled (planned): load once per block, reuse</text>
+    <g fill="none" stroke="#5B6CFF" stroke-width="1.2"><rect x="410" y="44" width="320" height="34" rx="6"/></g>
+    <text x="422" y="66">global memory: next tile of j positions</text>
+    <path d="M570 78 L570 100" stroke="#8A5CFF" stroke-width="2"/>
+    <g fill="none" stroke="#8A5CFF" stroke-width="1.4"><rect x="470" y="100" width="200" height="30" rx="6"/></g>
+    <text x="490" y="120">shared memory tile (float4)</text>
+    <g stroke="#7FD6FF" stroke-width="1" opacity=".75"><path d="M500 130 L470 150"/><path d="M540 130 L530 150"/><path d="M600 130 L610 150"/><path d="M640 130 L670 150"/></g>
+    <g fill="#12182A" stroke="#2a3352"><rect x="450" y="150" width="40" height="28" rx="5"/><rect x="510" y="150" width="40" height="28" rx="5"/><rect x="590" y="150" width="40" height="28" rx="5"/><rect x="650" y="150" width="40" height="28" rx="5"/></g>
+    <text x="430" y="200">threads of one block share each tile</text>
+    <text x="20" y="238" style="font-size:12px;fill:#8a93ad">Schematic, not data. Whether tiling actually reduces DRAM traffic here is the hypothesis under test.</text>
+  </svg>
+
+  <h2><span class="n">04</span>CUDA implementation</h2>
+  <p>The baseline assigns one thread to each target particle <em>i</em> and loops over all <em>j</em> in global memory, accumulating in FP32 with <code>rsqrtf</code>. It is deliberately left untiled until it has been measured and profiled.</p>
+<pre><code>__global__ void gravity_naive(const float4* __restrict__ positions,
+                              float4* __restrict__ acceleration,
+                              int n, float eps2) {
+    const int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i &gt;= n) return;
+    const float4 me = positions[i];
+    float ax = 0.f, ay = 0.f, az = 0.f;
+    for (int j = 0; j &lt; n; ++j) {
+        if (i == j) continue;
+        const float4 other = positions[j];
+        const float dx = other.x - me.x;
+        const float dy = other.y - me.y;
+        const float dz = other.z - me.z;
+        const float r2 = dx*dx + dy*dy + dz*dz + eps2;
+        const float inv_r = rsqrtf(r2);
+        const float s = other.w * inv_r * inv_r * inv_r;
+        ax += dx * s;
+        ay += dy * s;
+        az += dz * s;
+    }
+    acceleration[i] = make_float4(ax, ay, az, 0.f);
+}</code></pre>
+  <p class="note">Excerpt from <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/src/nbody.cu">src/nbody.cu</a>. The same file contains the FP64 CPU reference, the leapfrog kernels, the tests and the benchmark driver.</p>
+  <p>The test suite checks the GPU forces against an FP64 CPU reference at N = 2, 32, 257 and 1,024 (relative L2 error ≤ 5·10⁻⁴, plus net-force symmetry). It also checks two-body leapfrog energy drift on the CPU in FP64 and on the GPU in FP32.</p>
+
+  <h2><span class="n">05</span>Performance benchmarks</h2>
+  <p><strong>Protocol (stage E00).</strong> One force evaluation on a fixed snapshot (seed 42, ε = 0.02). The GPU runs 5 warm-ups then 30 repeats timed with CUDA events, block size 256, FP32. End-to-end time adds the pinned host→device and device→host copies. The CPU baseline is FP32 with OpenMP and SIMD on 13 threads (the pod's CPU quota). The metric is ordered interactions per second, N(N−1) / median time.</p>
+  <div class="tw"><table class="t">
+    <thead><tr><th>N</th><th>GPU kernel (median)</th><th>GPU end-to-end</th><th>GPU interactions/s</th><th>CPU OpenMP FP32</th><th>Speedup (kernel)</th></tr></thead>
+    <tbody>
+      <tr><td>256</td><td>0.010 ms</td><td>0.022 ms</td><td>6.5 G</td><td>0.0099 ms</td><td>1.0×</td></tr>
+      <tr><td>1,024</td><td>0.050 ms</td><td>0.058 ms</td><td>20.8 G</td><td>0.042 ms</td><td>0.8×</td></tr>
+      <tr><td>4,096</td><td>0.212 ms</td><td>0.221 ms</td><td>79.3 G</td><td>0.841 ms</td><td>4.0×</td></tr>
+      <tr><td>16,384</td><td>0.863 ms</td><td>0.887 ms</td><td>311 G</td><td>7.28 ms</td><td>8.4×</td></tr>
+      <tr><td>32,768</td><td>1.78 ms</td><td>1.83 ms</td><td>603 G</td><td>30.8 ms</td><td>17.3×</td></tr>
+      <tr><td>65,536</td><td>5.03 ms</td><td>5.23 ms</td><td>853 G</td><td>123 ms</td><td>24.5×</td></tr>
+      <tr><td>100,000</td><td>11.87 ms</td><td>12.03 ms</td><td>843 G</td><td>285 ms</td><td>24.0×</td></tr>
+    </tbody>
+  </table></div>
+  <p>The GPU forces stay within relative L2 error 4.6·10⁻⁶ of the FP64 reference up to N = 100,000. Kernel time grows <em>linearly</em> in N up to 32,768: every N here is smaller than one resident wave of threads, so the GPU is far from full. Throughput stops rising between 65,536 and 100,000. Under sustained load at N = 100,000 the board reaches its 200 W power limit and the SM clock drops from about 2.85 to 2.48 GHz.</p>
+  <p class="note">Full tables, including all ten sizes, p05/p95 spread, the single-thread references and a replicate run: <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e00/summary.md">results/e00/summary.md</a>. Hypotheses and their evaluation: <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/EXPERIMENT.md">EXPERIMENT.md</a> §03 and §05.</p>
+
+  <h3>Stages E01 and E02: shared-memory tiling, and the check that hid its benefit</h3>
+  <p><strong>Protocol.</strong> Same inputs, softening, FP32 arithmetic and compiler flags as E00 (no fast math). All kernel variants and block sizes (64, 128, 256) are timed <em>interleaved</em> in the same process with the launch order rotated, so they share the same clock and power conditions. At large N those conditions are the board's 200 W limit, at about 2.5 GHz. E02 repeats the whole sweep three times, each after a 10 s heat soak.</p>
+  <p><strong>E01, a negative result.</strong> A tiled kernel loads 64–256 particles into shared memory per step and keeps the naive kernel's <code>if (i == j) continue;</code>. It was <em>slower</em> than the naive kernel at the same block size at every N tested: 0.64–0.99×, and 0.91–0.98× at N = 100,000. A replicate run reproduced every ratio within 0.01.</p>
+  <p><strong>E02, a controlled 2×2 test.</strong> With softening, the self-term j = i contributes exactly zero, so the check can be removed without changing the result. Removing it from both kernels gives four variants; their outputs are bitwise identical on every input tested.</p>
+  <div class="tw"><table class="t">
+    <thead><tr><th>N = 100,000, block 256</th><th>with <code>i == j</code> check</th><th>without check</th></tr></thead>
+    <tbody>
+      <tr><td>naive</td><td>12.27 ms · 815 G/s</td><td>12.03 ms · 831 G/s</td></tr>
+      <tr><td>tiled</td><td>12.57 ms · 795 G/s</td><td><strong>9.18 ms · 1,090 G/s</strong></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw"><table class="t">
+    <thead><tr><th>N</th><th>Removing the check: naive</th><th>Removing the check: tiled</th><th>Tiled vs naive, both without the check</th></tr></thead>
+    <tbody>
+      <tr><td>1,024</td><td>1.00–1.02×</td><td>2.5–3.0×</td><td>2.1–2.7×</td></tr>
+      <tr><td>8,192</td><td>0.99–1.00×</td><td>2.7–3.3×</td><td>2.6–3.1×</td></tr>
+      <tr><td>32,768</td><td>0.99–1.00×</td><td>1.6–1.7×</td><td>1.4–1.6×</td></tr>
+      <tr><td>65,536</td><td>1.02–1.03×</td><td>1.34–1.35×</td><td>1.09–1.16×</td></tr>
+      <tr><td>100,000</td><td>1.02×</td><td>1.37–1.39×</td><td>1.23–1.31×</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Ranges span block sizes 64/128/256 (median of three repeats); interactions/s counts useful interactions N(N−1) for every variant. Full tables: <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e01/summary.md">E01 summary</a>, <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e02/summary.md">E02 summary</a>.</p>
+
+
+  <h3>Stage E04: flush-to-zero, a one-flag compiler change</h3>
+  <p><strong>Why it can be safe here.</strong> With softening, the squared distance is at least ε² = 4·10⁻⁴, far above the smallest normal FP32 number (1.2·10⁻³⁸). So the reciprocal square root never sees a subnormal input, and the compiler's guard for that case is dead code. Compiling with <code>-ftz=true</code> (and no other change, no fast math) removes it: 19.25 → 16.25 instructions per interaction. The compiled loops lose exactly 4 compares and 8 predicated multiplies per four interactions; everything else just gains a flush-to-zero modifier.</p>
+  <div class="tw"><table class="t">
+    <thead><tr><th>N</th><th>Naive: default → FTZ</th><th>Tiled: default → FTZ</th></tr></thead>
+    <tbody>
+      <tr><td>1,024</td><td>1.04–1.09×</td><td>1.10–1.12×</td></tr>
+      <tr><td>8,192</td><td>1.05–1.07×</td><td>1.14–1.19×</td></tr>
+      <tr><td>32,768</td><td>1.06–1.08×</td><td>1.17–1.18×</td></tr>
+      <tr><td>100,000</td><td>1.10–1.13×</td><td>1.16–1.17×</td></tr>
+    </tbody>
+  </table></div>
+  <p>Best at N = 100,000: tiled, FTZ, block 256, <strong>8.04 ms = 1,244 G interactions/s</strong>, against 1,076 G/s without FTZ and 832 G/s for the check-free naive kernel. Forces are bitwise identical to the non-FTZ build in all 2.8 million compared values, so the error against FP64 is unchanged (4.6·10⁻⁶ at N = 100,000).</p>
+  <p><strong>Why not the full 15.6%.</strong> At small N each warp waits on a chain of dependent operations; FTZ shortens that chain by about one guard's latency (8–15 ns per four interactions), which is a small fraction of the naive kernel's longer iteration. At large N the board is at its 200 W limit, and the faster FTZ kernel runs at a 3.8% lower clock for the same power. Per clock cycle the tiled kernel gains about 1.20×, close to the instruction ratio; on the wall clock, 1.16×.</p>
+  <p><strong>Where FTZ is wrong.</strong> FTZ affects every FP32 operation, not only the square root. Diagnostic inputs show it: two unit masses 10¹³ apart get exactly zero force with FTZ (the correct value is 10⁻²⁶), and particles with subnormal masses or coordinates lose their forces too. Tiny displacements of 10⁻²⁰ are unaffected, because the softening term absorbs the flushed value. For this dimensionless workload FTZ is safe; in physical units the far field could silently vanish.</p>
+  <p class="note">Ranges span block sizes 64/128/256, median of three interleaved repeats. Full tables, compiled-code diffs and the diagnostic workloads: <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e04/summary.md">E04 summary</a>.</p>
+
+  <h3>Stage E05: more accumulators, more accuracy, no more speed</h3>
+  <p><strong>The idea.</strong> Each thread adds up N small force terms in one running sum. As that sum grows, every new term is rounded at the scale of the sum, so the error grows with N. Splitting the sum into K partial sums (term j goes to sum j mod K) keeps each one smaller and gives the hardware K independent chains of additions. The question was whether this improves accuracy and speed at the same time. To separate it from loop unrolling, every K was compared with K = 1 at the same unroll; the compiled code confirms exactly 3K addition chains, no extra instructions and no spills.</p>
+  <div class="tw"><table class="t">
+    <thead><tr><th>K (partial sums)</th><th>Force error vs FP64, N = 100,000</th><th>Time vs K = 1, N = 100,000</th><th>Time vs K = 1, N = 1,024–16,384</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>4.6·10⁻⁶</td><td>1.00</td><td>1.00</td></tr>
+      <tr><td>2</td><td>2.3·10⁻⁶</td><td>1.00–1.01×</td><td>1.00–1.11×</td></tr>
+      <tr><td>4</td><td>1.15·10⁻⁶</td><td>1.02–1.03×</td><td>1.12–1.27×</td></tr>
+      <tr><td>8</td><td>5.8·10⁻⁷</td><td>1.01–1.02×</td><td>1.09–1.22×</td></tr>
+      <tr><td>16</td><td>3.0·10⁻⁷</td><td>1.06–1.09×</td><td>1.27–1.60×</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Accuracy: yes, about K-fold.</strong> The error halves with each doubling of K, on the standard input and on harder ones (a symmetric lattice, a shell with particles inside it, a Plummer sphere). The most striking case is two star clusters far apart: with one running sum, the thousands of tiny pulls from the distant cluster each fall below the rounding step of the large running sum and are lost, giving 37× the usual error; with 8 partial sums the error drops by a factor of 44. The GPU result matches a CPU emulation with an exact square root to within 1%, so the rounding of the sum, not the fast reciprocal square root, sets the error.</p>
+  <p><strong>Speed: no.</strong> Each interaction already has its own independent square-root chain, so unrolling the loop (which the compiler does by default) already supplies plenty of independent work; removing the unroll costs up to 2.6×. More accumulators never made a configuration faster. For K ≤ 8 they cost 1–3% at large N and up to 27% at medium N; at K = 16 the extra registers halve the occupancy. The slowdowns follow the compiler's static instruction schedule; that is a correlation with compiler metadata, not a measured stall, because hardware counters remain unavailable.</p>
+  <p><strong>The trade-off.</strong> On the speed–accuracy frontier at N = 100,000, K = 8 buys 8× lower error for 1.5% more time, and K = 2 buys 2× for 1%. The fastest kernel is still E04's (1,233 G interactions/s in this run).</p>
+  <p class="note">Time ratios are inverses of the measured speedups, ranges over block sizes 64/128/256, median of three interleaved repeats. Full tables, compiled-code chain checks, challenge inputs and the frontier: <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e05/summary.md">E05 summary</a>.</p>
+
+  <h3>Stage E06: several threads per particle</h3>
+  <p><strong>The idea.</strong> With one thread per particle, N = 1,024 particles fill only 4 blocks of 256 threads on a GPU with 82 multiprocessors: almost all of it idles. E06 gives each particle P threads (P = 1 to 32). Each thread sums every P-th source particle, and a few warp shuffle instructions add the P partial sums together. The shuffle pattern adds the partial sums in exactly the same order as E05's K = P accumulators, so the forces are bitwise identical to E05's (checked: 0 differences in 1,554 comparisons). The test was run with and without a shared-memory tile, each with its own P = 1 control, against E04's fastest kernel.</p>
+  <div class="tw"><table class="t">
+    <thead><tr><th>N</th><th>Best cooperative kernel</th><th>Speedup vs best E04 kernel</th></tr></thead>
+    <tbody>
+      <tr><td>256</td><td>tiled, P = 16</td><td>1.56× (within noise)</td></tr>
+      <tr><td>1,024</td><td>untiled, P = 32 (6.4 µs)</td><td><strong>2.71×</strong></td></tr>
+      <tr><td>2,048</td><td>untiled, P = 32</td><td><strong>3.30×</strong></td></tr>
+      <tr><td>4,096</td><td>untiled, P = 16</td><td><strong>2.95×</strong></td></tr>
+      <tr><td>16,384</td><td>untiled, P = 32 (1,028 G interactions/s)</td><td>1.09×</td></tr>
+      <tr><td>65,536</td><td>tiled, P = 4</td><td>1.00×</td></tr>
+      <tr><td>100,000</td><td>tiled, P = 2</td><td>0.94× (slower)</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Small N: yes.</strong> More threads per particle fill the GPU: at N = 2,048 the E04 kernel draws 77 W and the P = 32 kernel hits the 200 W cap, doing 5.6× more interactions per clock cycle. Against its own one-thread version, the untiled kernel gains up to 8.7×. <strong>Large N: no.</strong> Once one thread per particle already fills the GPU (from about N = 16,384), the extra threads add costs. Every block now reads all sources, and the tiled version gets fewer interactions per synchronization. Tiled P = 32 runs at 0.44–0.67× of P = 1 at N = 100,000. The shuffles themselves are cheap: 3·log₂P instructions per thread, outside the main loop. Which of the other costs dominates is not measured, because hardware counters are still unavailable.</p>
+  <p><strong>Accuracy comes along.</strong> Because P threads are P partial sums, P = 32 cuts the force error 29× at N = 100,000 (1.6·10⁻⁷ vs 4.6·10⁻⁶) and 70× for the two distant clusters. At N = 1,024 and 16,384 the same kernel is both the fastest and the most accurate configuration tested.</p>
+  <p class="note">Ranges are medians of three interleaved repeats; best configuration over block sizes 64/128/256. Two pre-registered predictions failed: that P = 32 would be ≥ 10% slower than P = 1 for the untiled kernel at large N (it is 3% slower), and that P = 2 would cost the tiled kernel no more than 3% (it varies from −9% to +5%). Full tables: <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e06/summary.md">E06 summary</a>.</p>
+
+  <h3>Stage E07: the full simulation, and what force accuracy buys</h3>
+  <p><strong>The setup.</strong> E07 runs the whole simulation on the GPU with the kick-drift-kick leapfrog. The particles never leave the GPU except for diagnostics and snapshots. The force kernels from E00, E04, E05 and E06 are reused unchanged. Four workloads test it:</p>
+  <ul>
+    <li>a circular two-body orbit, with an exact answer;</li>
+    <li>the figure-eight three-body orbit;</li>
+    <li>a Plummer star cluster, a standard equilibrium model;</li>
+    <li>the cold collapse of a uniform sphere.</li>
+  </ul>
+  <p>The reference is an independent FP64 CPU integrator. A GPU FP64 version matches it bit for bit. To separate the error sources, the positions and velocities were also kept in FP64 while the FP32 force kernels did the work.</p>
+  <div class="tw"><table class="t">
+    <thead><tr><th>N = 100,000</th><th>E04 (fastest)</th><th>E05 K = 8</th><th>E06 P = 32</th></tr></thead>
+    <tbody>
+      <tr><td>Simulation steps per second</td><td><strong>121</strong></td><td><strong>121</strong></td><td>92</td></tr>
+      <tr><td>Force error vs FP64 (Plummer)</td><td>4.6·10⁻⁶</td><td>5.8·10⁻⁷</td><td>1.5·10⁻⁷</td></tr>
+      <tr><td>Energy error, cold collapse (dt = 0.001)</td><td>2.16·10⁻³</td><td>2.16·10⁻³</td><td>2.16·10⁻³</td></tr>
+      <tr><td>Momentum error, cold collapse</td><td>2.3·10⁻⁴</td><td>2.5·10⁻⁵</td><td>2.3·10⁻⁶</td></tr>
+      <tr><td>Energy error, Plummer (dt = 0.005)</td><td>1.30·10⁻⁷</td><td>1.23·10⁻⁷</td><td>1.25·10⁻⁷</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Energy: the time step decides.</strong> The energy error falls with the time step (as dt² in the collapse, steeper in the Plummer cluster) and is the same whatever the force kernel: within 1% in the collapse, within 6% in the Plummer cluster at N = 100,000 and within 14% at N = 16,384. With the force and the state in FP64 it is the same as well. At N = 16,384 the production code matches the pure-FP64 run within 12% at every practical step. Only at the smallest steps does FP32 rounding show up, and then it is mainly the rounding of the stored positions and velocities rather than of the force. In the two-body orbit this floor appears already at 128 steps per orbit; FP64 storage removes 97–99.8% of it, and the FP32 force then sets a much lower floor.</p>
+  <p><strong>Momentum: the force sum and the stored state decide.</strong> With exactly equal and opposite pair forces, the leapfrog conserves total momentum for any step size. In FP32 two things break it: the force summation error and the rounding of each position and velocity update. E08 separated them by rerunning with FP64 storage: in the collapse the force sum dominates, and E05 and E06 pay off there with 10× and 100× less drift. In the quiet Plummer cluster the storage rounding takes over once the sum is accurate (P = 32 drifts 6× less with FP64 storage at N = 100,000), so those momentum numbers include finite-precision state updates, not only force error. In the collapse, the E04 run&rsquo;s centre of mass moves by 0.001 length units, and the P = 32 run&rsquo;s by 4·10⁻⁶. E05&rsquo;s K = 8 costs nothing measurable at N = 100,000, so it is the better production kernel there.</p>
+  <p><strong>Physics checks.</strong></p>
+  <ul>
+    <li>The Plummer cluster stays in equilibrium for 10 time units: mass radii within 1%, virial ratio 0.993–1.001, density matching the analytic profile.</li>
+    <li>The collapsing sphere follows the exact free-fall solution within 0.7% until shells cross, and is most compressed at about 1.1 free-fall times. It then bounces and throws out a large fraction of its mass. The pre-registered virial check failed there (2T/|W| = 1.68 instead of about 1). E08 separated the particles on unbound orbits: they are 27.6% of the mass and account for the excess, but the bound remainder sits at 0.71–0.85, so it is not yet in equilibrium either.</li>
+    <li>Flush-to-zero never mattered: with and without it, every trajectory is bitwise identical (54/54 runs), and no value ever came near the subnormal range.</li>
+  </ul>
+  <p><strong>Performance.</strong> At N = 100,000 the force calculation is 99.9% of a step, and the integration kernels take 3–5 µs each. One FP64 energy diagnostic costs as much as 86 steps, so all speed numbers come from separate runs without diagnostics. At N = 1,024 the E06 kernel gives 117,000 steps/s, 2.3× E04.</p>
+  <p class="note">Pre-registered predictions that failed: the two-body energy error scales as dt⁴, not dt², because the dt² term is constant on a circular orbit; the FP32 storage floor appeared earlier than predicted; the momentum bounds; the post-collapse virial ratio; and the size of the FP64-storage trajectory gain (1.9×, not ≥ 3×). Full tables: <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e07/summary.md">E07 summary</a>.</p>
+  <figure class="fig"><img src="assets/e07_momentum_100k.png" alt="Momentum, angular momentum and centre-of-mass drift over time for the E04, K = 8 and P = 32 kernels at N = 100,000" loading="lazy"><figcaption><span class="tag-data">Simulation data</span>Momentum, angular-momentum and centre-of-mass drift, N = 100,000 (solid: cold collapse, dashed: Plummer).</figcaption></figure>
+  <figure class="fig"><img src="assets/e07_dt_convergence.png" alt="Maximum energy error versus time step for the production and FP64 configurations" loading="lazy"><figcaption><span class="tag-data">Simulation data</span>Energy error vs time step. The FP32 kernels lie on the pure-FP64 line (left, middle); FP32 storage creates a floor in the two-body orbit (right).</figcaption></figure>
+
+  <h3>Stage E08: against NVIDIA&rsquo;s own N-body sample</h3>
+  <p><strong>The baseline.</strong> NVIDIA&rsquo;s CUDA Samples <code>nbody</code> (commit <code>0ec046d</code>, 2026-11-04, BSD 3-Clause licence), built unmodified with its own CMake. Its force kernel is the GPU Gems 3 design: one thread per particle, shared-memory tiles, a 128-way unrolled loop. Its time step is fused into the same kernel and is first-order (semi-implicit Euler). It is compiled without flush-to-zero. For a matched comparison, its device code was copied verbatim into our harness and given our particles and our softening. Where N is not a multiple of the block size, massless particles fill the last block, and a wrapper measures the force alone; every change is listed in EXPERIMENT.md. The harness reproduces the sample&rsquo;s compiled code instruction for instruction, and its timing to 0.2% once both use the same timing window.</p>
+  <div class="tw"><table class="t">
+    <thead><tr><th>N</th><th>NVIDIA kernel, its flags</th><th>NVIDIA kernel + <code>-ftz=true</code></th><th>Ours, best kernel</th><th>Ours vs NVIDIA (its flags)</th></tr></thead>
+    <tbody>
+      <tr><td>256</td><td>7.3 µs</td><td>7.7 µs</td><td>4.4 µs (E06)</td><td><strong>1.67×</strong></td></tr>
+      <tr><td>1,024</td><td>18.9 µs</td><td>19.0 µs</td><td>6.2 µs (E06)</td><td><strong>3.04×</strong></td></tr>
+      <tr><td>4,096</td><td>64.8 µs</td><td>66.1 µs</td><td>22.4 µs (E06)</td><td><strong>2.89×</strong></td></tr>
+      <tr><td>16,384</td><td>0.303 ms</td><td>0.257 ms</td><td>0.262 ms (E06)</td><td>1.16×</td></tr>
+      <tr><td>100,000</td><td>9.04 ms</td><td><strong>8.05 ms</strong></td><td>8.16 ms (E04 / E05)</td><td>1.11×</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Force calculation only, median of three interleaved repeats, best block size for each code. Ours, best kernel: the fastest E04–E06 kernel at that N.</p>
+  <p><strong>Large N: the difference is one compiler flag.</strong> Our kernel is about 10% faster than NVIDIA&rsquo;s at N ≥ 32,768. The compiled code shows why: NVIDIA&rsquo;s build keeps the three-instruction subnormal guard that flush-to-zero removes (E04). Compiled with the same flag, NVIDIA&rsquo;s kernel has exactly our instruction mix per interaction and is 2–3% <em>faster</em> than ours. NVIDIA documented this flag&rsquo;s effect on N-body in 2013. So at large N we did not beat NVIDIA&rsquo;s design; we matched it, and used a flag it does not set by default.</p>
+  <p><strong>Small N: more threads per particle, an old idea.</strong> With one thread per particle, NVIDIA&rsquo;s kernel leaves most of the GPU idle at small N, as E00 did. The E06 kernels are 1.7–3.8× faster at N = 256–4,096. The idea is not new: GPU Gems 3 (&sect;31.4.1) already splits each particle over several threads for small N, and E06 is a warp-shuffle variant of it. For a whole time step at N = 256, NVIDIA&rsquo;s single fused launch (4.3 µs) is <strong>1.7× faster</strong> than our three-launch step with any force kernel: at that size, kernel launches, not the force, set the time. At N = 1,024–4,096 our step is 1.9–3.5× faster; from N = 16,384 the two are within 6%, apart from the flag.</p>
+  <p><strong>Accuracy.</strong> NVIDIA&rsquo;s kernel does the same arithmetic as E00/E04: its forces are bitwise identical to ours whenever N is a power of two (each mass is then a power of two, so the different multiplication order cannot change the rounding), and differ in the last bits at N = 100,000. E05&rsquo;s K = 8 kernel is 7.5–7.9× more accurate at large N for the same speed. NVIDIA&rsquo;s first-order step has 80–310× the energy error of our leapfrog at the same time step, but the same momentum drift. With NVIDIA&rsquo;s force inside our leapfrog, the simulation is bitwise identical to ours.</p>
+  <p><strong>Full simulation step, N = 100,000.</strong> Our leapfrog with E04: 120.4 steps/s. NVIDIA&rsquo;s fused step at its default flags: 110.1. With <code>-ftz=true</code>: 122.3.</p>
+  <figure class="fig"><img src="assets/e08_throughput.png" alt="Force-only throughput versus N for NVIDIA's sample kernel and our kernels, and full-step speed relative to NVIDIA's fused step" loading="lazy"><figcaption><span class="tag-data">Measured</span>Left: force-only throughput. The dashed red line is NVIDIA&rsquo;s kernel with flush-to-zero; it overlays E04 at large N. Right: full-step speed relative to NVIDIA&rsquo;s fused step.</figcaption></figure>
+  <figure class="fig"><img src="assets/e08_integrators.png" alt="Energy error over time for the NVIDIA fused symplectic Euler step and the KDK leapfrog, Plummer sphere and cold collapse" loading="lazy"><figcaption><span class="tag-data">Simulation data</span>Energy error over time at N = 16,384 (seed 1; Plummer dt = 0.005, collapse dt = 0.001): NVIDIA&rsquo;s first-order fused step against the second-order leapfrog. The leapfrog with NVIDIA&rsquo;s force and with ours are bitwise identical, so one line hides the other.</figcaption></figure>
+  <p><strong>Checking our own earlier claims.</strong> E08 re-tested E07&rsquo;s interpretations of the collapse with explicit measurements. The ejecta are 21–28% of the mass, in line with published cold-collapse studies (Joyce, Marcos &amp; Sylos Labini 2009). The bound remnant moves away from the centre of mass. Its momentum balances the ejecta&rsquo;s to within about 3% and is 31–61× larger than the run&rsquo;s numerical momentum error, so the recoil is real. The recoil speed did not fall with N as Poisson noise in the starting positions would predict. That test was weakened because the two N shared their first 16,384 starting positions, so what causes the asymmetry remains <em>open</em>.</p>
+  <figure class="fig"><img src="assets/e08_collapse_ejecta.png" alt="Unbound mass fraction, virial ratio of the bound set and of all mass, and bound-mass centre displacement after the cold collapse" loading="lazy"><figcaption><span class="tag-data">Simulation data</span>After the collapse: unbound mass fraction; virial ratio of the bound set (circles) and of all mass (crosses), grey band 0.8–1.2; displacement of the bound mass from the system&rsquo;s centre of mass.</figcaption></figure>
+  <p><strong>Reproducibility.</strong> A clean rebuild in a fresh directory, using only the documented commands, reproduced every recorded state hash (972, 656 and 41 records) and all 201 snapshot files bit for bit. Rerunning every analysis script on the stored raw data regenerated all 26 tables and 19 plots byte for byte, and the animation and montages as well. Speed reproduced within 0.4% at 14 of 15 points; one launch-bound point (N = 1,024, P = 32) came out 12% faster, inside the spread of its own original repeats. The full snapshots and profiler reports are archived outside the pod with verified checksums.</p>
+  <p><strong>Which configuration to use</strong> (this GPU, FP32 forces):</p>
+  <div class="tw"><table class="t">
+    <thead><tr><th>N</th><th>Fastest</th><th>More accurate force at similar speed</th></tr></thead>
+    <tbody>
+      <tr><td>≤ 512</td><td>One fused kernel per step (first-order: only with a small time step or for visuals)</td><td>Leapfrog + 16–32 threads per particle (1.7× slower at N = 256, equal at 512)</td></tr>
+      <tr><td>1,024–8,192</td><td colspan="2">Leapfrog + 8–32 threads per particle (E06): 1.5–3.5× NVIDIA&rsquo;s fused step, and 6–18× lower force error with 32 threads</td></tr>
+      <tr><td>16,384</td><td colspan="2">Leapfrog + 32 threads per particle (marginal, 1.06×)</td></tr>
+      <tr><td>≥ 32,768</td><td>Leapfrog + E04, or NVIDIA&rsquo;s kernel compiled with <code>-ftz=true</code> (within 3%)</td><td>Leapfrog + E05 K = 8: same speed, 7.5–7.9× lower force error, about 10× less momentum drift</td></tr>
+    </tbody>
+  </table></div>
+  <p>For energy accuracy, choose the time step; the force kernel barely matters. For momentum-sensitive or very long runs, use an accurate force sum and FP64 positions and velocities.</p>
+  <p class="note">Pre-registered predictions that failed: parity with NVIDIA at large N (we were 10% faster, entirely because of the flag); that the two kernels would never be bitwise identical; that K = 8 would be ≥ 10× more accurate (it is about 8×; that prediction relied on an overstated E07 figure, now corrected); that the bound remnant would be in equilibrium; and that the recoil would shrink as 1/√N. The harness first matched the sample only to 3% at large N; the gap was the sample&rsquo;s 10-step timing window, which finishes before the power cap slows the clock. Full tables: <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e08/summary.md">E08 summary</a>.</p>
+
+  <h2><span class="n">06</span>Profiling evidence</h2>
+  <p>Nsight Compute cannot read hardware counters on this pod: the host restricts them to administrators. This restriction was not bypassed, so the bottleneck evidence is indirect, from SASS, <code>ptxas</code>, Nsight Systems and clock/power telemetry. The compiled inner loop costs 19.25 instructions per interaction, uses 40 registers and has no spills. At small N each warp spends about 130 cycles per interaction, and adding warps raises throughput proportionally, which points to a latency-bound kernel. That is a hypothesis until counters are available. Nsight Compute was still blocked at the end of E08, so no stall-reason or cache claims are made anywhere on this page; see <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/EXPERIMENT.md">EXPERIMENT.md</a> §06.</p>
+  <p><strong>Why the check mattered (from the compiled code).</strong> In the naive kernel the compiler had already split the loop around <em>i</em>, so its hot loop never tested <code>i == j</code>. There, four loads issue together and the arithmetic of four interactions overlaps. Inside a tile the compiler could not do this: it wrapped each of the four unrolled interactions in its own branch and ran them one after another, at 23.75 instead of 19.25 instructions per interaction. Removing the check restored the overlapped loop. With the same 19.25 instructions per interaction, reading the other particle from shared memory instead of global memory is then 1.1–3.1× faster. The leading explanation is a lower load latency for shared memory in this latency-bound kernel. It has <em>not</em> been measured directly: no cache or latency counters were available.</p>
+  <p><strong>Microbenchmarks instead of counters (E03).</strong> Dependent-load chains timed with the SM clock give three latency plateaus on this GPU: 38, 350 and 841 cycles, with transitions near 64–192 KiB and at the 64 MiB L2. A shared-memory load takes 34 cycles; the naive kernel's exact access pattern costs about 207 cycles per load for one warp. A model in which each naive iteration waits for one L2 round trip matches the measured naive–tiled gap to within 9–20%. But that model was written <em>after</em> the pre-registered one failed, so it is a candidate explanation, <strong>not a validated one</strong>. <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e03/summary.md">E03 summary</a>.</p>
+
+  <h2><span class="n">07</span>Optimization progression</h2>
+  <div class="tw"><table class="t">
+    <thead><tr><th>#</th><th>Hypothesis</th><th>Change</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>00</td><td>Baseline</td><td>Naive CUDA force kernel</td><td>843 G interactions/s at N = 100,000; 24× the 13-thread CPU</td></tr>
+      <tr><td>01</td><td>Reusing j-tiles saves global loads</td><td>Shared-memory tiling (tile 64/128/256), keeping the <code>i == j</code> check</td><td>Slower everywhere: 0.64–0.99× of naive (falsified)</td></tr>
+      <tr><td>02</td><td>The self-check, not tiling, caused E01's slowdown</td><td>Remove <code>if (i == j)</code> from naive and tiled (2×2)</td><td>Tiled without the check: 1.33× naive at N = 100,000, 3.1× at N = 8,192; naive barely changes; bitwise identical</td></tr>
+      <tr><td>03</td><td>Shared memory wins because its loads are faster</td><td>No kernel change: latency, ILP and occupancy microbenchmarks</td><td>Shared 34 cycles vs 207 for the naive access pattern; supporting evidence only, post-hoc model unvalidated</td></tr>
+      <tr><td>04</td><td>The rsqrt subnormal guard is dead code under softening</td><td><code>-ftz=true</code> on both kernels (2×2)</td><td>Tiled 1.16× at N = 100,000: <strong>1,244 G interactions/s</strong>; bitwise identical on the standard workload; diagnostics show where FTZ breaks</td></tr>
+      <tr><td>05</td><td>K independent accumulators add ILP and accuracy</td><td>K = 1–16 partial sums per coordinate, with matched-unroll controls (51 configurations)</td><td>Error ∝ 1/K (4.6·10⁻⁶ → 5.8·10⁻⁷ at K = 8); throughput never improves (0.92–1.00× at large N); unrolling, not accumulators, supplies the ILP</td></tr>
+      <tr><td>06</td><td>P threads per particle fix the small-N parallelism shortage</td><td>P = 1–32 threads per particle, warp-shuffle reduction, tiled and untiled, matched P = 1 controls (48 configurations)</td><td><strong>2.7–3.3× over E04 at N = 1,024–4,096</strong>; 0.94–1.00× at N ≥ 32,768; error = E05 K = P (29× lower at P = 32)</td></tr>
+      <tr><td>07</td><td>Better force accuracy improves long-term conservation</td><td>Full GPU-resident leapfrog with the earlier kernels unchanged; FP32 vs FP64 storage; FP64 CPU and GPU references; 4 workloads up to N = 100,000</td><td><strong>121 steps/s at N = 100,000</strong>; energy error set by the time step (unchanged by force accuracy); momentum drift 10–100× lower with K = 8 / P = 32</td></tr>
+      <tr><td>08</td><td>Our kernels beat NVIDIA&rsquo;s CUDA Samples N-body under matched conditions</td><td>No kernel change: NVIDIA&rsquo;s sample, built unmodified and compiled verbatim into the harness; same particles, softening, references and repeats</td><td>Large N: 1.10× faster, but only because of <code>-ftz</code>; with it NVIDIA is 2–3% faster. Small N: <strong>1.7–3.8×</strong>; at N = 256 NVIDIA&rsquo;s fused step wins 1.7×. All reruns byte-identical</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Falsification.</strong> The pre-registered tiling hypothesis failed in E01: tiling did not reduce kernel time at the largest N. E02 then showed that this failure came from a control variable, the self-interaction check, rather than from tiling. With the check removed from both kernels, tiling reduces kernel time at every N ≥ 512. Whether the caches already serve the naive kernel's reuse is still unknown without profiler counters.</p>
+
+  <h2><span class="n">08</span>Simulation visualizations</h2>
+  <p><span class="tag-data">Simulated</span>Everything in this section is simulation output, rendered from particle positions written by the E07 runs: 100,000 particles, E04 kernel; the collapse with dt = 0.001 and one snapshot every 0.02 time units, the Plummer cluster with dt = 0.005 and one snapshot every 0.1. These are not observations of real systems. Each frame is a histogram of projected positions. The camera rotation and colour scale are presentation choices; the positions are not edited.</p>
+  <figure class="fig"><video controls muted loop playsinline preload="metadata" poster="assets/e07_collapse_poster.png"><source src="assets/e07_collapse_100k.mp4" type="video/mp4">Your browser cannot play this video; see the montage below.</video><figcaption><span class="tag-data">Simulated</span>Cold collapse of a uniform sphere of 100,000 particles, t = 0–4 (3.6 free-fall times), simulated on the GPU. 201 frames, 8 s.</figcaption></figure>
+  <figure class="fig"><img src="assets/e07_collapse_montage.png" alt="Six snapshots of the cold collapse from t = 0 to t = 4" loading="lazy"><figcaption><span class="tag-data">Simulated</span>The same run at six times: infall, maximum compression near 1.1 free-fall times, bounce and ejection.</figcaption></figure>
+  <figure class="fig"><img src="assets/e07_density_profiles.png" alt="Density profiles of the collapse and of the Plummer sphere" loading="lazy"><figcaption><span class="tag-data">Simulation data</span>Density profiles. Left: the collapse, from a 10,000-particle subsample, centred on the density centre, because the dense remnant drifts away from the system&rsquo;s centre of mass. E08 measured that drift as a recoil balanced by the asymmetric ejecta; what causes the asymmetry is still open. Right: the Plummer sphere at t = 0, 5 and 10 against the analytic profile.</figcaption></figure>
+  <figure class="fig"><img src="assets/e07_plummer_montage.png" alt="Plummer sphere snapshots at t = 0, 2.5, 5 and 10" loading="lazy"><figcaption><span class="tag-data">Simulated</span>Plummer sphere, 100,000 particles, t = 0–10: the equilibrium holds.</figcaption></figure>
+
+  <h2><span class="n">09</span>Conclusions</h2>
+  <p><strong>Findings</strong> (verified by the raw data and rerun in E08; the latency mechanism has only indirect support because hardware counters were never available):</p>
+  <ul>
+    <li>A naive all-pairs kernel on this GPU reaches about 815–850 G interactions/s at N = 100,000, depending on clock and power conditions. At small N it never fills a single wave of threads and appears latency-bound (indirect evidence).</li>
+    <li>A negative optimization result can be an artifact of the rewrite. Tiling looked 1–36% slower; a single branch that the compiler handled differently was the cause. Comparing the compiled instruction <em>sequences</em>, not just their counts, revealed it.</li>
+    <li>With that branch removed, shared-memory tiling is a real win, 1.09–3.1× at N ≥ 512 depending on N and block size, with bitwise-identical forces.</li>
+    <li>A compiler flag can be a domain-specific optimization when a physical bound justifies it. Softening keeps the reciprocal square root away from subnormals, so flush-to-zero is exact here and gives 1.10–1.19× for the tiled kernel. The same flag zeroes forces in inputs that violate the bound, so the bound must be checked, not assumed.</li>
+    <li>Under a power cap, an optimization is partly paid back in clock speed: the FTZ kernel gains about 20% per cycle but 16% on the wall clock.</li>
+    <li>Splitting a long sum into K partial sums cuts its rounding error about K-fold but did not buy speed: the loop already had enough independent work. Accuracy and speed are separate levers here, and the cheap one for accuracy costs 1.5% at K = 8.</li>
+    <li>The right decomposition depends on N. When one thread per particle cannot fill the GPU, splitting each particle's sum over up to 32 threads gives 2.7–3.3× (and more accuracy for free); when it can, the split only adds cost. No single kernel is best at every size.</li>
+    <li>Equal precision is not equal accuracy. The 13-thread CPU baseline is about 8× more accurate than the GPU because it sums in 8 lanes, so the CPU-vs-GPU speedups compare unequal-accuracy codes.</li>
+    <li>In a full simulation, the time step, not the force kernel, sets the energy error. More accurate force sums pay off in momentum conservation (10–100×), which the integrator would conserve exactly in exact arithmetic. At small steps the precision of the stored positions and velocities, not the force, becomes the limit.</li>
+    <li>A simulation&rsquo;s speed must be measured without its diagnostics: one FP64 energy check costs as much as 86 steps at N = 100,000.</li>
+    <li>Momentum drift in FP32 includes the rounding of every position and velocity update, not only the force error; an FP64-storage control is needed before blaming the force.</li>
+    <li>Against NVIDIA&rsquo;s own sample with equal compiler flags, our large-N kernel is not faster: the advantage was a flag NVIDIA does not set by default. Comparing an external baseline at its own settings and at yours is what revealed it.</li>
+    <li>At small N, splitting each particle over several threads gives 1.7–3.8× over NVIDIA&rsquo;s sample. This is a known technique (GPU Gems 3 &sect;31.4.1), and below about 500 particles a single fused launch beats any multi-launch step.</li>
+    <li>No scientific novelty is claimed. Each method here has a published precedent; what this experiment adds is a controlled, reproducible measurement on one Blackwell GPU, with raw data and every failed prediction recorded.</li>
+  </ul>
+
+  <h2><span class="n">10</span>Research notebook and reproducibility</h2>
+  <ul class="links-list">
+    <li><a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/EXPERIMENT.md">EXPERIMENT.md</a>: research question, hypothesis, setup, optimization log and completion gate</li>
+    <li><a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/README.md">README.md</a>: build, test, benchmark and profiling commands</li>
+    <li><a href="https://github.com/llmaza/llmaza.github.io/tree/main/cuda/cosmos/experiments/03-nbody">Full experiment directory</a> (source, tests, scripts, raw results)</li>
+    <li>Primary reference: Nyland, Harris and Prins, <a href="https://developer.nvidia.com/gpugems/gpugems3/part-v-physics-simulation/chapter-31-fast-n-body-simulation-cuda">Fast N-Body Simulation with CUDA</a>, GPU Gems 3, ch. 31 (2007); &sect;31.4.1 describes several threads per body for small N</li>
+    <li>External baseline: <a href="https://github.com/NVIDIA/cuda-samples">NVIDIA CUDA Samples</a>, <code>cpp/5_Domain_Specific/nbody</code>, commit <code>0ec046d5e99d7214cc8e9fbac2cc1e66f3019878</code>, BSD 3-Clause</li>
+    <li>Harris (2013), <a href="https://developer.nvidia.com/blog/cuda-pro-tip-flush-denormals-confidence/">CUDA Pro Tip: Flush Denormals with Confidence</a>: the FTZ effect on a softened N-body kernel</li>
+    <li>Higham (1993), The accuracy of floating point summation, SIAM J. Sci. Comput. 14(4), 783: the basis of the K-accumulator result</li>
+    <li>Joyce, Marcos &amp; Sylos Labini (2009), <a href="https://arxiv.org/abs/0811.2752">arXiv:0811.2752</a>: mass ejection in cold uniform collapse</li>
+    <li>Brasser et al. (2023), <a href="https://arxiv.org/abs/2309.08217">arXiv:2309.08217</a>, and Springel et al. (2021), GADGET-4, <a href="https://arxiv.org/abs/2010.03567">arXiv:2010.03567</a> &sect;2.10: single-precision effects on conservation and coordinates</li>
+  </ul>
+<pre><code>make ARCH=sm_XX      # match nvidia-smi compute capability
+make test
+bash profiling/collect_environment.sh
+bash benchmarks/sweep.sh</code></pre>
+</main>
+
+<footer class="foot">
+  <p>Independent research. Not affiliated with NVIDIA.</p>
+  <p class="foot-links"><a href="../../">← CUDA &amp; Cosmos</a><span>Built for curiosity. Measured in precision.</span><a href="../../../">CUDA programs →</a></p>
+</footer>
+</div>
+</body>
+</html>

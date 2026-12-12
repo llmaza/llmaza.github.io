@@ -1,0 +1,5 @@
+OMP_NUM_THREADS=13 OMP_PROC_BIND=close OMP_PLACES=cores
+1360000 100000
+configs=naive:64,naive:128,naive:256,naive_nc:64,naive_nc:128,naive_nc:256,tiled:64,tiled:128,tiled:256,tiled_nc:64,tiled_nc:128,tiled_nc:256
+gpu: warmup 5 reps 30 per config, 12 configs interleaved and rotated per N
+sweep repeats=3, each preceded by a 10s heat soak (naive256, N=100000)

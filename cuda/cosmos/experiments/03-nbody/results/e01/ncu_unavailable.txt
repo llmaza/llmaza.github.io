@@ -1,0 +1,1 @@
+Nsight Compute: unavailable (ERR_NVGPUCTRPERM on this pod; not bypassed). No DRAM/L1/L2 counter claims are made.

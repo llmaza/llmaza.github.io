@@ -1,0 +1,7 @@
+impl,n,reason
+cpu_fp64_scalar,32768,single-core O(N^2) run skipped for N > 16384 (cost)
+cpu_fp32_scalar,32768,single-core O(N^2) run skipped for N > 16384 (cost)
+cpu_fp64_scalar,65536,single-core O(N^2) run skipped for N > 16384 (cost)
+cpu_fp32_scalar,65536,single-core O(N^2) run skipped for N > 16384 (cost)
+cpu_fp64_scalar,100000,single-core O(N^2) run skipped for N > 16384 (cost)
+cpu_fp32_scalar,100000,single-core O(N^2) run skipped for N > 16384 (cost)

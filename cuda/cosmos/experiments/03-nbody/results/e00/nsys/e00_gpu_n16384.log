@@ -1,0 +1,6 @@
+gpu  N= 16384 kernel median 0.8678 ms p95 0.8733  e2e median 0.8908 ms  309.31 Ginter/s  regs=40 occ=1.00
+Collecting data...
+Generating '/tmp/nsys-report-a86e.qdstrm'
+[1/1] [0%                          ] e00_gpu_n16384.nsys-rep[1/1] [0%                          ] e00_gpu_n16384.nsys-rep[1/1] [5%                          ] e00_gpu_n16384.nsys-rep[1/1] [===========51%              ] e00_gpu_n16384.nsys-rep[1/1] [===========52%              ] e00_gpu_n16384.nsys-rep[1/1] [========================100%] e00_gpu_n16384.nsys-rep[1/1] [========================100%] e00_gpu_n16384.nsys-rep
+Generated:
+	/workspace/cosmos-exp03/results/e00/nsys/e00_gpu_n16384.nsys-rep

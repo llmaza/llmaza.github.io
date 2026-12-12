@@ -1,0 +1,13 @@
+========= COMPUTE-SANITIZER
+[sweep] plummer n=1000 seed=1 e00/f32 dt=0.01 steps=5 t_steps=0.00982714s diag=2.04156s
+[sweep] plummer n=1000 seed=1 e04/f32 dt=0.01 steps=5 t_steps=2.57516s diag=2.02882s
+[sweep] plummer n=1000 seed=1 e04d/f32 dt=0.01 steps=5 t_steps=2.57851s diag=2.02228s
+[sweep] plummer n=1000 seed=1 k8/f32 dt=0.01 steps=5 t_steps=2.56113s diag=2.04303s
+[sweep] plummer n=1000 seed=1 p32/f32 dt=0.01 steps=5 t_steps=0.0196179s diag=1.9474s
+[sweep] plummer n=1000 seed=1 e00/f64 dt=0.01 steps=5 t_steps=0.010179s diag=3.94192s
+[sweep] plummer n=1000 seed=1 e04/f64 dt=0.01 steps=5 t_steps=2.46876s diag=3.92738s
+[sweep] plummer n=1000 seed=1 e04d/f64 dt=0.01 steps=5 t_steps=2.54121s diag=3.93137s
+[sweep] plummer n=1000 seed=1 k8/f64 dt=0.01 steps=5 t_steps=2.50943s diag=4.03439s
+[sweep] plummer n=1000 seed=1 p32/f64 dt=0.01 steps=5 t_steps=0.0162612s diag=3.97527s
+[sweep] plummer n=1000 seed=1 f64/f64 dt=0.01 steps=5 t_steps=5.11039s diag=2.04135s
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

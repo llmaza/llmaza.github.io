@@ -1,0 +1,6 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN44_GLOBAL__N__c2a591cf_15_e00_baseline_cu_main13gravity_naiveEPK6float4PS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN44_GLOBAL__N__c2a591cf_15_e00_baseline_cu_main13gravity_naiveEPK6float4PS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 13.027 ms

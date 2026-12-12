@@ -1,0 +1,1 @@
+{"stage":"E03","kind":"deviceinfo","name":"NVIDIA RTX PRO 4500 Blackwell","cc":"12.0","sm_count":82,"l2_bytes":67108864,"persisting_l2_max":41943040,"smem_per_sm":102400,"smem_per_block_optin":101376,"clock_rate_khz_attr":2407000,"mem_clock_khz_attr":14001000,"mem_bus_bits":256,"global_l1_cache_supported":1,"local_l1_cache_supported":1}

@@ -1,0 +1,9 @@
+GPU: NVIDIA RTX PRO 4500 Blackwell (SM 12.0, VRAM 32126 MiB)
+Testing GPU forces against independent FP64 CPU reference:
+  N=2  force relative L2=1.69701e-07  normalized net force=0
+  N=32  force relative L2=1.27588e-07  normalized net force=9.46981e-09
+  N=257  force relative L2=2.39864e-07  normalized net force=1.12136e-08
+  N=1024  force relative L2=4.58983e-07  normalized net force=6.69556e-09
+  FP64 two-body leapfrog: relative energy drift=3.2412e-14
+  FP32 CUDA two-body leapfrog: relative energy drift=4.98755e-07
+PASS

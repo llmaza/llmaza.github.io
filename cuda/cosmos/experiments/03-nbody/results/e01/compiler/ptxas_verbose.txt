@@ -1,0 +1,11 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN41_GLOBAL__N__d95ef2fb_12_e01_tiled_cu_main13gravity_tiledEPK6float4PS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN41_GLOBAL__N__d95ef2fb_12_e01_tiled_cu_main13gravity_tiledEPK6float4PS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, used 1 barriers
+ptxas info    : Compile time = 9.861 ms
+ptxas info    : Compiling entry function '_ZN41_GLOBAL__N__d95ef2fb_12_e01_tiled_cu_main13gravity_naiveEPK6float4PS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN41_GLOBAL__N__d95ef2fb_12_e01_tiled_cu_main13gravity_naiveEPK6float4PS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 11.734 ms

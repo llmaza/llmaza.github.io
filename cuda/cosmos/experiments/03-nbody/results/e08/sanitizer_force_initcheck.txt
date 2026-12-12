@@ -1,0 +1,17 @@
+========= COMPUTE-SANITIZER
+[force] cube N=  1000 e00_b256     median 1.3609 ms  0.7 G/s  relL2 4.802e-07
+[force] cube N=  1000 t_e04_b64    median 0.0648 ms  15.4 G/s  relL2 4.802e-07
+[force] cube N=  1000 t_e04_b128   median 0.0467 ms  21.4 G/s  relL2 4.802e-07
+[force] cube N=  1000 t_e04_b256   median 0.0468 ms  21.4 G/s  relL2 4.802e-07
+[force] cube N=  1000 t_e04d_b256  median 0.0531 ms  18.8 G/s  relL2 4.802e-07
+[force] cube N=  1000 t_k8u16_b256 median 0.0488 ms  20.5 G/s  relL2 1.138e-07
+[force] cube N=  1000 ct_p16_b256  median 0.0378 ms  26.4 G/s  relL2 8.850e-08
+[force] cube N=  1000 cn_p32_b128  median 0.1566 ms  6.4 G/s  relL2 7.810e-08
+[force] cube N=  1000 cn_p16_b128  median 0.1500 ms  6.7 G/s  relL2 8.850e-08
+[force] cube N=  1000 cn_p8_b64    median 0.1733 ms  5.8 G/s  relL2 1.138e-07
+[force] cube N=  1000 cn_p32_b256  median 0.1391 ms  7.2 G/s  relL2 7.810e-08
+[force] cube N=  1000 nv_b64       median 0.0829 ms  12.0 G/s  relL2 4.810e-07
+[force] cube N=  1000 nv_b128      median 0.0461 ms  21.7 G/s  relL2 4.810e-07
+[force] cube N=  1000 nv_b256      median 0.0479 ms  20.9 G/s  relL2 4.810e-07
+[force] cube N=  1000 nv_ftz_b256  median 0.0490 ms  20.4 G/s  relL2 4.810e-07
+========= ERROR SUMMARY: 0 errors

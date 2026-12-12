@@ -1,0 +1,15 @@
+[perf] rep 0 n=1024 e00 step 0.0500701 ms, force 0.050656 ms
+[perf] rep 0 n=1024 e04 step 0.019685 ms, force 0.020064 ms
+[perf] rep 0 n=1024 e04d step 0.0230007 ms, force 0.022112 ms
+[perf] rep 0 n=1024 k8 step 0.0203264 ms, force 0.020064 ms
+[perf] rep 0 n=1024 p32 step 0.0076329 ms, force 0.006144 ms
+[perf] rep 0 n=16384 e00 step 0.875193 ms, force 0.876064 ms
+[perf] rep 0 n=16384 e04 step 0.296565 ms, force 0.29712 ms
+[perf] rep 0 n=16384 e04d step 0.345478 ms, force 0.345696 ms
+[perf] rep 0 n=16384 k8 step 0.305662 ms, force 0.306624 ms
+[perf] rep 0 n=16384 p32 step 0.282435 ms, force 0.28224 ms
+[perf] rep 0 n=100000 e00 step 12.3032 ms, force 12.3233 ms
+[perf] rep 0 n=100000 e04 step 8.26747 ms, force 8.28464 ms
+[perf] rep 0 n=100000 e04d step 9.54118 ms, force 9.56355 ms
+[perf] rep 0 n=100000 k8 step 8.26233 ms, force 8.27654 ms
+[perf] rep 0 n=100000 p32 step 10.822 ms, force 10.862 ms

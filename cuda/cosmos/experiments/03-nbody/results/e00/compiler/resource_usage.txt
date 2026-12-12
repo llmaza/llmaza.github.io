@@ -1,0 +1,36 @@
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e00_baseline.cu 
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e00_baseline.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _ZN44_GLOBAL__N__c2a591cf_15_e00_baseline_cu_main13gravity_naiveEPK6float4PS0_if:
+  REG:40 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = src/e00_baseline.cu
+ptxasOptions = -v  --generate-line-info 

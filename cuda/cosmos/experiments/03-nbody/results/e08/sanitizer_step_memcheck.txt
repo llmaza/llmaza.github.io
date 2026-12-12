@@ -1,0 +1,16 @@
+========= COMPUTE-SANITIZER
+[step] N=  1000 kdk:e00:256        median 1.96881 ms/step  507.9 steps/s
+[step] N=  1000 kdk:t_e04:128      median 0.50927 ms/step  1963.6 steps/s
+[step] N=  1000 kdk:t_e04:256      median 0.80009 ms/step  1249.9 steps/s
+[step] N=  1000 kdk:t_k8u16:256    median 0.80282 ms/step  1245.6 steps/s
+[step] N=  1000 kdk:ct_p16:256     median 0.16282 ms/step  6141.9 steps/s
+[step] N=  1000 kdk:cn_p32:128     median 0.18773 ms/step  5326.7 steps/s
+[step] N=  1000 kdk:cn_p16:128     median 0.20855 ms/step  4794.9 steps/s
+[step] N=  1000 kdk:cn_p8:64       median 0.23347 ms/step  4283.2 steps/s
+[step] N=  1000 kdk:cn_p32:256     median 0.18944 ms/step  5278.7 steps/s
+[step] N=  1000 kdk:nv:256         median 0.81101 ms/step  1233.0 steps/s
+[step] N=  1000 nvfused:64         median 0.49289 ms/step  2028.9 steps/s
+[step] N=  1000 nvfused:128        median 0.47991 ms/step  2083.7 steps/s
+[step] N=  1000 nvfused:256        median 0.77449 ms/step  1291.2 steps/s
+[step] N=  1000 nvfusedftz:256     median 0.77483 ms/step  1290.6 steps/s
+========= ERROR SUMMARY: 0 errors

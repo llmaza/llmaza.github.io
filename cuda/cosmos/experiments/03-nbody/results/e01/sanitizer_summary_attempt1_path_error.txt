@@ -1,0 +1,4 @@
+racecheck: exit 127
+synccheck: exit 127
+memcheck: exit 127
+initcheck: exit 127

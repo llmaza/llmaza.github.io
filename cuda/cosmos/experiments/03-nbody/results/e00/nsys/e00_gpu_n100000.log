@@ -1,0 +1,6 @@
+gpu  N=100000 kernel median 11.7768 ms p95 12.0208  e2e median 12.2324 ms  849.12 Ginter/s  regs=40 occ=1.00
+Collecting data...
+Generating '/tmp/nsys-report-4f19.qdstrm'
+[1/1] [0%                          ] e00_gpu_n100000.nsys-rep[1/1] [0%                          ] e00_gpu_n100000.nsys-rep[1/1] [5%                          ] e00_gpu_n100000.nsys-rep[1/1] [6%                          ] e00_gpu_n100000.nsys-rep[1/1] [===========52%              ] e00_gpu_n100000.nsys-rep[1/1] [========================100%] e00_gpu_n100000.nsys-rep[1/1] [========================100%] e00_gpu_n100000.nsys-rep
+Generated:
+	/workspace/cosmos-exp03/results/e00/nsys/e00_gpu_n100000.nsys-rep

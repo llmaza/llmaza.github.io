@@ -1,0 +1,6 @@
+{"type":"padcheck","wl":"cube","n":16384,"padding":256,"block":64,"force_entries_differing":0,"fused_10_steps_entries_differing":0}
+{"type":"padcheck","wl":"cube","n":16384,"padding":256,"block":128,"force_entries_differing":0,"fused_10_steps_entries_differing":0}
+{"type":"padcheck","wl":"cube","n":16384,"padding":256,"block":256,"force_entries_differing":0,"fused_10_steps_entries_differing":0}
+{"type":"padcheck","wl":"plummer","n":16384,"padding":256,"block":64,"force_entries_differing":0,"fused_10_steps_entries_differing":0}
+{"type":"padcheck","wl":"plummer","n":16384,"padding":256,"block":128,"force_entries_differing":0,"fused_10_steps_entries_differing":0}
+{"type":"padcheck","wl":"plummer","n":16384,"padding":256,"block":256,"force_entries_differing":0,"fused_10_steps_entries_differing":0}

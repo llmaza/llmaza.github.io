@@ -1,0 +1,931 @@
+group,x,y,n,speedup_x_over_y_median,min,max,separation
+coop vs matched P=1,cn_p2_b64,cn_p1_b64,256,1.4645,1.3477,1.4737,overlap
+coop vs matched P=1,ct_p2_b64,ct_p1_b64,256,1.0528,1.0349,1.1479,overlap
+coop vs matched P=1,cn_p4_b64,cn_p1_b64,256,1.9061,1.6962,1.9515,faster
+coop vs matched P=1,ct_p4_b64,ct_p1_b64,256,1.2385,1.1619,1.3324,overlap
+coop vs matched P=1,cn_p8_b64,cn_p1_b64,256,2.7340,1.9957,2.7440,faster
+coop vs matched P=1,ct_p8_b64,ct_p1_b64,256,1.3863,1.3435,1.5000,overlap
+coop vs matched P=1,cn_p16_b64,cn_p1_b64,256,2.7525,2.1514,2.8612,faster
+coop vs matched P=1,ct_p16_b64,ct_p1_b64,256,1.4082,1.3826,1.6747,overlap
+coop vs matched P=1,cn_p32_b64,cn_p1_b64,256,2.7525,2.1514,3.4957,faster
+coop vs matched P=1,ct_p32_b64,ct_p1_b64,256,1.4784,1.3348,1.5928,overlap
+"tiling (ct vs cn, same P, B)",ct_p1_b64,cn_p1_b64,256,1.6605,1.5178,1.8067,faster
+vs t_e04 same B,ct_p1_b64,t_e04_b64,256,0.9935,0.9816,1.0000,overlap
+vs t_e04 same B,cn_p1_b64,t_e04_b64,256,0.5911,0.5535,0.6546,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b64,cn_p2_b64,256,1.2767,1.1857,1.2934,overlap
+vs t_e04 same B,ct_p2_b64,t_e04_b64,256,1.0460,1.0349,1.1268,overlap
+vs t_e04 same B,cn_p2_b64,t_e04_b64,256,0.8711,0.8106,0.8822,overlap
+"tiling (ct vs cn, same P, B)",ct_p4_b64,cn_p4_b64,256,1.1082,1.0757,1.1608,overlap
+vs t_e04 same B,ct_p4_b64,t_e04_b64,256,1.2305,1.1619,1.3079,overlap
+vs t_e04 same B,cn_p4_b64,t_e04_b64,256,1.1103,1.0801,1.1268,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b64,cn_p8_b64,256,0.9128,0.9110,1.0217,overlap
+vs t_e04 same B,ct_p8_b64,t_e04_b64,256,1.3863,1.3348,1.4724,overlap
+vs t_e04 same B,cn_p8_b64,t_e04_b64,256,1.5188,1.3064,1.6162,overlap
+"tiling (ct vs cn, same P, B)",ct_p16_b64,cn_p16_b64,256,0.9754,0.8892,1.0103,overlap
+vs t_e04 same B,ct_p16_b64,t_e04_b64,256,1.4082,1.3736,1.6438,overlap
+vs t_e04 same B,cn_p16_b64,t_e04_b64,256,1.5836,1.4083,1.6271,overlap
+"tiling (ct vs cn, same P, B)",ct_p32_b64,cn_p32_b64,256,0.9417,0.7641,0.9609,overlap
+vs t_e04 same B,ct_p32_b64,t_e04_b64,256,1.4784,1.3261,1.5635,overlap
+vs t_e04 same B,cn_p32_b64,t_e04_b64,256,1.6271,1.4083,1.9348,overlap
+P=1 control vs E04,ct_p1_b64,t_e04_b64,256,0.9935,0.9816,1.0000,overlap
+P=1 control vs E04,cn_p1_b64,n_e04_b64,256,1.0286,1.0222,1.0490,overlap
+coop P=8 vs E05 K=8,ct_p8_b64,t_k8u16_b64,256,1.6963,1.4935,1.7040,overlap
+coop vs matched P=1,cn_p2_b128,cn_p1_b128,256,1.2377,1.2298,1.2383,overlap
+coop vs matched P=1,ct_p2_b128,ct_p1_b128,256,1.0819,1.0217,1.1073,overlap
+coop vs matched P=1,cn_p4_b128,cn_p1_b128,256,1.6353,1.4904,1.6610,faster
+coop vs matched P=1,ct_p4_b128,ct_p1_b128,256,1.2714,1.2290,1.5377,overlap
+coop vs matched P=1,cn_p8_b128,cn_p1_b128,256,2.2418,1.7916,2.3589,faster
+coop vs matched P=1,ct_p8_b128,ct_p1_b128,256,1.4500,1.4133,1.5067,overlap
+coop vs matched P=1,cn_p16_b128,cn_p1_b128,256,2.3098,2.0359,2.3345,overlap
+coop vs matched P=1,ct_p16_b128,ct_p1_b128,256,1.5225,1.4521,1.5754,overlap
+coop vs matched P=1,cn_p32_b128,cn_p1_b128,256,2.5221,2.1709,3.2548,faster
+coop vs matched P=1,ct_p32_b128,ct_p1_b128,256,1.4774,1.4746,1.5979,overlap
+"tiling (ct vs cn, same P, B)",ct_p1_b128,cn_p1_b128,256,1.5078,1.3974,1.6179,overlap
+vs t_e04 same B,ct_p1_b128,t_e04_b128,256,0.9409,0.9354,1.0047,overlap
+vs t_e04 same B,cn_p1_b128,t_e04_b128,256,0.6210,0.6204,0.6733,overlap
+"tiling (ct vs cn, same P, B)",ct_p2_b128,cn_p2_b128,256,1.3181,1.2582,1.3349,overlap
+vs t_e04 same B,ct_p2_b128,t_e04_b128,256,1.0265,1.0120,1.0418,overlap
+vs t_e04 same B,cn_p2_b128,t_e04_b128,256,0.7690,0.7678,0.8280,overlap
+"tiling (ct vs cn, same P, B)",ct_p4_b128,cn_p4_b128,256,1.1971,1.1921,1.4178,overlap
+vs t_e04 same B,ct_p4_b128,t_e04_b128,256,1.2348,1.1962,1.4384,overlap
+vs t_e04 same B,cn_p4_b128,t_e04_b128,256,1.0145,1.0035,1.0315,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b128,cn_p8_b128,256,1.0200,0.9631,1.1310,overlap
+vs t_e04 same B,ct_p8_b128,t_e04_b128,256,1.4094,1.3643,1.4200,overlap
+vs t_e04 same B,cn_p8_b128,t_e04_b128,256,1.3922,1.2063,1.4634,overlap
+"tiling (ct vs cn, same P, B)",ct_p16_b128,cn_p16_b128,256,1.0175,1.0171,1.0450,overlap
+vs t_e04 same B,ct_p16_b128,t_e04_b128,256,1.4589,1.4325,1.4737,overlap
+vs t_e04 same B,cn_p16_b128,t_e04_b128,256,1.4343,1.3708,1.4483,overlap
+"tiling (ct vs cn, same P, B)",ct_p32_b128,cn_p32_b128,256,0.9477,0.7402,0.9492,overlap
+vs t_e04 same B,ct_p32_b128,t_e04_b128,256,1.4843,1.3874,1.4947,overlap
+vs t_e04 same B,cn_p32_b128,t_e04_b128,256,1.5662,1.4617,2.0192,overlap
+P=1 control vs E04,ct_p1_b128,t_e04_b128,256,0.9409,0.9354,1.0047,overlap
+P=1 control vs E04,cn_p1_b128,n_e04_b128,256,1.0768,1.0682,1.0918,overlap
+coop P=8 vs E05 K=8,ct_p8_b128,t_k8u16_b128,256,1.5369,1.4690,1.6300,overlap
+coop vs matched P=1,cn_p2_b256,cn_p1_b256,256,1.0564,1.0130,1.1192,overlap
+coop vs matched P=1,ct_p2_b256,ct_p1_b256,256,1.1343,1.1239,1.1481,overlap
+coop vs matched P=1,cn_p4_b256,cn_p1_b256,256,1.3066,1.1742,1.3157,overlap
+coop vs matched P=1,ct_p4_b256,ct_p1_b256,256,1.5160,1.4491,1.6034,overlap
+coop vs matched P=1,cn_p8_b256,cn_p1_b256,256,1.8528,1.4130,1.8635,overlap
+coop vs matched P=1,ct_p8_b256,ct_p1_b256,256,1.6310,1.4260,1.6596,overlap
+coop vs matched P=1,cn_p16_b256,cn_p1_b256,256,1.8653,1.4100,1.9158,faster
+coop vs matched P=1,ct_p16_b256,ct_p1_b256,256,1.7519,1.4626,1.9708,overlap
+coop vs matched P=1,cn_p32_b256,cn_p1_b256,256,1.9371,1.6808,2.0840,faster
+coop vs matched P=1,ct_p32_b256,ct_p1_b256,256,1.6310,1.5808,1.6953,overlap
+"tiling (ct vs cn, same P, B)",ct_p1_b256,cn_p1_b256,256,1.1543,1.0767,1.1712,overlap
+vs t_e04 same B,ct_p1_b256,t_e04_b256,256,1.0096,1.0085,1.0359,overlap
+vs t_e04 same B,cn_p1_b256,t_e04_b256,256,0.8845,0.8736,0.9377,overlap
+"tiling (ct vs cn, same P, B)",ct_p2_b256,cn_p2_b256,256,1.1871,1.1454,1.3083,overlap
+vs t_e04 same B,ct_p2_b256,t_e04_b256,256,1.1578,1.1346,1.1751,overlap
+vs t_e04 same B,cn_p2_b256,t_e04_b256,256,0.9899,0.8850,0.9906,overlap
+"tiling (ct vs cn, same P, B)",ct_p4_b256,cn_p4_b256,256,1.3590,1.3287,1.4068,overlap
+vs t_e04 same B,ct_p4_b256,t_e04_b256,256,1.5705,1.4630,1.6169,overlap
+vs t_e04 same B,cn_p4_b256,t_e04_b256,256,1.1494,1.1010,1.1557,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b256,cn_p8_b256,256,1.0491,1.0103,1.0866,overlap
+vs t_e04 same B,ct_p8_b256,t_e04_b256,256,1.6448,1.4396,1.7193,overlap
+vs t_e04 same B,cn_p8_b256,t_e04_b256,256,1.6280,1.3249,1.6388,overlap
+"tiling (ct vs cn, same P, B)",ct_p16_b256,cn_p16_b256,256,1.1168,1.0556,1.2375,overlap
+vs t_e04 same B,ct_p16_b256,t_e04_b256,256,1.7667,1.4766,2.0417,overlap
+vs t_e04 same B,cn_p16_b256,t_e04_b256,256,1.6498,1.3222,1.6737,overlap
+"tiling (ct vs cn, same P, B)",ct_p32_b256,cn_p32_b256,256,0.9862,0.9391,1.0126,overlap
+vs t_e04 same B,ct_p32_b256,t_e04_b256,256,1.6897,1.5960,1.7097,faster
+vs t_e04 same B,cn_p32_b256,t_e04_b256,256,1.7133,1.5761,1.8206,overlap
+P=1 control vs E04,ct_p1_b256,t_e04_b256,256,1.0096,1.0085,1.0359,overlap
+P=1 control vs E04,cn_p1_b256,n_e04_b256,256,1.0072,1.0055,1.0267,overlap
+coop P=8 vs E05 K=8,ct_p8_b256,t_k8u16_b256,256,1.6655,1.5057,1.7333,overlap
+coop vs matched P=1,cn_p2_b64,cn_p1_b64,512,1.5187,1.5084,1.5482,faster
+coop vs matched P=1,ct_p2_b64,ct_p1_b64,512,1.1919,1.1705,1.2395,overlap
+coop vs matched P=1,cn_p4_b64,cn_p1_b64,512,2.2000,2.1951,2.6387,faster
+coop vs matched P=1,ct_p4_b64,ct_p1_b64,512,1.3846,1.3711,1.4066,overlap
+coop vs matched P=1,cn_p8_b64,cn_p1_b64,512,2.8322,2.7687,3.4593,faster
+coop vs matched P=1,ct_p8_b64,ct_p1_b64,512,1.5393,1.5060,1.6143,overlap
+coop vs matched P=1,cn_p16_b64,cn_p1_b64,512,3.4395,3.3429,4.9521,faster
+coop vs matched P=1,ct_p16_b64,ct_p1_b64,512,1.5245,1.4975,1.6416,faster
+coop vs matched P=1,cn_p32_b64,cn_p1_b64,512,3.6749,3.5604,4.9691,faster
+coop vs matched P=1,ct_p32_b64,ct_p1_b64,512,1.5379,1.5366,1.6259,overlap
+"tiling (ct vs cn, same P, B)",ct_p1_b64,cn_p1_b64,512,1.8578,1.8458,2.1327,faster
+vs t_e04 same B,ct_p1_b64,t_e04_b64,512,0.9874,0.9728,1.0029,overlap
+vs t_e04 same B,cn_p1_b64,t_e04_b64,512,0.5270,0.4703,0.5315,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b64,cn_p2_b64,512,1.4486,1.4416,1.7075,overlap
+vs t_e04 same B,ct_p2_b64,t_e04_b64,512,1.1595,1.1557,1.2431,overlap
+vs t_e04 same B,cn_p2_b64,t_e04_b64,512,0.8004,0.7281,0.8017,overlap
+"tiling (ct vs cn, same P, B)",ct_p4_b64,cn_p4_b64,512,1.1604,1.1369,1.1617,overlap
+vs t_e04 same B,ct_p4_b64,t_e04_b64,512,1.3538,1.3469,1.4108,overlap
+vs t_e04 same B,cn_p4_b64,t_e04_b64,512,1.1667,1.1595,1.2409,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b64,cn_p8_b64,512,0.9952,0.9879,1.0262,overlap
+vs t_e04 same B,ct_p8_b64,t_e04_b64,512,1.4974,1.4870,1.6190,overlap
+vs t_e04 same B,cn_p8_b64,t_e04_b64,512,1.5052,1.4592,1.6268,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b64,cn_p16_b64,512,0.8234,0.7070,0.8268,overlap
+vs t_e04 same B,ct_p16_b64,t_e04_b64,512,1.5052,1.4567,1.6465,faster
+vs t_e04 same B,cn_p16_b64,t_e04_b64,512,1.8280,1.7618,2.3288,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b64,cn_p32_b64,512,0.7718,0.6978,0.8025,overlap
+vs t_e04 same B,ct_p32_b64,t_e04_b64,512,1.5185,1.4948,1.6307,overlap
+vs t_e04 same B,cn_p32_b64,t_e04_b64,512,1.9368,1.8923,2.3368,faster
+P=1 control vs E04,ct_p1_b64,t_e04_b64,512,0.9874,0.9728,1.0029,overlap
+P=1 control vs E04,cn_p1_b64,n_e04_b64,512,1.0821,1.0596,1.0871,overlap
+coop P=8 vs E05 K=8,ct_p8_b64,t_k8u16_b64,512,1.7120,1.7029,1.9143,overlap
+coop vs matched P=1,cn_p2_b128,cn_p1_b128,512,1.4986,1.4977,1.5473,faster
+coop vs matched P=1,ct_p2_b128,ct_p1_b128,512,1.1874,1.1557,1.2269,overlap
+coop vs matched P=1,cn_p4_b128,cn_p1_b128,512,2.1760,2.1603,2.6211,faster
+coop vs matched P=1,ct_p4_b128,ct_p1_b128,512,1.4390,1.3328,1.5943,faster
+coop vs matched P=1,cn_p8_b128,cn_p1_b128,512,2.8495,2.8381,3.4426,faster
+coop vs matched P=1,ct_p8_b128,ct_p1_b128,512,1.6680,1.6052,1.7071,faster
+coop vs matched P=1,cn_p16_b128,cn_p1_b128,512,3.5366,3.2784,4.8946,faster
+coop vs matched P=1,ct_p16_b128,ct_p1_b128,512,1.8951,1.6889,2.2915,overlap
+coop vs matched P=1,cn_p32_b128,cn_p1_b128,512,3.6636,3.4902,4.9621,faster
+coop vs matched P=1,ct_p32_b128,ct_p1_b128,512,1.8909,1.7104,2.2993,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b128,cn_p1_b128,512,1.9654,1.8787,2.1287,faster
+vs t_e04 same B,ct_p1_b128,t_e04_b128,512,0.9896,0.9717,1.0210,overlap
+vs t_e04 same B,cn_p1_b128,t_e04_b128,512,0.5172,0.4649,0.5195,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b128,cn_p2_b128,512,1.5157,1.4895,1.6878,faster
+vs t_e04 same B,ct_p2_b128,t_e04_b128,512,1.1800,1.1538,1.2142,overlap
+vs t_e04 same B,cn_p2_b128,t_e04_b128,512,0.7746,0.7194,0.7785,overlap
+"tiling (ct vs cn, same P, B)",ct_p4_b128,cn_p4_b128,512,1.2424,1.2125,1.2948,overlap
+vs t_e04 same B,ct_p4_b128,t_e04_b128,512,1.3983,1.3608,1.5778,overlap
+vs t_e04 same B,cn_p4_b128,t_e04_b128,512,1.1255,1.1223,1.2186,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b128,cn_p8_b128,512,1.1041,1.0556,1.1071,overlap
+vs t_e04 same B,ct_p8_b128,t_e04_b128,512,1.6389,1.6208,1.6894,faster
+vs t_e04 same B,cn_p8_b128,t_e04_b128,512,1.4803,1.4680,1.6005,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b128,cn_p16_b128,512,1.0067,0.9966,1.0125,overlap
+vs t_e04 same B,ct_p16_b128,t_e04_b128,512,1.8415,1.7244,2.2678,overlap
+vs t_e04 same B,cn_p16_b128,t_e04_b128,512,1.8293,1.7031,2.2755,overlap
+"tiling (ct vs cn, same P, B)",ct_p32_b128,cn_p32_b128,512,0.9864,0.9175,1.0178,overlap
+vs t_e04 same B,ct_p32_b128,t_e04_b128,512,1.8374,1.7463,2.2755,faster
+vs t_e04 same B,cn_p32_b128,t_e04_b128,512,1.9032,1.8053,2.3069,faster
+P=1 control vs E04,ct_p1_b128,t_e04_b128,512,0.9896,0.9717,1.0210,overlap
+P=1 control vs E04,cn_p1_b128,n_e04_b128,512,1.0466,1.0440,1.0533,overlap
+coop P=8 vs E05 K=8,ct_p8_b128,t_k8u16_b128,512,1.7361,1.7172,1.7583,faster
+coop vs matched P=1,cn_p2_b256,cn_p1_b256,512,1.3623,1.3602,1.4161,faster
+coop vs matched P=1,ct_p2_b256,ct_p1_b256,512,1.2539,1.2442,1.2849,overlap
+coop vs matched P=1,cn_p4_b256,cn_p1_b256,512,2.0280,1.9531,2.3902,faster
+coop vs matched P=1,ct_p4_b256,ct_p1_b256,512,1.5675,1.5496,1.6857,overlap
+coop vs matched P=1,cn_p8_b256,cn_p1_b256,512,2.5596,2.4914,3.1209,faster
+coop vs matched P=1,ct_p8_b256,ct_p1_b256,512,1.9025,1.8208,2.3919,faster
+coop vs matched P=1,cn_p16_b256,cn_p1_b256,512,3.1309,2.9472,4.4493,faster
+coop vs matched P=1,ct_p16_b256,ct_p1_b256,512,2.1375,2.0231,2.4247,faster
+coop vs matched P=1,cn_p32_b256,cn_p1_b256,512,3.3333,3.2935,4.7036,faster
+coop vs matched P=1,ct_p32_b256,ct_p1_b256,512,2.1178,2.0326,2.4330,overlap
+"tiling (ct vs cn, same P, B)",ct_p1_b256,cn_p1_b256,512,1.6693,1.5812,1.8602,faster
+vs t_e04 same B,ct_p1_b256,t_e04_b256,512,1.0721,1.0087,1.0777,overlap
+vs t_e04 same B,cn_p1_b256,t_e04_b256,512,0.6379,0.5793,0.6422,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b256,cn_p2_b256,512,1.5366,1.4464,1.6878,faster
+vs t_e04 same B,ct_p2_b256,t_e04_b256,512,1.3443,1.2551,1.3848,overlap
+vs t_e04 same B,cn_p2_b256,t_e04_b256,512,0.8677,0.8204,0.8749,overlap
+"tiling (ct vs cn, same P, B)",ct_p4_b256,cn_p4_b256,512,1.3119,1.2222,1.3245,overlap
+vs t_e04 same B,ct_p4_b256,t_e04_b256,512,1.6613,1.5812,1.8167,overlap
+vs t_e04 same B,cn_p4_b256,t_e04_b256,512,1.2937,1.2544,1.3848,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b256,cn_p8_b256,512,1.2075,1.1875,1.4257,overlap
+vs t_e04 same B,ct_p8_b256,t_e04_b256,512,1.9521,1.9191,2.5777,faster
+vs t_e04 same B,cn_p8_b256,t_e04_b256,512,1.6439,1.5893,1.8081,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b256,cn_p16_b256,512,1.0787,1.0137,1.1469,overlap
+vs t_e04 same B,ct_p16_b256,t_e04_b256,512,2.1690,2.1562,2.6130,faster
+vs t_e04 same B,cn_p16_b256,t_e04_b256,512,2.0107,1.8801,2.5777,overlap
+"tiling (ct vs cn, same P, B)",ct_p32_b256,cn_p32_b256,512,1.0046,0.9622,1.0302,overlap
+vs t_e04 same B,ct_p32_b256,t_e04_b256,512,2.1791,2.1363,2.6220,overlap
+vs t_e04 same B,cn_p32_b256,t_e04_b256,512,2.1264,2.1151,2.7250,faster
+P=1 control vs E04,ct_p1_b256,t_e04_b256,512,1.0721,1.0087,1.0777,overlap
+P=1 control vs E04,cn_p1_b256,n_e04_b256,512,1.0446,1.0015,1.0497,overlap
+coop P=8 vs E05 K=8,ct_p8_b256,t_k8u16_b256,512,1.9813,1.9417,2.7162,faster
+coop vs matched P=1,cn_p2_b64,cn_p1_b64,1024,1.7440,1.7364,1.7563,faster
+coop vs matched P=1,ct_p2_b64,ct_p1_b64,1024,1.2495,1.2363,1.2707,overlap
+coop vs matched P=1,cn_p4_b64,cn_p1_b64,1024,2.9795,2.9504,3.0259,faster
+coop vs matched P=1,ct_p4_b64,ct_p1_b64,1024,1.5088,1.4741,1.5857,overlap
+coop vs matched P=1,cn_p8_b64,cn_p1_b64,1024,4.5719,4.4715,4.6592,faster
+coop vs matched P=1,ct_p8_b64,ct_p1_b64,1024,1.7592,1.6979,1.8362,faster
+coop vs matched P=1,cn_p16_b64,cn_p1_b64,1024,6.2624,5.8626,6.3471,faster
+coop vs matched P=1,ct_p16_b64,ct_p1_b64,1024,2.0016,1.9591,2.1470,faster
+coop vs matched P=1,cn_p32_b64,cn_p1_b64,1024,6.9499,6.9336,7.1302,faster
+coop vs matched P=1,ct_p32_b64,ct_p1_b64,1024,2.0535,2.0374,2.1037,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b64,cn_p1_b64,1024,2.4307,2.2904,2.4444,faster
+vs t_e04 same B,ct_p1_b64,t_e04_b64,1024,1.0167,0.9929,1.0309,overlap
+vs t_e04 same B,cn_p1_b64,t_e04_b64,1024,0.4241,0.4159,0.4335,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b64,cn_p2_b64,1024,1.7307,1.6410,1.7686,faster
+vs t_e04 same B,ct_p2_b64,t_e04_b64,1024,1.2745,1.2406,1.2919,overlap
+vs t_e04 same B,cn_p2_b64,t_e04_b64,1024,0.7364,0.7305,0.7560,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b64,cn_p4_b64,1024,1.2190,1.1909,1.2431,overlap
+vs t_e04 same B,ct_p4_b64,t_e04_b64,1024,1.5554,1.4988,1.5745,overlap
+vs t_e04 same B,cn_p4_b64,t_e04_b64,1024,1.2585,1.2513,1.2916,faster
+"tiling (ct vs cn, same P, B)",ct_p8_b64,cn_p8_b64,1024,0.9178,0.9078,0.9406,overlap
+vs t_e04 same B,ct_p8_b64,t_e04_b64,1024,1.8135,1.7262,1.8232,faster
+vs t_e04 same B,cn_p8_b64,t_e04_b64,1024,1.9384,1.9016,1.9760,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b64,cn_p16_b64,1024,0.7820,0.7545,0.8333,overlap
+vs t_e04 same B,ct_p16_b64,t_e04_b64,1024,1.9918,1.9874,2.2133,faster
+vs t_e04 same B,cn_p16_b64,t_e04_b64,1024,2.6399,2.5414,2.6559,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b64,cn_p32_b64,1024,0.7126,0.6596,0.7417,overlap
+vs t_e04 same B,ct_p32_b64,t_e04_b64,1024,2.1003,2.0389,2.1388,faster
+vs t_e04 same B,cn_p32_b64,t_e04_b64,1024,2.9475,2.8839,3.0909,faster
+P=1 control vs E04,ct_p1_b64,t_e04_b64,1024,1.0167,0.9929,1.0309,overlap
+P=1 control vs E04,cn_p1_b64,n_e04_b64,1024,1.0713,1.0666,1.0738,overlap
+coop P=8 vs E05 K=8,ct_p8_b64,t_k8u16_b64,1024,2.1322,2.0582,2.1899,faster
+coop vs matched P=1,cn_p2_b128,cn_p1_b128,1024,1.7366,1.6808,1.7456,faster
+coop vs matched P=1,ct_p2_b128,ct_p1_b128,1024,1.2937,1.2897,1.3064,overlap
+coop vs matched P=1,cn_p4_b128,cn_p1_b128,1024,2.9099,2.8714,2.9505,faster
+coop vs matched P=1,ct_p4_b128,ct_p1_b128,1024,1.6921,1.5376,1.7340,faster
+coop vs matched P=1,cn_p8_b128,cn_p1_b128,1024,4.6412,4.5573,4.6812,faster
+coop vs matched P=1,ct_p8_b128,ct_p1_b128,1024,2.0906,2.0893,2.1049,faster
+coop vs matched P=1,cn_p16_b128,cn_p1_b128,1024,5.8491,5.6589,6.6181,faster
+coop vs matched P=1,ct_p16_b128,ct_p1_b128,1024,2.5437,2.3234,2.6775,faster
+coop vs matched P=1,cn_p32_b128,cn_p1_b128,1024,7.1425,7.1119,7.3680,faster
+coop vs matched P=1,ct_p32_b128,ct_p1_b128,1024,2.4764,2.3611,2.6991,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b128,cn_p1_b128,1024,2.4775,2.4367,2.4940,faster
+vs t_e04 same B,ct_p1_b128,t_e04_b128,1024,0.9445,0.9153,0.9794,overlap
+vs t_e04 same B,cn_p1_b128,t_e04_b128,1024,0.3813,0.3756,0.3927,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b128,cn_p2_b128,1024,1.8664,1.8097,1.9070,faster
+vs t_e04 same B,ct_p2_b128,t_e04_b128,1024,1.2220,1.1805,1.2795,overlap
+vs t_e04 same B,cn_p2_b128,t_e04_b128,1024,0.6523,0.6408,0.6855,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b128,cn_p4_b128,1024,1.4208,1.3355,1.4520,faster
+vs t_e04 same B,ct_p4_b128,t_e04_b128,1024,1.5872,1.5059,1.5982,faster
+vs t_e04 same B,cn_p4_b128,t_e04_b128,1024,1.1249,1.0931,1.1276,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b128,cn_p8_b128,1024,1.1159,1.0876,1.1519,overlap
+vs t_e04 same B,ct_p8_b128,t_e04_b128,1024,1.9746,1.9124,2.0615,faster
+vs t_e04 same B,cn_p8_b128,t_e04_b128,1024,1.7695,1.7585,1.7896,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b128,cn_p16_b128,1024,1.0240,1.0023,1.0597,overlap
+vs t_e04 same B,ct_p16_b128,t_e04_b128,1024,2.3284,2.2754,2.5290,faster
+vs t_e04 same B,cn_p16_b128,t_e04_b128,1024,2.2222,2.1972,2.5231,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b128,cn_p32_b128,1024,0.8627,0.7992,0.9208,overlap
+vs t_e04 same B,ct_p32_b128,t_e04_b128,1024,2.3391,2.3124,2.4706,faster
+vs t_e04 same B,cn_p32_b128,t_e04_b128,1024,2.7114,2.6830,2.8934,faster
+P=1 control vs E04,ct_p1_b128,t_e04_b128,1024,0.9445,0.9153,0.9794,overlap
+P=1 control vs E04,cn_p1_b128,n_e04_b128,1024,1.0565,1.0554,1.0696,overlap
+coop P=8 vs E05 K=8,ct_p8_b128,t_k8u16_b128,1024,2.2808,2.2417,2.3002,faster
+coop vs matched P=1,cn_p2_b256,cn_p1_b256,1024,1.6454,1.6231,1.7062,faster
+coop vs matched P=1,ct_p2_b256,ct_p1_b256,1024,1.4157,1.4096,1.4298,overlap
+coop vs matched P=1,cn_p4_b256,cn_p1_b256,1024,2.8428,2.8353,2.8455,faster
+coop vs matched P=1,ct_p4_b256,ct_p1_b256,1024,1.9371,1.8728,1.9411,faster
+coop vs matched P=1,cn_p8_b256,cn_p1_b256,1024,4.3519,4.2390,4.5101,faster
+coop vs matched P=1,ct_p8_b256,ct_p1_b256,1024,2.9685,2.7243,3.0530,faster
+coop vs matched P=1,cn_p16_b256,cn_p1_b256,1024,6.1444,5.8052,6.7967,faster
+coop vs matched P=1,ct_p16_b256,ct_p1_b256,1024,3.1012,2.9628,3.1030,faster
+coop vs matched P=1,cn_p32_b256,cn_p1_b256,1024,6.9903,6.9760,7.0685,faster
+coop vs matched P=1,ct_p32_b256,ct_p1_b256,1024,3.0958,2.9693,3.1158,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b256,cn_p1_b256,1024,2.1819,2.1374,2.2071,faster
+vs t_e04 same B,ct_p1_b256,t_e04_b256,1024,1.0015,0.9992,1.0046,overlap
+vs t_e04 same B,cn_p1_b256,t_e04_b256,1024,0.4580,0.4551,0.4686,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b256,cn_p2_b256,1024,1.8691,1.8314,1.8828,faster
+vs t_e04 same B,ct_p2_b256,t_e04_b256,1024,1.4221,1.4085,1.4319,overlap
+vs t_e04 same B,cn_p2_b256,t_e04_b256,1024,0.7605,0.7536,0.7765,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b256,cn_p4_b256,1024,1.4854,1.4080,1.5110,faster
+vs t_e04 same B,ct_p4_b256,t_e04_b256,1024,1.9357,1.8755,1.9499,faster
+vs t_e04 same B,cn_p4_b256,t_e04_b256,1024,1.3031,1.2904,1.3320,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b256,cn_p8_b256,1024,1.4527,1.3380,1.5714,overlap
+vs t_e04 same B,ct_p8_b256,t_e04_b256,1024,2.9820,2.7284,3.0507,faster
+vs t_e04 same B,cn_p8_b256,t_e04_b256,1024,2.0391,1.9413,2.0527,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b256,cn_p16_b256,1024,1.0306,1.0071,1.1663,overlap
+vs t_e04 same B,ct_p16_b256,t_e04_b256,1024,3.1007,2.9672,3.1153,faster
+vs t_e04 same B,cn_p16_b256,t_e04_b256,1024,2.8790,2.6586,3.0935,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b256,cn_p32_b256,1024,0.9556,0.9079,0.9858,overlap
+vs t_e04 same B,ct_p32_b256,t_e04_b256,1024,3.0935,2.9737,3.1300,faster
+vs t_e04 same B,cn_p32_b256,t_e04_b256,1024,3.2372,3.1751,3.2754,faster
+P=1 control vs E04,ct_p1_b256,t_e04_b256,1024,1.0015,0.9992,1.0046,overlap
+P=1 control vs E04,cn_p1_b256,n_e04_b256,1024,1.0322,1.0272,1.0328,overlap
+coop P=8 vs E05 K=8,ct_p8_b256,t_k8u16_b256,1024,2.9842,2.7223,3.0806,faster
+coop vs matched P=1,cn_p2_b64,cn_p1_b64,2048,1.8027,1.7637,1.8111,faster
+coop vs matched P=1,ct_p2_b64,ct_p1_b64,2048,1.3022,1.2976,1.3152,overlap
+coop vs matched P=1,cn_p4_b64,cn_p1_b64,2048,3.1583,2.8811,3.2570,faster
+coop vs matched P=1,ct_p4_b64,ct_p1_b64,2048,1.6223,1.6157,1.6931,faster
+coop vs matched P=1,cn_p8_b64,cn_p1_b64,2048,4.8719,4.3333,5.2088,faster
+coop vs matched P=1,ct_p8_b64,ct_p1_b64,2048,2.0034,1.8017,2.0243,faster
+coop vs matched P=1,cn_p16_b64,cn_p1_b64,2048,7.1540,6.1408,8.1950,faster
+coop vs matched P=1,ct_p16_b64,ct_p1_b64,2048,2.2689,1.8675,2.3908,faster
+coop vs matched P=1,cn_p32_b64,cn_p1_b64,2048,8.8531,7.6880,9.8746,faster
+coop vs matched P=1,ct_p32_b64,ct_p1_b64,2048,2.2216,2.0576,2.2338,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b64,cn_p1_b64,2048,2.4152,2.2589,2.4895,faster
+vs t_e04 same B,ct_p1_b64,t_e04_b64,2048,0.9842,0.9647,0.9866,overlap
+vs t_e04 same B,cn_p1_b64,t_e04_b64,2048,0.4075,0.3963,0.4271,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b64,cn_p2_b64,2048,1.7384,1.6678,1.8079,faster
+vs t_e04 same B,ct_p2_b64,t_e04_b64,2048,1.2771,1.2562,1.2976,overlap
+vs t_e04 same B,cn_p2_b64,t_e04_b64,2048,0.7346,0.7178,0.7532,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b64,cn_p4_b64,2048,1.2719,1.2355,1.2941,overlap
+vs t_e04 same B,ct_p4_b64,t_e04_b64,2048,1.5902,1.5650,1.6704,faster
+vs t_e04 same B,cn_p4_b64,t_e04_b64,2048,1.2871,1.2304,1.2908,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b64,cn_p8_b64,2048,0.9675,0.9392,0.9932,overlap
+vs t_e04 same B,ct_p8_b64,t_e04_b64,2048,1.9718,1.7381,1.9973,faster
+vs t_e04 same B,cn_p8_b64,t_e04_b64,2048,1.9854,1.8506,2.0643,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b64,cn_p16_b64,2048,0.7263,0.6870,0.7660,overlap
+vs t_e04 same B,ct_p16_b64,t_e04_b64,2048,2.2331,1.8016,2.3589,faster
+vs t_e04 same B,cn_p16_b64,t_e04_b64,2048,2.9154,2.6225,3.2478,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b64,cn_p32_b64,2048,0.6046,0.5632,0.6061,overlap
+vs t_e04 same B,ct_p32_b64,t_e04_b64,2048,2.1866,1.9850,2.2040,faster
+vs t_e04 same B,cn_p32_b64,t_e04_b64,2048,3.6078,3.2833,3.9134,faster
+P=1 control vs E04,ct_p1_b64,t_e04_b64,2048,0.9842,0.9647,0.9866,overlap
+P=1 control vs E04,cn_p1_b64,n_e04_b64,2048,1.0787,1.0701,1.0836,overlap
+coop P=8 vs E05 K=8,ct_p8_b64,t_k8u16_b64,2048,2.3271,2.0746,2.3796,faster
+coop vs matched P=1,cn_p2_b128,cn_p1_b128,2048,1.8165,1.7698,1.8218,faster
+coop vs matched P=1,ct_p2_b128,ct_p1_b128,2048,1.3273,1.3225,1.3312,overlap
+coop vs matched P=1,cn_p4_b128,cn_p1_b128,2048,3.2807,3.1022,3.3430,faster
+coop vs matched P=1,ct_p4_b128,ct_p1_b128,2048,1.8383,1.8119,1.8861,faster
+coop vs matched P=1,cn_p8_b128,cn_p1_b128,2048,5.1459,4.7791,5.3620,faster
+coop vs matched P=1,ct_p8_b128,ct_p1_b128,2048,2.3058,2.1558,2.4455,faster
+coop vs matched P=1,cn_p16_b128,cn_p1_b128,2048,7.4807,6.8786,8.3060,faster
+coop vs matched P=1,ct_p16_b128,ct_p1_b128,2048,2.4787,2.3956,2.7021,faster
+coop vs matched P=1,cn_p32_b128,cn_p1_b128,2048,9.2235,7.7575,10.2586,faster
+coop vs matched P=1,ct_p32_b128,ct_p1_b128,2048,2.6762,2.5199,3.0014,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b128,cn_p1_b128,2048,2.7082,2.6062,2.7196,faster
+vs t_e04 same B,ct_p1_b128,t_e04_b128,2048,0.9693,0.9602,0.9750,overlap
+vs t_e04 same B,cn_p1_b128,t_e04_b128,2048,0.3579,0.3531,0.3741,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b128,cn_p2_b128,2048,1.9717,1.9547,1.9872,faster
+vs t_e04 same B,ct_p2_b128,t_e04_b128,2048,1.2818,1.2782,1.2942,overlap
+vs t_e04 same B,cn_p2_b128,t_e04_b128,2048,0.6501,0.6432,0.6621,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b128,cn_p4_b128,2048,1.5222,1.5175,1.5344,faster
+vs t_e04 same B,ct_p4_b128,t_e04_b128,2048,1.7819,1.7667,1.8110,faster
+vs t_e04 same B,cn_p4_b128,t_e04_b128,2048,1.1742,1.1606,1.1803,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b128,cn_p8_b128,2048,1.2135,1.1756,1.2403,overlap
+vs t_e04 same B,ct_p8_b128,t_e04_b128,2048,2.2350,2.1020,2.3482,faster
+vs t_e04 same B,cn_p8_b128,t_e04_b128,2048,1.8417,1.7880,1.8932,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b128,cn_p16_b128,2048,0.8973,0.8847,0.9077,overlap
+vs t_e04 same B,ct_p16_b128,t_e04_b128,2048,2.4025,2.3358,2.5946,faster
+vs t_e04 same B,cn_p16_b128,t_e04_b128,2048,2.6774,2.5734,2.9327,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b128,cn_p32_b128,2048,0.7957,0.7858,0.8466,overlap
+vs t_e04 same B,ct_p32_b128,t_e04_b128,2048,2.5940,2.4570,2.8820,faster
+vs t_e04 same B,cn_p32_b128,t_e04_b128,2048,3.3011,2.9022,3.6221,faster
+P=1 control vs E04,ct_p1_b128,t_e04_b128,2048,0.9693,0.9602,0.9750,overlap
+P=1 control vs E04,cn_p1_b128,n_e04_b128,2048,1.0749,1.0593,1.0776,overlap
+coop P=8 vs E05 K=8,ct_p8_b128,t_k8u16_b128,2048,2.4957,2.3909,2.5979,faster
+coop vs matched P=1,cn_p2_b256,cn_p1_b256,2048,1.7731,1.7603,1.8027,faster
+coop vs matched P=1,ct_p2_b256,ct_p1_b256,2048,1.4361,1.4206,1.5051,faster
+coop vs matched P=1,cn_p4_b256,cn_p1_b256,2048,3.2122,3.0778,3.2428,faster
+coop vs matched P=1,ct_p4_b256,ct_p1_b256,2048,2.1002,2.0071,2.2329,faster
+coop vs matched P=1,cn_p8_b256,cn_p1_b256,2048,5.3442,4.9423,5.6006,faster
+coop vs matched P=1,ct_p8_b256,ct_p1_b256,2048,2.9695,2.6754,3.1622,faster
+coop vs matched P=1,cn_p16_b256,cn_p1_b256,2048,7.8735,7.0734,8.7093,faster
+coop vs matched P=1,ct_p16_b256,ct_p1_b256,2048,3.2821,2.9800,3.5493,faster
+coop vs matched P=1,cn_p32_b256,cn_p1_b256,2048,9.1086,8.6996,10.6865,faster
+coop vs matched P=1,ct_p32_b256,ct_p1_b256,2048,3.4943,3.1039,3.5759,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b256,cn_p1_b256,2048,2.4831,2.4293,2.4941,faster
+vs t_e04 same B,ct_p1_b256,t_e04_b256,2048,1.0071,0.9861,1.0177,overlap
+vs t_e04 same B,cn_p1_b256,t_e04_b256,2048,0.4098,0.3954,0.4146,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b256,cn_p2_b256,2048,1.9819,1.9568,2.1171,faster
+vs t_e04 same B,ct_p2_b256,t_e04_b256,2048,1.4463,1.4457,1.4842,faster
+vs t_e04 same B,cn_p2_b256,t_e04_b256,2048,0.7297,0.7010,0.7388,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b256,cn_p4_b256,2048,1.6235,1.5842,1.7174,faster
+vs t_e04 same B,ct_p4_b256,t_e04_b256,2048,2.1373,2.0213,2.2019,faster
+vs t_e04 same B,cn_p4_b256,t_e04_b256,2048,1.2821,1.2759,1.3165,faster
+"tiling (ct vs cn, same P, B)",ct_p8_b256,cn_p8_b256,2048,1.3797,1.3151,1.4082,overlap
+vs t_e04 same B,ct_p8_b256,t_e04_b256,2048,3.0220,2.6944,3.1184,faster
+vs t_e04 same B,cn_p8_b256,t_e04_b256,2048,2.1903,2.0489,2.2144,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b256,cn_p16_b256,2048,1.0235,1.0164,1.0351,overlap
+vs t_e04 same B,ct_p16_b256,t_e04_b256,2048,3.3401,3.0012,3.5000,faster
+vs t_e04 same B,cn_p16_b256,t_e04_b256,2048,3.2269,2.9323,3.4435,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b256,cn_p32_b256,2048,0.8667,0.8346,0.9526,overlap
+vs t_e04 same B,ct_p32_b256,t_e04_b256,2048,3.5263,3.1259,3.5560,faster
+vs t_e04 same B,cn_p32_b256,t_e04_b256,2048,3.7330,3.6065,4.2252,faster
+P=1 control vs E04,ct_p1_b256,t_e04_b256,2048,1.0071,0.9861,1.0177,overlap
+P=1 control vs E04,cn_p1_b256,n_e04_b256,2048,1.0414,1.0310,1.0423,overlap
+coop P=8 vs E05 K=8,ct_p8_b256,t_k8u16_b256,2048,3.0928,2.8019,3.2793,faster
+coop vs matched P=1,cn_p2_b64,cn_p1_b64,4096,1.8057,1.8008,1.8144,faster
+coop vs matched P=1,ct_p2_b64,ct_p1_b64,4096,1.2653,1.2560,1.2679,faster
+coop vs matched P=1,cn_p4_b64,cn_p1_b64,4096,3.2106,3.1593,3.2760,faster
+coop vs matched P=1,ct_p4_b64,ct_p1_b64,4096,1.5955,1.5878,1.6449,faster
+coop vs matched P=1,cn_p8_b64,cn_p1_b64,4096,5.6525,5.4983,5.6687,faster
+coop vs matched P=1,ct_p8_b64,ct_p1_b64,4096,2.0102,1.9978,2.1154,faster
+coop vs matched P=1,cn_p16_b64,cn_p1_b64,4096,8.3647,7.8182,8.9477,faster
+coop vs matched P=1,ct_p16_b64,ct_p1_b64,4096,2.2724,2.1780,2.3462,faster
+coop vs matched P=1,cn_p32_b64,cn_p1_b64,4096,6.2351,5.9703,6.5347,faster
+coop vs matched P=1,ct_p32_b64,ct_p1_b64,4096,1.2757,1.2628,1.2850,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b64,cn_p1_b64,4096,2.5486,2.5232,2.5705,faster
+vs t_e04 same B,ct_p1_b64,t_e04_b64,4096,0.9782,0.9498,0.9803,overlap
+vs t_e04 same B,cn_p1_b64,t_e04_b64,4096,0.3805,0.3727,0.3885,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b64,cn_p2_b64,4096,1.7809,1.7598,1.8012,faster
+vs t_e04 same B,ct_p2_b64,t_e04_b64,4096,1.2312,1.2042,1.2377,faster
+vs t_e04 same B,cn_p2_b64,t_e04_b64,4096,0.6872,0.6762,0.6996,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b64,cn_p4_b64,4096,1.2774,1.2681,1.2797,faster
+vs t_e04 same B,ct_p4_b64,t_e04_b64,4096,1.5606,1.5565,1.5624,faster
+vs t_e04 same B,cn_p4_b64,t_e04_b64,4096,1.2217,1.2209,1.2274,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b64,cn_p8_b64,4096,0.9168,0.9141,0.9510,overlap
+vs t_e04 same B,ct_p8_b64,t_e04_b64,4096,1.9663,1.9584,2.0092,faster
+vs t_e04 same B,cn_p8_b64,t_e04_b64,4096,2.1362,2.1126,2.1510,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b64,cn_p16_b64,4096,0.6983,0.6683,0.7029,overlap
+vs t_e04 same B,ct_p16_b64,t_e04_b64,4096,2.2229,2.1351,2.2285,faster
+vs t_e04 same B,cn_p16_b64,t_e04_b64,4096,3.1831,3.0375,3.3347,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b64,cn_p32_b64,4096,0.5206,0.5012,0.5391,slower
+vs t_e04 same B,ct_p32_b64,t_e04_b64,4096,1.2352,1.2206,1.2506,faster
+vs t_e04 same B,cn_p32_b64,t_e04_b64,4096,2.3727,2.3196,2.4354,faster
+P=1 control vs E04,ct_p1_b64,t_e04_b64,4096,0.9782,0.9498,0.9803,overlap
+P=1 control vs E04,cn_p1_b64,n_e04_b64,4096,1.0740,1.0711,1.0777,faster
+coop P=8 vs E05 K=8,ct_p8_b64,t_k8u16_b64,4096,2.3693,2.3597,2.4581,faster
+coop vs matched P=1,cn_p2_b128,cn_p1_b128,4096,1.8621,1.8527,1.8800,faster
+coop vs matched P=1,ct_p2_b128,ct_p1_b128,4096,1.3491,1.3474,1.3814,faster
+coop vs matched P=1,cn_p4_b128,cn_p1_b128,4096,3.3151,3.3070,3.3830,faster
+coop vs matched P=1,ct_p4_b128,ct_p1_b128,4096,1.8190,1.8130,1.8684,faster
+coop vs matched P=1,cn_p8_b128,cn_p1_b128,4096,5.8511,5.8305,5.9864,faster
+coop vs matched P=1,ct_p8_b128,ct_p1_b128,4096,2.3019,2.2284,2.3402,faster
+coop vs matched P=1,cn_p16_b128,cn_p1_b128,4096,8.7059,8.6319,9.0436,faster
+coop vs matched P=1,ct_p16_b128,ct_p1_b128,4096,2.5176,2.5063,2.5737,faster
+coop vs matched P=1,cn_p32_b128,cn_p1_b128,4096,6.7118,6.6216,6.7599,faster
+coop vs matched P=1,ct_p32_b128,ct_p1_b128,4096,1.8059,1.7959,1.8388,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b128,cn_p1_b128,4096,2.8787,2.8621,2.8886,faster
+vs t_e04 same B,ct_p1_b128,t_e04_b128,4096,0.9702,0.9519,0.9713,overlap
+vs t_e04 same B,cn_p1_b128,t_e04_b128,4096,0.3370,0.3295,0.3394,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b128,cn_p2_b128,4096,2.0857,2.0815,2.1225,faster
+vs t_e04 same B,ct_p2_b128,t_e04_b128,4096,1.3089,1.3087,1.3149,faster
+vs t_e04 same B,cn_p2_b128,t_e04_b128,4096,0.6276,0.6195,0.6287,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b128,cn_p4_b128,4096,1.5834,1.5652,1.5954,faster
+vs t_e04 same B,ct_p4_b128,t_e04_b128,4096,1.7649,1.7609,1.7785,faster
+vs t_e04 same B,cn_p4_b128,t_e04_b128,4096,1.1148,1.1146,1.1250,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b128,cn_p8_b128,4096,1.1292,1.0964,1.1300,overlap
+vs t_e04 same B,ct_p8_b128,t_e04_b128,4096,2.2276,2.1621,2.2358,faster
+vs t_e04 same B,cn_p8_b128,t_e04_b128,4096,1.9727,1.9721,1.9786,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b128,cn_p16_b128,4096,0.8277,0.8220,0.8358,overlap
+vs t_e04 same B,ct_p16_b128,t_e04_b128,4096,2.4453,2.4317,2.4498,faster
+vs t_e04 same B,cn_p16_b128,t_e04_b128,4096,2.9544,2.9093,2.9802,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b128,cn_p32_b128,4096,0.7851,0.7658,0.7857,overlap
+vs t_e04 same B,ct_p32_b128,t_e04_b128,4096,1.7503,1.7443,1.7521,faster
+vs t_e04 same B,cn_p32_b128,t_e04_b128,4096,2.2317,2.2276,2.2777,faster
+P=1 control vs E04,ct_p1_b128,t_e04_b128,4096,0.9702,0.9519,0.9713,overlap
+P=1 control vs E04,cn_p1_b128,n_e04_b128,4096,1.0747,1.0714,1.0779,faster
+coop P=8 vs E05 K=8,ct_p8_b128,t_k8u16_b128,4096,2.5198,2.4574,2.5785,faster
+coop vs matched P=1,cn_p2_b256,cn_p1_b256,4096,1.8726,1.8697,1.8790,faster
+coop vs matched P=1,ct_p2_b256,ct_p1_b256,4096,1.5193,1.5059,1.5419,faster
+coop vs matched P=1,cn_p4_b256,cn_p1_b256,4096,3.5735,3.5346,3.5858,faster
+coop vs matched P=1,ct_p4_b256,ct_p1_b256,4096,2.3553,2.3311,2.4073,faster
+coop vs matched P=1,cn_p8_b256,cn_p1_b256,4096,6.3498,6.3234,6.6193,faster
+coop vs matched P=1,ct_p8_b256,ct_p1_b256,4096,2.9649,2.9014,3.1463,faster
+coop vs matched P=1,cn_p16_b256,cn_p1_b256,4096,8.6674,8.4893,9.2121,faster
+coop vs matched P=1,ct_p16_b256,ct_p1_b256,4096,2.9728,2.9573,3.0848,faster
+coop vs matched P=1,cn_p32_b256,cn_p1_b256,4096,7.1824,6.9202,7.3221,faster
+coop vs matched P=1,ct_p32_b256,ct_p1_b256,4096,2.4878,2.4681,2.5896,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b256,cn_p1_b256,4096,2.6645,2.6547,2.6852,faster
+vs t_e04 same B,ct_p1_b256,t_e04_b256,4096,0.9942,0.9871,1.0083,overlap
+vs t_e04 same B,cn_p1_b256,t_e04_b256,4096,0.3745,0.3705,0.3755,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b256,cn_p2_b256,4096,2.1627,2.1539,2.1865,faster
+vs t_e04 same B,ct_p2_b256,t_e04_b256,4096,1.5184,1.5105,1.5220,faster
+vs t_e04 same B,cn_p2_b256,t_e04_b256,4096,0.7013,0.6961,0.7021,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b256,cn_p4_b256,4096,1.7690,1.7517,1.7888,faster
+vs t_e04 same B,ct_p4_b256,t_e04_b256,4096,2.3504,2.3416,2.3762,faster
+vs t_e04 same B,cn_p4_b256,t_e04_b256,4096,1.3284,1.3237,1.3418,faster
+"tiling (ct vs cn, same P, B)",ct_p8_b256,cn_p8_b256,4096,1.2447,1.2269,1.2665,overlap
+vs t_e04 same B,ct_p8_b256,t_e04_b256,4096,2.9476,2.9254,3.1058,faster
+vs t_e04 same B,cn_p8_b256,t_e04_b256,4096,2.3843,2.3681,2.4523,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b256,cn_p16_b256,4096,0.9210,0.8923,0.9248,overlap
+vs t_e04 same B,ct_p16_b256,t_e04_b256,4096,2.9974,2.9401,3.0451,faster
+vs t_e04 same B,cn_p16_b256,t_e04_b256,4096,3.2546,3.1792,3.4128,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b256,cn_p32_b256,4096,0.9423,0.9301,0.9468,overlap
+vs t_e04 same B,ct_p32_b256,t_e04_b256,4096,2.5084,2.4537,2.5562,faster
+vs t_e04 same B,cn_p32_b256,t_e04_b256,4096,2.6970,2.5916,2.7127,faster
+P=1 control vs E04,ct_p1_b256,t_e04_b256,4096,0.9942,0.9871,1.0083,overlap
+P=1 control vs E04,cn_p1_b256,n_e04_b256,4096,1.0394,1.0387,1.0419,overlap
+coop P=8 vs E05 K=8,ct_p8_b256,t_k8u16_b256,4096,3.0268,2.9981,3.2280,faster
+coop vs matched P=1,cn_p2_b64,cn_p1_b64,8192,1.7845,1.7776,1.7937,faster
+coop vs matched P=1,ct_p2_b64,ct_p1_b64,8192,1.2039,1.1984,1.2088,faster
+coop vs matched P=1,cn_p4_b64,cn_p1_b64,8192,3.3287,3.3284,3.3876,faster
+coop vs matched P=1,ct_p4_b64,ct_p1_b64,8192,1.5833,1.5606,1.5895,faster
+coop vs matched P=1,cn_p8_b64,cn_p1_b64,8192,5.4791,5.4426,5.5570,faster
+coop vs matched P=1,ct_p8_b64,ct_p1_b64,8192,1.5707,1.5623,1.5709,faster
+coop vs matched P=1,cn_p16_b64,cn_p1_b64,8192,3.8375,3.7563,3.9127,faster
+coop vs matched P=1,ct_p16_b64,ct_p1_b64,8192,1.0805,1.0769,1.0860,overlap
+coop vs matched P=1,cn_p32_b64,cn_p1_b64,8192,4.2822,4.1924,4.3102,faster
+coop vs matched P=1,ct_p32_b64,ct_p1_b64,8192,0.7992,0.7979,0.8035,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b64,cn_p1_b64,8192,2.6735,2.6534,2.6785,faster
+vs t_e04 same B,ct_p1_b64,t_e04_b64,8192,0.9905,0.9900,0.9990,overlap
+vs t_e04 same B,cn_p1_b64,t_e04_b64,8192,0.3733,0.3696,0.3737,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b64,cn_p2_b64,8192,1.7974,1.7895,1.8107,faster
+vs t_e04 same B,ct_p2_b64,t_e04_b64,8192,1.1974,1.1863,1.2027,faster
+vs t_e04 same B,cn_p2_b64,t_e04_b64,8192,0.6642,0.6629,0.6662,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b64,cn_p4_b64,8192,1.2568,1.2441,1.2716,faster
+vs t_e04 same B,ct_p4_b64,t_e04_b64,8192,1.5736,1.5459,1.5817,faster
+vs t_e04 same B,cn_p4_b64,t_e04_b64,8192,1.2438,1.2425,1.2521,faster
+"tiling (ct vs cn, same P, B)",ct_p8_b64,cn_p8_b64,8192,0.7617,0.7572,0.7664,slower
+vs t_e04 same B,ct_p8_b64,t_e04_b64,8192,1.5552,1.5475,1.5690,faster
+vs t_e04 same B,cn_p8_b64,t_e04_b64,8192,2.0473,2.0318,2.0539,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b64,cn_p16_b64,8192,0.7528,0.7435,0.7607,slower
+vs t_e04 same B,ct_p16_b64,t_e04_b64,8192,1.0751,1.0667,1.0794,overlap
+vs t_e04 same B,cn_p16_b64,t_e04_b64,8192,1.4339,1.4023,1.4461,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b64,cn_p32_b64,8192,0.4990,0.4959,0.5085,slower
+vs t_e04 same B,ct_p32_b64,t_e04_b64,8192,0.7959,0.7899,0.7984,slower
+vs t_e04 same B,cn_p32_b64,t_e04_b64,8192,1.5931,1.5651,1.6001,faster
+P=1 control vs E04,ct_p1_b64,t_e04_b64,8192,0.9905,0.9900,0.9990,overlap
+P=1 control vs E04,cn_p1_b64,n_e04_b64,8192,1.0720,1.0695,1.0751,faster
+coop P=8 vs E05 K=8,ct_p8_b64,t_k8u16_b64,8192,1.8365,1.8334,1.8373,faster
+coop vs matched P=1,cn_p2_b128,cn_p1_b128,8192,1.7834,1.7825,1.7897,faster
+coop vs matched P=1,ct_p2_b128,ct_p1_b128,8192,1.2260,1.2258,1.2273,faster
+coop vs matched P=1,cn_p4_b128,cn_p1_b128,8192,3.3983,3.3949,3.4355,faster
+coop vs matched P=1,ct_p4_b128,ct_p1_b128,8192,1.5435,1.5324,1.5477,faster
+coop vs matched P=1,cn_p8_b128,cn_p1_b128,8192,5.3269,5.2743,5.4055,faster
+coop vs matched P=1,ct_p8_b128,ct_p1_b128,8192,1.6003,1.5927,1.6320,faster
+coop vs matched P=1,cn_p16_b128,cn_p1_b128,8192,3.6902,3.6380,3.7260,faster
+coop vs matched P=1,ct_p16_b128,ct_p1_b128,8192,1.1341,1.1289,1.1348,overlap
+coop vs matched P=1,cn_p32_b128,cn_p1_b128,8192,4.5605,4.4492,4.6275,faster
+coop vs matched P=1,ct_p32_b128,ct_p1_b128,8192,1.1460,1.1403,1.1515,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b128,cn_p1_b128,8192,3.0380,3.0093,3.0380,faster
+vs t_e04 same B,ct_p1_b128,t_e04_b128,8192,0.9701,0.9686,0.9717,overlap
+vs t_e04 same B,cn_p1_b128,t_e04_b128,8192,0.3193,0.3188,0.3229,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b128,cn_p2_b128,8192,2.0833,2.0694,2.0885,faster
+vs t_e04 same B,ct_p2_b128,t_e04_b128,8192,1.1906,1.1876,1.1911,faster
+vs t_e04 same B,cn_p2_b128,t_e04_b128,8192,0.5715,0.5686,0.5755,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b128,cn_p4_b128,8192,1.3686,1.3584,1.3799,faster
+vs t_e04 same B,ct_p4_b128,t_e04_b128,8192,1.4951,1.4890,1.5014,faster
+vs t_e04 same B,cn_p4_b128,t_e04_b128,8192,1.0962,1.0835,1.0970,faster
+"tiling (ct vs cn, same P, B)",ct_p8_b128,cn_p8_b128,8192,0.9127,0.9087,0.9172,slower
+vs t_e04 same B,ct_p8_b128,t_e04_b128,8192,1.5501,1.5476,1.5831,faster
+vs t_e04 same B,cn_p8_b128,t_e04_b128,8192,1.7030,1.6984,1.7261,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b128,cn_p16_b128,8192,0.9336,0.9252,0.9338,overlap
+vs t_e04 same B,ct_p16_b128,t_e04_b128,8192,1.0985,1.0970,1.1008,overlap
+vs t_e04 same B,cn_p16_b128,t_e04_b128,8192,1.1766,1.1747,1.1898,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b128,cn_p32_b128,8192,0.7670,0.7524,0.7712,slower
+vs t_e04 same B,ct_p32_b128,t_e04_b128,8192,1.1101,1.1080,1.1170,overlap
+vs t_e04 same B,cn_p32_b128,t_e04_b128,8192,1.4563,1.4366,1.4754,faster
+P=1 control vs E04,ct_p1_b128,t_e04_b128,8192,0.9701,0.9686,0.9717,overlap
+P=1 control vs E04,cn_p1_b128,n_e04_b128,8192,1.0719,1.0696,1.0761,faster
+coop P=8 vs E05 K=8,ct_p8_b128,t_k8u16_b128,8192,1.7896,1.7767,1.8101,faster
+coop vs matched P=1,cn_p2_b256,cn_p1_b256,8192,1.9200,1.9182,1.9214,faster
+coop vs matched P=1,ct_p2_b256,ct_p1_b256,8192,1.5428,1.5298,1.5435,faster
+coop vs matched P=1,cn_p4_b256,cn_p1_b256,8192,3.7734,3.7285,3.7876,faster
+coop vs matched P=1,ct_p4_b256,ct_p1_b256,8192,1.9237,1.9013,1.9358,faster
+coop vs matched P=1,cn_p8_b256,cn_p1_b256,8192,5.3661,5.3004,5.4254,faster
+coop vs matched P=1,ct_p8_b256,ct_p1_b256,8192,1.7985,1.7798,1.8049,faster
+coop vs matched P=1,cn_p16_b256,cn_p1_b256,8192,4.1600,4.1282,4.2185,faster
+coop vs matched P=1,ct_p16_b256,ct_p1_b256,8192,1.6930,1.6278,1.6950,faster
+coop vs matched P=1,cn_p32_b256,cn_p1_b256,8192,5.1127,4.9391,5.2205,faster
+coop vs matched P=1,ct_p32_b256,ct_p1_b256,8192,1.7592,1.7547,1.7622,faster
+"tiling (ct vs cn, same P, B)",ct_p1_b256,cn_p1_b256,8192,2.8339,2.8126,2.8448,faster
+vs t_e04 same B,ct_p1_b256,t_e04_b256,8192,0.9989,0.9980,1.0041,overlap
+vs t_e04 same B,cn_p1_b256,t_e04_b256,8192,0.3530,0.3525,0.3548,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b256,cn_p2_b256,8192,2.2802,2.2394,2.2859,faster
+vs t_e04 same B,ct_p2_b256,t_e04_b256,8192,1.5417,1.5267,1.5491,faster
+vs t_e04 same B,cn_p2_b256,t_e04_b256,8192,0.6777,0.6761,0.6817,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b256,cn_p4_b256,8192,1.4447,1.4343,1.4540,faster
+vs t_e04 same B,ct_p4_b256,t_e04_b256,8192,1.9215,1.8975,1.9438,faster
+vs t_e04 same B,cn_p4_b256,t_e04_b256,8192,1.3300,1.3230,1.3369,faster
+"tiling (ct vs cn, same P, B)",ct_p8_b256,cn_p8_b256,8192,0.9445,0.9430,0.9532,overlap
+vs t_e04 same B,ct_p8_b256,t_e04_b256,8192,1.8028,1.7762,1.8059,faster
+vs t_e04 same B,cn_p8_b256,t_e04_b256,8192,1.8914,1.8807,1.9150,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b256,cn_p16_b256,8192,1.1430,1.1091,1.1533,overlap
+vs t_e04 same B,ct_p16_b256,t_e04_b256,8192,1.6911,1.6245,1.7019,faster
+vs t_e04 same B,cn_p16_b256,t_e04_b256,8192,1.4663,1.4648,1.4890,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b256,cn_p32_b256,8192,0.9751,0.9603,0.9992,overlap
+vs t_e04 same B,ct_p32_b256,t_e04_b256,8192,1.7572,1.7511,1.7695,faster
+vs t_e04 same B,cn_p32_b256,t_e04_b256,8192,1.8021,1.7525,1.8426,faster
+P=1 control vs E04,ct_p1_b256,t_e04_b256,8192,0.9989,0.9980,1.0041,overlap
+P=1 control vs E04,cn_p1_b256,n_e04_b256,8192,1.0405,1.0395,1.0443,faster
+coop P=8 vs E05 K=8,ct_p8_b256,t_k8u16_b256,8192,1.8643,1.8425,1.8691,faster
+coop vs matched P=1,cn_p2_b64,cn_p1_b64,16384,1.8853,1.8835,1.8863,faster
+coop vs matched P=1,ct_p2_b64,ct_p1_b64,16384,1.1201,1.1199,1.1255,faster
+coop vs matched P=1,cn_p4_b64,cn_p1_b64,16384,3.0229,3.0156,3.0313,faster
+coop vs matched P=1,ct_p4_b64,ct_p1_b64,16384,1.1174,1.1103,1.1189,faster
+coop vs matched P=1,cn_p8_b64,cn_p1_b64,16384,2.1122,2.1114,2.1162,faster
+coop vs matched P=1,ct_p8_b64,ct_p1_b64,16384,0.8915,0.8907,0.8926,slower
+coop vs matched P=1,cn_p16_b64,cn_p1_b64,16384,2.7919,2.7893,2.7984,faster
+coop vs matched P=1,ct_p16_b64,ct_p1_b64,16384,0.8684,0.8681,0.8724,slower
+coop vs matched P=1,cn_p32_b64,cn_p1_b64,16384,2.9082,2.9062,2.9099,faster
+coop vs matched P=1,ct_p32_b64,ct_p1_b64,16384,0.5851,0.5835,0.5863,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b64,cn_p1_b64,16384,2.3312,2.3252,2.3357,faster
+vs t_e04 same B,ct_p1_b64,t_e04_b64,16384,0.9718,0.9702,0.9745,slower
+vs t_e04 same B,cn_p1_b64,t_e04_b64,16384,0.4179,0.4154,0.4181,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b64,cn_p2_b64,16384,1.3869,1.3861,1.3881,faster
+vs t_e04 same B,ct_p2_b64,t_e04_b64,16384,1.0914,1.0867,1.0937,overlap
+vs t_e04 same B,cn_p2_b64,t_e04_b64,16384,0.7874,0.7835,0.7879,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b64,cn_p4_b64,16384,0.8583,0.8579,0.8638,slower
+vs t_e04 same B,ct_p4_b64,t_e04_b64,16384,1.0874,1.0772,1.0890,faster
+vs t_e04 same B,cn_p4_b64,t_e04_b64,16384,1.2607,1.2557,1.2669,faster
+"tiling (ct vs cn, same P, B)",ct_p8_b64,cn_p8_b64,16384,0.9830,0.9826,0.9844,overlap
+vs t_e04 same B,ct_p8_b64,t_e04_b64,16384,0.8674,0.8641,0.8689,slower
+vs t_e04 same B,cn_p8_b64,t_e04_b64,16384,0.8827,0.8790,0.8828,slower
+"tiling (ct vs cn, same P, B)",ct_p16_b64,cn_p16_b64,16384,0.7251,0.7249,0.7269,slower
+vs t_e04 same B,ct_p16_b64,t_e04_b64,16384,0.8463,0.8423,0.8478,slower
+vs t_e04 same B,cn_p16_b64,t_e04_b64,16384,1.1671,1.1586,1.1695,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b64,cn_p32_b64,16384,0.4691,0.4677,0.4697,slower
+vs t_e04 same B,ct_p32_b64,t_e04_b64,16384,0.5686,0.5677,0.5697,slower
+vs t_e04 same B,cn_p32_b64,t_e04_b64,16384,1.2146,1.2087,1.2158,faster
+P=1 control vs E04,ct_p1_b64,t_e04_b64,16384,0.9718,0.9702,0.9745,slower
+P=1 control vs E04,cn_p1_b64,n_e04_b64,16384,1.0370,1.0341,1.0387,faster
+coop P=8 vs E05 K=8,ct_p8_b64,t_k8u16_b64,16384,0.9735,0.9693,0.9743,overlap
+coop vs matched P=1,cn_p2_b128,cn_p1_b128,16384,1.9065,1.9046,1.9066,faster
+coop vs matched P=1,ct_p2_b128,ct_p1_b128,16384,1.0112,1.0075,1.0120,overlap
+coop vs matched P=1,cn_p4_b128,cn_p1_b128,16384,2.9869,2.9800,3.0126,faster
+coop vs matched P=1,ct_p4_b128,ct_p1_b128,16384,1.0698,1.0686,1.0726,faster
+coop vs matched P=1,cn_p8_b128,cn_p1_b128,16384,2.1851,2.1810,2.1853,faster
+coop vs matched P=1,ct_p8_b128,ct_p1_b128,16384,0.9434,0.9406,0.9436,overlap
+coop vs matched P=1,cn_p16_b128,cn_p1_b128,16384,2.8557,2.8502,2.8590,faster
+coop vs matched P=1,ct_p16_b128,ct_p1_b128,16384,0.9790,0.9783,0.9792,overlap
+coop vs matched P=1,cn_p32_b128,cn_p1_b128,16384,3.0847,3.0653,3.0871,faster
+coop vs matched P=1,ct_p32_b128,ct_p1_b128,16384,0.8029,0.8004,0.8033,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b128,cn_p1_b128,16384,2.6691,2.6617,2.6742,faster
+vs t_e04 same B,ct_p1_b128,t_e04_b128,16384,0.9919,0.9916,0.9938,overlap
+vs t_e04 same B,cn_p1_b128,t_e04_b128,16384,0.3716,0.3708,0.3734,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b128,cn_p2_b128,16384,1.4131,1.4118,1.4183,faster
+vs t_e04 same B,ct_p2_b128,t_e04_b128,16384,1.0038,0.9991,1.0050,overlap
+vs t_e04 same B,cn_p2_b128,t_e04_b128,16384,0.7078,0.7070,0.7118,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b128,cn_p4_b128,16384,0.9560,0.9486,0.9581,overlap
+vs t_e04 same B,ct_p4_b128,t_e04_b128,16384,1.0611,1.0597,1.0660,overlap
+vs t_e04 same B,cn_p4_b128,t_e04_b128,16384,1.1126,1.1100,1.1172,faster
+"tiling (ct vs cn, same P, B)",ct_p8_b128,cn_p8_b128,16384,1.1523,1.1457,1.1569,faster
+vs t_e04 same B,ct_p8_b128,t_e04_b128,16384,0.9357,0.9347,0.9358,slower
+vs t_e04 same B,cn_p8_b128,t_e04_b128,16384,0.8121,0.8088,0.8159,slower
+"tiling (ct vs cn, same P, B)",ct_p16_b128,cn_p16_b128,16384,0.9144,0.9143,0.9159,slower
+vs t_e04 same B,ct_p16_b128,t_e04_b128,16384,0.9711,0.9703,0.9730,overlap
+vs t_e04 same B,cn_p16_b128,t_e04_b128,16384,1.0612,1.0602,1.0642,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b128,cn_p32_b128,16384,0.6951,0.6947,0.6959,slower
+vs t_e04 same B,ct_p32_b128,t_e04_b128,16384,0.7964,0.7955,0.7966,slower
+vs t_e04 same B,cn_p32_b128,t_e04_b128,16384,1.1448,1.1445,1.1463,faster
+P=1 control vs E04,ct_p1_b128,t_e04_b128,16384,0.9919,0.9916,0.9938,overlap
+P=1 control vs E04,cn_p1_b128,n_e04_b128,16384,1.0376,1.0376,1.0379,overlap
+coop P=8 vs E05 K=8,ct_p8_b128,t_k8u16_b128,16384,0.9977,0.9971,0.9993,overlap
+coop vs matched P=1,cn_p2_b256,cn_p1_b256,16384,1.9168,1.9159,1.9174,faster
+coop vs matched P=1,ct_p2_b256,ct_p1_b256,16384,1.0142,1.0126,1.0154,overlap
+coop vs matched P=1,cn_p4_b256,cn_p1_b256,16384,2.7477,2.7449,2.7552,faster
+coop vs matched P=1,ct_p4_b256,ct_p1_b256,16384,0.9691,0.9652,0.9708,overlap
+coop vs matched P=1,cn_p8_b256,cn_p1_b256,16384,2.1139,2.1138,2.1192,faster
+coop vs matched P=1,ct_p8_b256,ct_p1_b256,16384,1.0047,1.0031,1.0143,overlap
+coop vs matched P=1,cn_p16_b256,cn_p1_b256,16384,2.7562,2.7503,2.7656,faster
+coop vs matched P=1,ct_p16_b256,ct_p1_b256,16384,1.0427,1.0422,1.0513,overlap
+coop vs matched P=1,cn_p32_b256,cn_p1_b256,16384,3.1145,3.1018,3.1214,faster
+coop vs matched P=1,ct_p32_b256,ct_p1_b256,16384,0.9292,0.9285,0.9364,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b256,cn_p1_b256,16384,2.8403,2.8351,2.8414,faster
+vs t_e04 same B,ct_p1_b256,t_e04_b256,16384,0.9976,0.9930,1.0030,overlap
+vs t_e04 same B,cn_p1_b256,t_e04_b256,16384,0.3511,0.3503,0.3531,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b256,cn_p2_b256,16384,1.5018,1.5018,1.5024,faster
+vs t_e04 same B,ct_p2_b256,t_e04_b256,16384,1.0102,1.0083,1.0173,overlap
+vs t_e04 same B,cn_p2_b256,t_e04_b256,16384,0.6727,0.6714,0.6771,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b256,cn_p4_b256,16384,0.9989,0.9981,1.0028,overlap
+vs t_e04 same B,ct_p4_b256,t_e04_b256,16384,0.9640,0.9628,0.9720,overlap
+vs t_e04 same B,cn_p4_b256,t_e04_b256,16384,0.9650,0.9647,0.9693,overlap
+"tiling (ct vs cn, same P, B)",ct_p8_b256,cn_p8_b256,16384,1.3504,1.3479,1.3570,faster
+vs t_e04 same B,ct_p8_b256,t_e04_b256,16384,1.0061,1.0022,1.0073,overlap
+vs t_e04 same B,cn_p8_b256,t_e04_b256,16384,0.7423,0.7422,0.7464,slower
+"tiling (ct vs cn, same P, B)",ct_p16_b256,cn_p16_b256,16384,1.0767,1.0708,1.0813,overlap
+vs t_e04 same B,ct_p16_b256,t_e04_b256,16384,1.0439,1.0397,1.0458,overlap
+vs t_e04 same B,cn_p16_b256,t_e04_b256,16384,0.9656,0.9654,0.9766,overlap
+"tiling (ct vs cn, same P, B)",ct_p32_b256,cn_p32_b256,16384,0.8502,0.8478,0.8505,slower
+vs t_e04 same B,ct_p32_b256,t_e04_b256,16384,0.9299,0.9270,0.9313,slower
+vs t_e04 same B,cn_p32_b256,t_e04_b256,16384,1.0935,1.0933,1.0953,faster
+P=1 control vs E04,ct_p1_b256,t_e04_b256,16384,0.9976,0.9930,1.0030,overlap
+P=1 control vs E04,cn_p1_b256,n_e04_b256,16384,1.0402,1.0398,1.0415,faster
+coop P=8 vs E05 K=8,ct_p8_b256,t_k8u16_b256,16384,1.0364,1.0355,1.0390,overlap
+coop vs matched P=1,cn_p2_b64,cn_p1_b64,32768,1.4794,1.4785,1.4837,faster
+coop vs matched P=1,ct_p2_b64,ct_p1_b64,32768,1.0461,1.0460,1.0471,faster
+coop vs matched P=1,cn_p4_b64,cn_p1_b64,32768,1.0663,1.0651,1.0679,faster
+coop vs matched P=1,ct_p4_b64,ct_p1_b64,32768,0.9311,0.9300,0.9317,slower
+coop vs matched P=1,cn_p8_b64,cn_p1_b64,32768,1.4312,1.4296,1.4356,faster
+coop vs matched P=1,ct_p8_b64,ct_p1_b64,32768,0.9404,0.9400,0.9406,slower
+coop vs matched P=1,cn_p16_b64,cn_p1_b64,32768,1.5084,1.5084,1.5138,faster
+coop vs matched P=1,ct_p16_b64,ct_p1_b64,32768,0.7616,0.7615,0.7642,slower
+coop vs matched P=1,cn_p32_b64,cn_p1_b64,32768,1.4235,1.4210,1.4322,faster
+coop vs matched P=1,ct_p32_b64,ct_p1_b64,32768,0.5307,0.5302,0.5319,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b64,cn_p1_b64,32768,1.3846,1.3840,1.3895,faster
+vs t_e04 same B,ct_p1_b64,t_e04_b64,32768,0.9879,0.9874,0.9909,overlap
+vs t_e04 same B,cn_p1_b64,t_e04_b64,32768,0.7138,0.7106,0.7156,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b64,cn_p2_b64,32768,0.9796,0.9792,0.9800,slower
+vs t_e04 same B,ct_p2_b64,t_e04_b64,32768,1.0334,1.0328,1.0375,faster
+vs t_e04 same B,cn_p2_b64,t_e04_b64,32768,1.0553,1.0543,1.0587,faster
+"tiling (ct vs cn, same P, B)",ct_p4_b64,cn_p4_b64,32768,1.2099,1.2085,1.2115,faster
+vs t_e04 same B,ct_p4_b64,t_e04_b64,32768,0.9193,0.9188,0.9232,slower
+vs t_e04 same B,cn_p4_b64,t_e04_b64,32768,0.7603,0.7588,0.7631,slower
+"tiling (ct vs cn, same P, B)",ct_p8_b64,cn_p8_b64,32768,0.9100,0.9099,0.9104,slower
+vs t_e04 same B,ct_p8_b64,t_e04_b64,32768,0.9287,0.9286,0.9318,slower
+vs t_e04 same B,cn_p8_b64,t_e04_b64,32768,1.0204,1.0201,1.0242,faster
+"tiling (ct vs cn, same P, B)",ct_p16_b64,cn_p16_b64,32768,0.6990,0.6988,0.7015,slower
+vs t_e04 same B,ct_p16_b64,t_e04_b64,32768,0.7546,0.7524,0.7546,slower
+vs t_e04 same B,cn_p16_b64,t_e04_b64,32768,1.0767,1.0757,1.0794,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b64,cn_p32_b64,32768,0.5160,0.5158,0.5169,slower
+vs t_e04 same B,ct_p32_b64,t_e04_b64,32768,0.5252,0.5243,0.5254,slower
+vs t_e04 same B,cn_p32_b64,t_e04_b64,32768,1.0177,1.0143,1.0187,faster
+P=1 control vs E04,ct_p1_b64,t_e04_b64,32768,0.9879,0.9874,0.9909,overlap
+P=1 control vs E04,cn_p1_b64,n_e04_b64,32768,1.0353,1.0340,1.0355,faster
+coop P=8 vs E05 K=8,ct_p8_b64,t_k8u16_b64,32768,0.9775,0.9760,0.9799,overlap
+coop vs matched P=1,cn_p2_b128,cn_p1_b128,32768,1.4657,1.4650,1.4727,faster
+coop vs matched P=1,ct_p2_b128,ct_p1_b128,32768,1.0471,1.0462,1.0496,faster
+coop vs matched P=1,cn_p4_b128,cn_p1_b128,32768,1.0812,1.0802,1.0818,faster
+coop vs matched P=1,ct_p4_b128,ct_p1_b128,32768,1.0142,1.0141,1.0192,overlap
+coop vs matched P=1,cn_p8_b128,cn_p1_b128,32768,1.4536,1.4525,1.4577,faster
+coop vs matched P=1,ct_p8_b128,ct_p1_b128,32768,1.0241,1.0234,1.0311,faster
+coop vs matched P=1,cn_p16_b128,cn_p1_b128,32768,1.5108,1.5061,1.5196,faster
+coop vs matched P=1,ct_p16_b128,ct_p1_b128,32768,0.8908,0.8889,0.9016,slower
+coop vs matched P=1,cn_p32_b128,cn_p1_b128,32768,1.4348,1.4339,1.4388,faster
+coop vs matched P=1,ct_p32_b128,ct_p1_b128,32768,0.7007,0.7002,0.7056,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b128,cn_p1_b128,32768,1.4772,1.4752,1.4782,faster
+vs t_e04 same B,ct_p1_b128,t_e04_b128,32768,0.9936,0.9919,0.9967,overlap
+vs t_e04 same B,cn_p1_b128,t_e04_b128,32768,0.6724,0.6722,0.6747,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b128,cn_p2_b128,32768,1.0550,1.0513,1.0560,faster
+vs t_e04 same B,ct_p2_b128,t_e04_b128,32768,1.0411,1.0404,1.0427,faster
+vs t_e04 same B,cn_p2_b128,t_e04_b128,32768,0.9884,0.9852,0.9902,overlap
+"tiling (ct vs cn, same P, B)",ct_p4_b128,cn_p4_b128,32768,1.3868,1.3857,1.3905,faster
+vs t_e04 same B,ct_p4_b128,t_e04_b128,32768,1.0107,1.0077,1.0109,overlap
+vs t_e04 same B,cn_p4_b128,t_e04_b128,32768,0.7272,0.7270,0.7288,slower
+"tiling (ct vs cn, same P, B)",ct_p8_b128,cn_p8_b128,32768,1.0422,1.0400,1.0435,faster
+vs t_e04 same B,ct_p8_b128,t_e04_b128,32768,1.0200,1.0175,1.0228,overlap
+vs t_e04 same B,cn_p8_b128,t_e04_b128,32768,0.9802,0.9764,0.9808,slower
+"tiling (ct vs cn, same P, B)",ct_p16_b128,cn_p16_b128,32768,0.8718,0.8716,0.8753,slower
+vs t_e04 same B,ct_p16_b128,t_e04_b128,32768,0.8859,0.8851,0.8943,slower
+vs t_e04 same B,cn_p16_b128,t_e04_b128,32768,1.0162,1.0156,1.0218,faster
+"tiling (ct vs cn, same P, B)",ct_p32_b128,cn_p32_b128,32768,0.7219,0.7213,0.7235,slower
+vs t_e04 same B,ct_p32_b128,t_e04_b128,32768,0.6984,0.6957,0.6999,slower
+vs t_e04 same B,cn_p32_b128,t_e04_b128,32768,0.9674,0.9645,0.9674,slower
+P=1 control vs E04,ct_p1_b128,t_e04_b128,32768,0.9936,0.9919,0.9967,overlap
+P=1 control vs E04,cn_p1_b128,n_e04_b128,32768,1.0358,1.0326,1.0371,faster
+coop P=8 vs E05 K=8,ct_p8_b128,t_k8u16_b128,32768,1.0569,1.0544,1.0618,faster
+coop vs matched P=1,cn_p2_b256,cn_p1_b256,32768,1.3422,1.3417,1.3457,faster
+coop vs matched P=1,ct_p2_b256,ct_p1_b256,32768,0.9125,0.9121,0.9132,slower
+coop vs matched P=1,cn_p4_b256,cn_p1_b256,32768,1.0696,1.0695,1.0698,faster
+coop vs matched P=1,ct_p4_b256,ct_p1_b256,32768,0.9870,0.9869,0.9884,overlap
+coop vs matched P=1,cn_p8_b256,cn_p1_b256,32768,1.4661,1.4654,1.4717,faster
+coop vs matched P=1,ct_p8_b256,ct_p1_b256,32768,0.9923,0.9909,0.9946,overlap
+coop vs matched P=1,cn_p16_b256,cn_p1_b256,32768,1.5154,1.5147,1.5286,faster
+coop vs matched P=1,ct_p16_b256,ct_p1_b256,32768,0.9403,0.9373,0.9435,slower
+coop vs matched P=1,cn_p32_b256,cn_p1_b256,32768,1.4766,1.4731,1.4818,faster
+coop vs matched P=1,ct_p32_b256,ct_p1_b256,32768,0.8021,0.8012,0.8065,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b256,cn_p1_b256,32768,1.5840,1.5828,1.5875,faster
+vs t_e04 same B,ct_p1_b256,t_e04_b256,32768,0.9975,0.9954,0.9977,overlap
+vs t_e04 same B,cn_p1_b256,t_e04_b256,32768,0.6284,0.6284,0.6303,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b256,cn_p2_b256,32768,1.0765,1.0764,1.0773,faster
+vs t_e04 same B,ct_p2_b256,t_e04_b256,32768,0.9102,0.9080,0.9111,slower
+vs t_e04 same B,cn_p2_b256,t_e04_b256,32768,0.8456,0.8434,0.8457,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b256,cn_p4_b256,32768,1.4639,1.4605,1.4647,faster
+vs t_e04 same B,ct_p4_b256,t_e04_b256,32768,0.9845,0.9838,0.9847,overlap
+vs t_e04 same B,cn_p4_b256,t_e04_b256,32768,0.6722,0.6721,0.6742,slower
+"tiling (ct vs cn, same P, B)",ct_p8_b256,cn_p8_b256,32768,1.0721,1.0704,1.0729,faster
+vs t_e04 same B,ct_p8_b256,t_e04_b256,32768,0.9887,0.9878,0.9922,overlap
+vs t_e04 same B,cn_p8_b256,t_e04_b256,32768,0.9237,0.9213,0.9248,slower
+"tiling (ct vs cn, same P, B)",ct_p16_b256,cn_p16_b256,32768,0.9799,0.9790,0.9833,slower
+vs t_e04 same B,ct_p16_b256,t_e04_b256,32768,0.9360,0.9351,0.9412,slower
+vs t_e04 same B,cn_p16_b256,t_e04_b256,32768,0.9552,0.9519,0.9605,overlap
+"tiling (ct vs cn, same P, B)",ct_p32_b256,cn_p32_b256,32768,0.8609,0.8605,0.8641,slower
+vs t_e04 same B,ct_p32_b256,t_e04_b256,32768,0.7994,0.7984,0.8045,slower
+vs t_e04 same B,cn_p32_b256,t_e04_b256,32768,0.9285,0.9279,0.9311,slower
+P=1 control vs E04,ct_p1_b256,t_e04_b256,32768,0.9975,0.9954,0.9977,overlap
+P=1 control vs E04,cn_p1_b256,n_e04_b256,32768,1.0386,1.0351,1.0391,faster
+coop P=8 vs E05 K=8,ct_p8_b256,t_k8u16_b256,32768,1.0062,1.0045,1.0079,overlap
+coop vs matched P=1,cn_p2_b64,cn_p1_b64,65536,0.7054,0.7054,0.7059,slower
+coop vs matched P=1,ct_p2_b64,ct_p1_b64,65536,0.9221,0.9202,0.9243,slower
+coop vs matched P=1,cn_p4_b64,cn_p1_b64,65536,0.9728,0.9711,0.9734,slower
+coop vs matched P=1,ct_p4_b64,ct_p1_b64,65536,0.9258,0.9251,0.9277,slower
+coop vs matched P=1,cn_p8_b64,cn_p1_b64,65536,1.0315,1.0314,1.0362,faster
+coop vs matched P=1,ct_p8_b64,ct_p1_b64,65536,0.8095,0.8078,0.8117,slower
+coop vs matched P=1,cn_p16_b64,cn_p1_b64,65536,0.9869,0.9856,0.9914,overlap
+coop vs matched P=1,ct_p16_b64,ct_p1_b64,65536,0.6359,0.6358,0.6426,slower
+coop vs matched P=1,cn_p32_b64,cn_p1_b64,65536,0.9509,0.9504,0.9548,slower
+coop vs matched P=1,ct_p32_b64,ct_p1_b64,65536,0.4597,0.4596,0.4618,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b64,cn_p1_b64,65536,1.0975,1.0970,1.0978,faster
+vs t_e04 same B,ct_p1_b64,t_e04_b64,65536,1.0092,1.0054,1.0098,overlap
+vs t_e04 same B,cn_p1_b64,t_e04_b64,65536,0.9193,0.9165,0.9201,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b64,cn_p2_b64,65536,1.4347,1.4320,1.4365,faster
+vs t_e04 same B,ct_p2_b64,t_e04_b64,65536,0.9294,0.9286,0.9311,slower
+vs t_e04 same B,cn_p2_b64,t_e04_b64,65536,0.6485,0.6470,0.6490,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b64,cn_p4_b64,65536,1.0440,1.0438,1.0480,faster
+vs t_e04 same B,ct_p4_b64,t_e04_b64,65536,0.9337,0.9328,0.9349,slower
+vs t_e04 same B,cn_p4_b64,t_e04_b64,65536,0.8944,0.8900,0.8956,slower
+"tiling (ct vs cn, same P, B)",ct_p8_b64,cn_p8_b64,65536,0.8596,0.8593,0.8614,slower
+vs t_e04 same B,ct_p8_b64,t_e04_b64,65536,0.8161,0.8157,0.8169,slower
+vs t_e04 same B,cn_p8_b64,t_e04_b64,65536,0.9489,0.9483,0.9497,slower
+"tiling (ct vs cn, same P, B)",ct_p16_b64,cn_p16_b64,65536,0.7081,0.7072,0.7111,slower
+vs t_e04 same B,ct_p16_b64,t_e04_b64,65536,0.6421,0.6416,0.6461,slower
+vs t_e04 same B,cn_p16_b64,t_e04_b64,65536,0.9073,0.9068,0.9086,slower
+"tiling (ct vs cn, same P, B)",ct_p32_b64,cn_p32_b64,65536,0.5306,0.5305,0.5310,slower
+vs t_e04 same B,ct_p32_b64,t_e04_b64,65536,0.4641,0.4639,0.4643,slower
+vs t_e04 same B,cn_p32_b64,t_e04_b64,65536,0.8749,0.8737,0.8751,slower
+P=1 control vs E04,ct_p1_b64,t_e04_b64,65536,1.0092,1.0054,1.0098,overlap
+P=1 control vs E04,cn_p1_b64,n_e04_b64,65536,1.0405,1.0403,1.0411,faster
+coop P=8 vs E05 K=8,ct_p8_b64,t_k8u16_b64,65536,0.8571,0.8554,0.8593,slower
+coop vs matched P=1,cn_p2_b128,cn_p1_b128,65536,0.7230,0.7226,0.7233,slower
+coop vs matched P=1,ct_p2_b128,ct_p1_b128,65536,0.9369,0.9368,0.9370,slower
+coop vs matched P=1,cn_p4_b128,cn_p1_b128,65536,0.9972,0.9961,0.9992,overlap
+coop vs matched P=1,ct_p4_b128,ct_p1_b128,65536,0.9747,0.9740,0.9756,slower
+coop vs matched P=1,cn_p8_b128,cn_p1_b128,65536,1.0593,1.0573,1.0626,faster
+coop vs matched P=1,ct_p8_b128,ct_p1_b128,65536,0.8915,0.8910,0.8961,slower
+coop vs matched P=1,cn_p16_b128,cn_p1_b128,65536,1.0092,1.0079,1.0157,overlap
+coop vs matched P=1,ct_p16_b128,ct_p1_b128,65536,0.7598,0.7583,0.7627,slower
+coop vs matched P=1,cn_p32_b128,cn_p1_b128,65536,0.9728,0.9726,0.9786,slower
+coop vs matched P=1,ct_p32_b128,ct_p1_b128,65536,0.5850,0.5842,0.5851,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b128,cn_p1_b128,65536,1.1546,1.1528,1.1572,faster
+vs t_e04 same B,ct_p1_b128,t_e04_b128,65536,1.0083,1.0063,1.0090,overlap
+vs t_e04 same B,cn_p1_b128,t_e04_b128,65536,0.8739,0.8696,0.8746,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b128,cn_p2_b128,65536,1.4960,1.4948,1.4990,faster
+vs t_e04 same B,ct_p2_b128,t_e04_b128,65536,0.9447,0.9428,0.9453,slower
+vs t_e04 same B,cn_p2_b128,t_e04_b128,65536,0.6319,0.6290,0.6320,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b128,cn_p4_b128,65536,1.1281,1.1277,1.1298,faster
+vs t_e04 same B,ct_p4_b128,t_e04_b128,65536,0.9828,0.9817,0.9828,overlap
+vs t_e04 same B,cn_p4_b128,t_e04_b128,65536,0.8712,0.8690,0.8715,slower
+"tiling (ct vs cn, same P, B)",ct_p8_b128,cn_p8_b128,65536,0.9721,0.9712,0.9758,slower
+vs t_e04 same B,ct_p8_b128,t_e04_b128,65536,0.8991,0.8989,0.9017,slower
+vs t_e04 same B,cn_p8_b128,t_e04_b128,65536,0.9247,0.9241,0.9258,slower
+"tiling (ct vs cn, same P, B)",ct_p16_b128,cn_p16_b128,65536,0.8686,0.8679,0.8690,slower
+vs t_e04 same B,ct_p16_b128,t_e04_b128,65536,0.7660,0.7651,0.7675,slower
+vs t_e04 same B,cn_p16_b128,t_e04_b128,65536,0.8826,0.8808,0.8833,slower
+"tiling (ct vs cn, same P, B)",ct_p32_b128,cn_p32_b128,65536,0.6933,0.6918,0.6935,slower
+vs t_e04 same B,ct_p32_b128,t_e04_b128,65536,0.5894,0.5888,0.5898,slower
+vs t_e04 same B,cn_p32_b128,t_e04_b128,65536,0.8508,0.8500,0.8510,slower
+P=1 control vs E04,ct_p1_b128,t_e04_b128,65536,1.0083,1.0063,1.0090,overlap
+P=1 control vs E04,cn_p1_b128,n_e04_b128,65536,1.0451,1.0431,1.0457,faster
+coop P=8 vs E05 K=8,ct_p8_b128,t_k8u16_b128,65536,0.9207,0.9196,0.9244,slower
+coop vs matched P=1,cn_p2_b256,cn_p1_b256,65536,0.7799,0.7775,0.7812,slower
+coop vs matched P=1,ct_p2_b256,ct_p1_b256,65536,1.0541,1.0541,1.0572,faster
+coop vs matched P=1,cn_p4_b256,cn_p1_b256,65536,1.0771,1.0763,1.0819,faster
+coop vs matched P=1,ct_p4_b256,ct_p1_b256,65536,1.0773,1.0760,1.0774,faster
+coop vs matched P=1,cn_p8_b256,cn_p1_b256,65536,1.1448,1.1447,1.1485,faster
+coop vs matched P=1,ct_p8_b256,ct_p1_b256,65536,1.0477,1.0476,1.0481,faster
+coop vs matched P=1,cn_p16_b256,cn_p1_b256,65536,1.1340,1.1317,1.1426,faster
+coop vs matched P=1,ct_p16_b256,ct_p1_b256,65536,0.9438,0.9420,0.9507,slower
+coop vs matched P=1,cn_p32_b256,cn_p1_b256,65536,1.0762,1.0727,1.0806,faster
+coop vs matched P=1,ct_p32_b256,ct_p1_b256,65536,0.7934,0.7912,0.7944,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b256,cn_p1_b256,65536,1.1386,1.1365,1.1396,faster
+vs t_e04 same B,ct_p1_b256,t_e04_b256,65536,1.0054,1.0043,1.0067,overlap
+vs t_e04 same B,cn_p1_b256,t_e04_b256,65536,0.8842,0.8812,0.8846,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b256,cn_p2_b256,65536,1.5390,1.5381,1.5451,faster
+vs t_e04 same B,ct_p2_b256,t_e04_b256,65536,1.0612,1.0586,1.0629,faster
+vs t_e04 same B,cn_p2_b256,t_e04_b256,65536,0.6896,0.6852,0.6911,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b256,cn_p4_b256,65536,1.1374,1.1347,1.1377,faster
+vs t_e04 same B,ct_p4_b256,t_e04_b256,65536,1.0832,1.0818,1.0832,faster
+vs t_e04 same B,cn_p4_b256,t_e04_b256,65536,0.9523,0.9521,0.9534,slower
+"tiling (ct vs cn, same P, B)",ct_p8_b256,cn_p8_b256,65536,1.0406,1.0395,1.0421,faster
+vs t_e04 same B,ct_p8_b256,t_e04_b256,65536,1.0538,1.0521,1.0548,faster
+vs t_e04 same B,cn_p8_b256,t_e04_b256,65536,1.0122,1.0120,1.0127,overlap
+"tiling (ct vs cn, same P, B)",ct_p16_b256,cn_p16_b256,65536,0.9477,0.9460,0.9483,slower
+vs t_e04 same B,ct_p16_b256,t_e04_b256,65536,0.9489,0.9484,0.9547,slower
+vs t_e04 same B,cn_p16_b256,t_e04_b256,65536,1.0031,1.0007,1.0068,overlap
+"tiling (ct vs cn, same P, B)",ct_p32_b256,cn_p32_b256,65536,0.8380,0.8378,0.8398,slower
+vs t_e04 same B,ct_p32_b256,t_e04_b256,65536,0.7977,0.7965,0.7978,slower
+vs t_e04 same B,cn_p32_b256,t_e04_b256,65536,0.9520,0.9485,0.9523,slower
+P=1 control vs E04,ct_p1_b256,t_e04_b256,65536,1.0054,1.0043,1.0067,overlap
+P=1 control vs E04,cn_p1_b256,n_e04_b256,65536,1.0506,1.0497,1.0513,faster
+coop P=8 vs E05 K=8,ct_p8_b256,t_k8u16_b256,65536,1.0514,1.0510,1.0522,faster
+coop vs matched P=1,cn_p2_b64,cn_p1_b64,100000,1.0545,1.0535,1.0556,faster
+coop vs matched P=1,ct_p2_b64,ct_p1_b64,100000,0.9268,0.9265,0.9273,slower
+coop vs matched P=1,cn_p4_b64,cn_p1_b64,100000,1.0865,1.0837,1.0867,faster
+coop vs matched P=1,ct_p4_b64,ct_p1_b64,100000,0.8547,0.8539,0.8605,slower
+coop vs matched P=1,cn_p8_b64,cn_p1_b64,100000,1.0619,1.0582,1.0632,faster
+coop vs matched P=1,ct_p8_b64,ct_p1_b64,100000,0.7458,0.7453,0.7475,slower
+coop vs matched P=1,cn_p16_b64,cn_p1_b64,100000,1.0044,1.0033,1.0047,overlap
+coop vs matched P=1,ct_p16_b64,ct_p1_b64,100000,0.5922,0.5922,0.5924,slower
+coop vs matched P=1,cn_p32_b64,cn_p1_b64,100000,0.9635,0.9616,0.9636,slower
+coop vs matched P=1,ct_p32_b64,ct_p1_b64,100000,0.4362,0.4361,0.4370,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b64,cn_p1_b64,100000,1.2098,1.2084,1.2113,faster
+vs t_e04 same B,ct_p1_b64,t_e04_b64,100000,0.9900,0.9894,0.9906,slower
+vs t_e04 same B,cn_p1_b64,t_e04_b64,100000,0.8183,0.8178,0.8188,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b64,cn_p2_b64,100000,1.0632,1.0621,1.0649,faster
+vs t_e04 same B,ct_p2_b64,t_e04_b64,100000,0.9178,0.9170,0.9180,slower
+vs t_e04 same B,cn_p2_b64,t_e04_b64,100000,0.8632,0.8621,0.8634,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b64,cn_p4_b64,100000,0.9534,0.9528,0.9568,slower
+vs t_e04 same B,ct_p4_b64,t_e04_b64,100000,0.8466,0.8454,0.8513,slower
+vs t_e04 same B,cn_p4_b64,t_e04_b64,100000,0.8885,0.8868,0.8897,slower
+"tiling (ct vs cn, same P, B)",ct_p8_b64,cn_p8_b64,100000,0.8497,0.8491,0.8535,slower
+vs t_e04 same B,ct_p8_b64,t_e04_b64,100000,0.7383,0.7383,0.7395,slower
+vs t_e04 same B,cn_p8_b64,t_e04_b64,100000,0.8689,0.8664,0.8695,slower
+"tiling (ct vs cn, same P, B)",ct_p16_b64,cn_p16_b64,100000,0.7134,0.7133,0.7142,slower
+vs t_e04 same B,ct_p16_b64,t_e04_b64,100000,0.5865,0.5859,0.5866,slower
+vs t_e04 same B,cn_p16_b64,t_e04_b64,100000,0.8214,0.8213,0.8222,slower
+"tiling (ct vs cn, same P, B)",ct_p32_b64,cn_p32_b64,100000,0.5482,0.5477,0.5491,slower
+vs t_e04 same B,ct_p32_b64,t_e04_b64,100000,0.4320,0.4318,0.4323,slower
+vs t_e04 same B,cn_p32_b64,t_e04_b64,100000,0.7879,0.7873,0.7885,slower
+P=1 control vs E04,ct_p1_b64,t_e04_b64,100000,0.9900,0.9894,0.9906,slower
+P=1 control vs E04,cn_p1_b64,n_e04_b64,100000,1.0404,1.0396,1.0412,faster
+coop P=8 vs E05 K=8,ct_p8_b64,t_k8u16_b64,100000,0.7646,0.7641,0.7666,slower
+coop vs matched P=1,cn_p2_b128,cn_p1_b128,100000,1.0536,1.0532,1.0542,faster
+coop vs matched P=1,ct_p2_b128,ct_p1_b128,100000,0.9405,0.9396,0.9416,slower
+coop vs matched P=1,cn_p4_b128,cn_p1_b128,100000,1.0840,1.0830,1.0841,faster
+coop vs matched P=1,ct_p4_b128,ct_p1_b128,100000,0.8955,0.8935,0.9023,slower
+coop vs matched P=1,cn_p8_b128,cn_p1_b128,100000,1.0631,1.0605,1.0639,faster
+coop vs matched P=1,ct_p8_b128,ct_p1_b128,100000,0.8249,0.8240,0.8259,slower
+coop vs matched P=1,cn_p16_b128,cn_p1_b128,100000,0.9975,0.9945,0.9988,overlap
+coop vs matched P=1,ct_p16_b128,ct_p1_b128,100000,0.7151,0.7147,0.7158,slower
+coop vs matched P=1,cn_p32_b128,cn_p1_b128,100000,0.9648,0.9634,0.9653,slower
+coop vs matched P=1,ct_p32_b128,ct_p1_b128,100000,0.5551,0.5546,0.5553,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b128,cn_p1_b128,100000,1.2441,1.2421,1.2451,faster
+vs t_e04 same B,ct_p1_b128,t_e04_b128,100000,0.9941,0.9933,0.9949,overlap
+vs t_e04 same B,cn_p1_b128,t_e04_b128,100000,0.7990,0.7990,0.7997,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b128,cn_p2_b128,100000,1.1101,1.1098,1.1110,faster
+vs t_e04 same B,ct_p2_b128,t_e04_b128,100000,0.9350,0.9348,0.9353,slower
+vs t_e04 same B,cn_p2_b128,t_e04_b128,100000,0.8423,0.8416,0.8426,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b128,cn_p4_b128,100000,1.0278,1.0272,1.0339,faster
+vs t_e04 same B,ct_p4_b128,t_e04_b128,100000,0.8902,0.8889,0.8963,slower
+vs t_e04 same B,cn_p4_b128,t_e04_b128,100000,0.8661,0.8653,0.8669,slower
+"tiling (ct vs cn, same P, B)",ct_p8_b128,cn_p8_b128,100000,0.9651,0.9646,0.9673,slower
+vs t_e04 same B,ct_p8_b128,t_e04_b128,100000,0.8200,0.8198,0.8204,slower
+vs t_e04 same B,cn_p8_b128,t_e04_b128,100000,0.8494,0.8481,0.8501,slower
+"tiling (ct vs cn, same P, B)",ct_p16_b128,cn_p16_b128,100000,0.8926,0.8915,0.8927,slower
+vs t_e04 same B,ct_p16_b128,t_e04_b128,100000,0.7114,0.7099,0.7115,slower
+vs t_e04 same B,cn_p16_b128,t_e04_b128,100000,0.7971,0.7953,0.7980,slower
+"tiling (ct vs cn, same P, B)",ct_p32_b128,cn_p32_b128,100000,0.7157,0.7157,0.7158,slower
+vs t_e04 same B,ct_p32_b128,t_e04_b128,100000,0.5518,0.5514,0.5520,slower
+vs t_e04 same B,cn_p32_b128,t_e04_b128,100000,0.7709,0.7704,0.7713,slower
+P=1 control vs E04,ct_p1_b128,t_e04_b128,100000,0.9941,0.9933,0.9949,overlap
+P=1 control vs E04,cn_p1_b128,n_e04_b128,100000,1.0396,1.0394,1.0409,faster
+coop P=8 vs E05 K=8,ct_p8_b128,t_k8u16_b128,100000,0.8257,0.8253,0.8271,slower
+coop vs matched P=1,cn_p2_b256,cn_p1_b256,100000,1.0455,1.0407,1.0507,faster
+coop vs matched P=1,ct_p2_b256,ct_p1_b256,100000,0.9402,0.9385,0.9405,slower
+coop vs matched P=1,cn_p4_b256,cn_p1_b256,100000,1.0646,1.0632,1.0672,faster
+coop vs matched P=1,ct_p4_b256,ct_p1_b256,100000,0.8952,0.8942,0.8955,slower
+coop vs matched P=1,cn_p8_b256,cn_p1_b256,100000,1.0733,1.0704,1.0758,faster
+coop vs matched P=1,ct_p8_b256,ct_p1_b256,100000,0.8531,0.8527,0.8560,slower
+coop vs matched P=1,cn_p16_b256,cn_p1_b256,100000,1.0294,1.0283,1.0299,faster
+coop vs matched P=1,ct_p16_b256,ct_p1_b256,100000,0.7839,0.7838,0.7840,slower
+coop vs matched P=1,cn_p32_b256,cn_p1_b256,100000,0.9730,0.9714,0.9746,slower
+coop vs matched P=1,ct_p32_b256,ct_p1_b256,100000,0.6689,0.6670,0.6695,slower
+"tiling (ct vs cn, same P, B)",ct_p1_b256,cn_p1_b256,100000,1.2662,1.2662,1.2670,faster
+vs t_e04 same B,ct_p1_b256,t_e04_b256,100000,1.0003,0.9999,1.0024,overlap
+vs t_e04 same B,cn_p1_b256,t_e04_b256,100000,0.7900,0.7897,0.7911,slower
+"tiling (ct vs cn, same P, B)",ct_p2_b256,cn_p2_b256,100000,1.1373,1.1333,1.1440,faster
+vs t_e04 same B,ct_p2_b256,t_e04_b256,100000,0.9407,0.9401,0.9407,slower
+vs t_e04 same B,cn_p2_b256,t_e04_b256,100000,0.8272,0.8218,0.8300,slower
+"tiling (ct vs cn, same P, B)",ct_p4_b256,cn_p4_b256,100000,1.0647,1.0610,1.0671,faster
+vs t_e04 same B,ct_p4_b256,t_e04_b256,100000,0.8954,0.8941,0.8976,slower
+vs t_e04 same B,cn_p4_b256,t_e04_b256,100000,0.8411,0.8410,0.8427,slower
+"tiling (ct vs cn, same P, B)",ct_p8_b256,cn_p8_b256,100000,1.0086,1.0040,1.0105,overlap
+vs t_e04 same B,ct_p8_b256,t_e04_b256,100000,0.8533,0.8526,0.8580,slower
+vs t_e04 same B,cn_p8_b256,t_e04_b256,100000,0.8491,0.8453,0.8499,slower
+"tiling (ct vs cn, same P, B)",ct_p16_b256,cn_p16_b256,100000,0.9643,0.9638,0.9658,slower
+vs t_e04 same B,ct_p16_b256,t_e04_b256,100000,0.7841,0.7839,0.7856,slower
+vs t_e04 same B,cn_p16_b256,t_e04_b256,100000,0.8135,0.8129,0.8136,slower
+"tiling (ct vs cn, same P, B)",ct_p32_b256,cn_p32_b256,100000,0.8700,0.8697,0.8705,slower
+vs t_e04 same B,ct_p32_b256,t_e04_b256,100000,0.6688,0.6686,0.6696,slower
+vs t_e04 same B,cn_p32_b256,t_e04_b256,100000,0.7685,0.7684,0.7699,slower
+P=1 control vs E04,ct_p1_b256,t_e04_b256,100000,1.0003,0.9999,1.0024,overlap
+P=1 control vs E04,cn_p1_b256,n_e04_b256,100000,1.0451,1.0443,1.0461,faster
+coop P=8 vs E05 K=8,ct_p8_b256,t_k8u16_b256,100000,0.8427,0.8426,0.8465,slower

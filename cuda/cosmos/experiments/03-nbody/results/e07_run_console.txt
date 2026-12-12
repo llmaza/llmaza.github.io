@@ -1,0 +1,473 @@
+== device info
+== correctness checks (GPU FP64 vs CPU FP64 force/potential/one step; FP32 kernels vs CPU FP64)
+PASS f64_gpu_vs_cpu_force_twobody_n2 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_potential_twobody_n2 0 (tol 1e-13)
+PASS f32_e00_vs_cpu_force_twobody_n2 1.01488e-07 (tol 2e-05)
+PASS f32_e04_vs_cpu_force_twobody_n2 1.01488e-07 (tol 2e-05)
+PASS f32_e04d_vs_cpu_force_twobody_n2 1.01488e-07 (tol 2e-05)
+PASS f32_k8_vs_cpu_force_twobody_n2 1.01488e-07 (tol 2e-05)
+PASS f32_p32_vs_cpu_force_twobody_n2 1.01488e-07 (tol 2e-05)
+PASS f64_gpu_vs_cpu_one_step_x_twobody_n2 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_force_figure8_n3 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_potential_figure8_n3 0 (tol 1e-13)
+PASS f32_e00_vs_cpu_force_figure8_n3 6.19931e-08 (tol 2e-05)
+PASS f32_e04_vs_cpu_force_figure8_n3 6.19931e-08 (tol 2e-05)
+PASS f32_e04d_vs_cpu_force_figure8_n3 6.19931e-08 (tol 2e-05)
+PASS f32_k8_vs_cpu_force_figure8_n3 6.17414e-08 (tol 2e-05)
+PASS f32_p32_vs_cpu_force_figure8_n3 6.17414e-08 (tol 2e-05)
+PASS f64_gpu_vs_cpu_one_step_x_figure8_n3 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_force_plummer_n1 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_potential_plummer_n1 0 (tol 1e-13)
+PASS f32_e00_vs_cpu_force_plummer_n1 0 (tol 2e-05)
+PASS f32_e04_vs_cpu_force_plummer_n1 0 (tol 2e-05)
+PASS f32_e04d_vs_cpu_force_plummer_n1 0 (tol 2e-05)
+PASS f32_k8_vs_cpu_force_plummer_n1 0 (tol 2e-05)
+PASS f32_p32_vs_cpu_force_plummer_n1 0 (tol 2e-05)
+PASS f64_gpu_vs_cpu_one_step_x_plummer_n1 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_force_plummer_n257 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_potential_plummer_n257 0 (tol 1e-13)
+PASS f32_e00_vs_cpu_force_plummer_n257 2.58394e-07 (tol 2e-05)
+PASS f32_e04_vs_cpu_force_plummer_n257 2.58394e-07 (tol 2e-05)
+PASS f32_e04d_vs_cpu_force_plummer_n257 2.58394e-07 (tol 2e-05)
+PASS f32_k8_vs_cpu_force_plummer_n257 9.44986e-08 (tol 2e-05)
+PASS f32_p32_vs_cpu_force_plummer_n257 8.12367e-08 (tol 2e-05)
+PASS f64_gpu_vs_cpu_one_step_x_plummer_n257 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_force_plummer_n1024 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_potential_plummer_n1024 0 (tol 1e-13)
+PASS f32_e00_vs_cpu_force_plummer_n1024 4.95828e-07 (tol 2e-05)
+PASS f32_e04_vs_cpu_force_plummer_n1024 4.95828e-07 (tol 2e-05)
+PASS f32_e04d_vs_cpu_force_plummer_n1024 4.95828e-07 (tol 2e-05)
+PASS f32_k8_vs_cpu_force_plummer_n1024 9.96096e-08 (tol 2e-05)
+PASS f32_p32_vs_cpu_force_plummer_n1024 7.19518e-08 (tol 2e-05)
+PASS f64_gpu_vs_cpu_one_step_x_plummer_n1024 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_force_collapse_n1000 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_potential_collapse_n1000 0 (tol 1e-13)
+PASS f32_e00_vs_cpu_force_collapse_n1000 4.83623e-07 (tol 2e-05)
+PASS f32_e04_vs_cpu_force_collapse_n1000 4.83623e-07 (tol 2e-05)
+PASS f32_e04d_vs_cpu_force_collapse_n1000 4.83623e-07 (tol 2e-05)
+PASS f32_k8_vs_cpu_force_collapse_n1000 1.0482e-07 (tol 2e-05)
+PASS f32_p32_vs_cpu_force_collapse_n1000 7.33342e-08 (tol 2e-05)
+PASS f64_gpu_vs_cpu_one_step_x_collapse_n1000 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_force_collapse_n4096 0 (tol 1e-13)
+PASS f64_gpu_vs_cpu_potential_collapse_n4096 0 (tol 1e-13)
+PASS f32_e00_vs_cpu_force_collapse_n4096 9.38747e-07 (tol 2e-05)
+PASS f32_e04_vs_cpu_force_collapse_n4096 9.38747e-07 (tol 2e-05)
+PASS f32_e04d_vs_cpu_force_collapse_n4096 9.38747e-07 (tol 2e-05)
+PASS f32_k8_vs_cpu_force_collapse_n4096 1.44905e-07 (tol 2e-05)
+PASS f32_p32_vs_cpu_force_collapse_n4096 6.85142e-08 (tol 2e-05)
+PASS f64_gpu_vs_cpu_one_step_x_collapse_n4096 0 (tol 1e-13)
+ALL CHECKS PASS
+== A: circular two-body orbit
+[sweep] twobody n=2 seed=1 e00/f32 dt=T/32 steps=3200 t_steps=0.0395364s diag=0.296597s
+[sweep] twobody n=2 seed=1 e04/f32 dt=T/32 steps=3200 t_steps=0.0375737s diag=0.275393s
+[sweep] twobody n=2 seed=1 e04d/f32 dt=T/32 steps=3200 t_steps=0.0414857s diag=0.317482s
+[sweep] twobody n=2 seed=1 k8/f32 dt=T/32 steps=3200 t_steps=0.0334522s diag=0.267153s
+[sweep] twobody n=2 seed=1 p32/f32 dt=T/32 steps=3200 t_steps=0.0364985s diag=0.275603s
+[sweep] twobody n=2 seed=1 e00/f64 dt=T/32 steps=3200 t_steps=0.0386277s diag=0.304882s
+[sweep] twobody n=2 seed=1 e04/f64 dt=T/32 steps=3200 t_steps=0.0370155s diag=0.298972s
+[sweep] twobody n=2 seed=1 e04d/f64 dt=T/32 steps=3200 t_steps=0.0358521s diag=0.307381s
+[sweep] twobody n=2 seed=1 k8/f64 dt=T/32 steps=3200 t_steps=0.0400289s diag=0.308986s
+[sweep] twobody n=2 seed=1 p32/f64 dt=T/32 steps=3200 t_steps=0.0353827s diag=0.289954s
+[sweep] twobody n=2 seed=1 f64/f64 dt=T/32 steps=3200 t_steps=0.040412s diag=0.266755s
+[sweep] twobody n=2 seed=1 e00/f32 dt=T/64 steps=6400 t_steps=0.0623404s diag=0.274956s
+[sweep] twobody n=2 seed=1 e04/f32 dt=T/64 steps=6400 t_steps=0.065448s diag=0.285408s
+[sweep] twobody n=2 seed=1 e04d/f32 dt=T/64 steps=6400 t_steps=0.0682426s diag=0.444233s
+[sweep] twobody n=2 seed=1 k8/f32 dt=T/64 steps=6400 t_steps=0.0603777s diag=0.287289s
+[sweep] twobody n=2 seed=1 p32/f32 dt=T/64 steps=6400 t_steps=0.0643656s diag=0.294814s
+[sweep] twobody n=2 seed=1 e00/f64 dt=T/64 steps=6400 t_steps=0.0785134s diag=0.356091s
+[sweep] twobody n=2 seed=1 e04/f64 dt=T/64 steps=6400 t_steps=0.0708814s diag=0.324562s
+[sweep] twobody n=2 seed=1 e04d/f64 dt=T/64 steps=6400 t_steps=0.0626848s diag=0.303849s
+[sweep] twobody n=2 seed=1 k8/f64 dt=T/64 steps=6400 t_steps=0.0588853s diag=0.285084s
+[sweep] twobody n=2 seed=1 p32/f64 dt=T/64 steps=6400 t_steps=0.068159s diag=0.319331s
+[sweep] twobody n=2 seed=1 f64/f64 dt=T/64 steps=6400 t_steps=0.0851919s diag=0.325154s
+[sweep] twobody n=2 seed=1 e00/f32 dt=T/128 steps=12800 t_steps=0.119019s diag=0.302346s
+[sweep] twobody n=2 seed=1 e04/f32 dt=T/128 steps=12800 t_steps=0.14695s diag=0.315363s
+[sweep] twobody n=2 seed=1 e04d/f32 dt=T/128 steps=12800 t_steps=0.113383s diag=0.287003s
+[sweep] twobody n=2 seed=1 k8/f32 dt=T/128 steps=12800 t_steps=0.112331s diag=0.283319s
+[sweep] twobody n=2 seed=1 p32/f32 dt=T/128 steps=12800 t_steps=0.106845s diag=0.276358s
+[sweep] twobody n=2 seed=1 e00/f64 dt=T/128 steps=12800 t_steps=0.115874s diag=0.448865s
+[sweep] twobody n=2 seed=1 e04/f64 dt=T/128 steps=12800 t_steps=0.101412s diag=0.264307s
+[sweep] twobody n=2 seed=1 e04d/f64 dt=T/128 steps=12800 t_steps=0.102947s diag=0.27751s
+[sweep] twobody n=2 seed=1 k8/f64 dt=T/128 steps=12800 t_steps=0.104623s diag=0.278835s
+[sweep] twobody n=2 seed=1 p32/f64 dt=T/128 steps=12800 t_steps=0.108508s diag=0.286181s
+[sweep] twobody n=2 seed=1 f64/f64 dt=T/128 steps=12800 t_steps=0.112213s diag=0.259703s
+[sweep] twobody n=2 seed=1 e00/f32 dt=T/256 steps=25600 t_steps=0.19489s diag=0.277662s
+[sweep] twobody n=2 seed=1 e04/f32 dt=T/256 steps=25600 t_steps=0.206809s diag=0.274711s
+[sweep] twobody n=2 seed=1 e04d/f32 dt=T/256 steps=25600 t_steps=0.198871s diag=0.269329s
+[sweep] twobody n=2 seed=1 k8/f32 dt=T/256 steps=25600 t_steps=0.190725s diag=0.266359s
+[sweep] twobody n=2 seed=1 p32/f32 dt=T/256 steps=25600 t_steps=0.20972s diag=0.288404s
+[sweep] twobody n=2 seed=1 e00/f64 dt=T/256 steps=25600 t_steps=0.230865s diag=0.445166s
+[sweep] twobody n=2 seed=1 e04/f64 dt=T/256 steps=25600 t_steps=0.220681s diag=0.314164s
+[sweep] twobody n=2 seed=1 e04d/f64 dt=T/256 steps=25600 t_steps=0.208127s diag=0.296538s
+[sweep] twobody n=2 seed=1 k8/f64 dt=T/256 steps=25600 t_steps=0.257983s diag=0.347539s
+[sweep] twobody n=2 seed=1 p32/f64 dt=T/256 steps=25600 t_steps=0.205725s diag=0.303569s
+[sweep] twobody n=2 seed=1 f64/f64 dt=T/256 steps=25600 t_steps=0.204016s diag=0.273181s
+[sweep] twobody n=2 seed=1 e00/f32 dt=T/512 steps=51200 t_steps=0.406305s diag=0.297336s
+[sweep] twobody n=2 seed=1 e04/f32 dt=T/512 steps=51200 t_steps=0.399374s diag=0.296s
+[sweep] twobody n=2 seed=1 e04d/f32 dt=T/512 steps=51200 t_steps=0.442861s diag=0.321477s
+[sweep] twobody n=2 seed=1 k8/f32 dt=T/512 steps=51200 t_steps=0.481728s diag=0.332047s
+[sweep] twobody n=2 seed=1 p32/f32 dt=T/512 steps=51200 t_steps=0.405719s diag=0.301775s
+[sweep] twobody n=2 seed=1 e00/f64 dt=T/512 steps=51200 t_steps=0.501913s diag=0.356045s
+[sweep] twobody n=2 seed=1 e04/f64 dt=T/512 steps=51200 t_steps=0.420138s diag=0.320867s
+[sweep] twobody n=2 seed=1 e04d/f64 dt=T/512 steps=51200 t_steps=0.408206s diag=0.327055s
+[sweep] twobody n=2 seed=1 k8/f64 dt=T/512 steps=51200 t_steps=0.42916s diag=0.325848s
+[sweep] twobody n=2 seed=1 p32/f64 dt=T/512 steps=51200 t_steps=0.446532s diag=0.346979s
+[sweep] twobody n=2 seed=1 f64/f64 dt=T/512 steps=51200 t_steps=0.365045s diag=0.263238s
+[sweep] twobody n=2 seed=1 e00/f32 dt=T/1024 steps=102400 t_steps=0.816149s diag=0.309205s
+[sweep] twobody n=2 seed=1 e04/f32 dt=T/1024 steps=102400 t_steps=0.827109s diag=0.32637s
+[sweep] twobody n=2 seed=1 e04d/f32 dt=T/1024 steps=102400 t_steps=0.810379s diag=0.320643s
+[sweep] twobody n=2 seed=1 k8/f32 dt=T/1024 steps=102400 t_steps=0.843995s diag=0.327592s
+[sweep] twobody n=2 seed=1 p32/f32 dt=T/1024 steps=102400 t_steps=0.883733s diag=0.326282s
+[sweep] twobody n=2 seed=1 e00/f64 dt=T/1024 steps=102400 t_steps=0.800722s diag=0.335143s
+[sweep] twobody n=2 seed=1 e04/f64 dt=T/1024 steps=102400 t_steps=0.749245s diag=0.319493s
+[sweep] twobody n=2 seed=1 e04d/f64 dt=T/1024 steps=102400 t_steps=0.796609s diag=0.331194s
+[sweep] twobody n=2 seed=1 k8/f64 dt=T/1024 steps=102400 t_steps=0.815981s diag=0.338937s
+[sweep] twobody n=2 seed=1 p32/f64 dt=T/1024 steps=102400 t_steps=1.01542s diag=0.37148s
+[sweep] twobody n=2 seed=1 f64/f64 dt=T/1024 steps=102400 t_steps=0.771214s diag=0.296569s
+[sweep] twobody n=2 seed=1 e00/f32 dt=T/2048 steps=204800 t_steps=1.49517s diag=0.353567s
+[sweep] twobody n=2 seed=1 e04/f32 dt=T/2048 steps=204800 t_steps=1.49586s diag=0.342263s
+[sweep] twobody n=2 seed=1 e04d/f32 dt=T/2048 steps=204800 t_steps=1.51901s diag=0.337928s
+[sweep] twobody n=2 seed=1 k8/f32 dt=T/2048 steps=204800 t_steps=1.63059s diag=0.34944s
+[sweep] twobody n=2 seed=1 p32/f32 dt=T/2048 steps=204800 t_steps=1.55969s diag=0.327659s
+[sweep] twobody n=2 seed=1 e00/f64 dt=T/2048 steps=204800 t_steps=1.63724s diag=0.361678s
+[sweep] twobody n=2 seed=1 e04/f64 dt=T/2048 steps=204800 t_steps=1.78059s diag=0.406156s
+[sweep] twobody n=2 seed=1 e04d/f64 dt=T/2048 steps=204800 t_steps=1.6267s diag=0.3739s
+[sweep] twobody n=2 seed=1 k8/f64 dt=T/2048 steps=204800 t_steps=1.60101s diag=0.380598s
+[sweep] twobody n=2 seed=1 p32/f64 dt=T/2048 steps=204800 t_steps=1.53011s diag=0.344201s
+[sweep] twobody n=2 seed=1 f64/f64 dt=T/2048 steps=204800 t_steps=1.60109s diag=0.355543s
+== B: figure-eight
+[sweep] figure8 n=3 seed=1 e00/f32 dt=T/125 steps=1250 t_steps=0.0113836s diag=0.0376493s
+[sweep] figure8 n=3 seed=1 e04/f32 dt=T/125 steps=1250 t_steps=0.0105256s diag=0.038078s
+[sweep] figure8 n=3 seed=1 e04d/f32 dt=T/125 steps=1250 t_steps=0.0101542s diag=0.0320425s
+[sweep] figure8 n=3 seed=1 k8/f32 dt=T/125 steps=1250 t_steps=0.010279s diag=0.0329654s
+[sweep] figure8 n=3 seed=1 p32/f32 dt=T/125 steps=1250 t_steps=0.0119091s diag=0.0372208s
+[sweep] figure8 n=3 seed=1 e00/f64 dt=T/125 steps=1250 t_steps=0.0105558s diag=0.0363126s
+[sweep] figure8 n=3 seed=1 e04/f64 dt=T/125 steps=1250 t_steps=0.0110875s diag=0.0391231s
+[sweep] figure8 n=3 seed=1 e04d/f64 dt=T/125 steps=1250 t_steps=0.0114497s diag=0.0371543s
+[sweep] figure8 n=3 seed=1 k8/f64 dt=T/125 steps=1250 t_steps=0.0105659s diag=0.0362506s
+[sweep] figure8 n=3 seed=1 p32/f64 dt=T/125 steps=1250 t_steps=0.0101713s diag=0.0343431s
+[sweep] figure8 n=3 seed=1 f64/f64 dt=T/125 steps=1250 t_steps=0.0101977s diag=0.0313289s
+[sweep] figure8 n=3 seed=1 e00/f32 dt=T/250 steps=2500 t_steps=0.0179385s diag=0.0344677s
+[sweep] figure8 n=3 seed=1 e04/f32 dt=T/250 steps=2500 t_steps=0.0181475s diag=0.034893s
+[sweep] figure8 n=3 seed=1 e04d/f32 dt=T/250 steps=2500 t_steps=0.0181137s diag=0.0351028s
+[sweep] figure8 n=3 seed=1 k8/f32 dt=T/250 steps=2500 t_steps=0.0178106s diag=0.0319742s
+[sweep] figure8 n=3 seed=1 p32/f32 dt=T/250 steps=2500 t_steps=0.0190632s diag=0.0356908s
+[sweep] figure8 n=3 seed=1 e00/f64 dt=T/250 steps=2500 t_steps=0.0182825s diag=0.0380094s
+[sweep] figure8 n=3 seed=1 e04/f64 dt=T/250 steps=2500 t_steps=0.0197791s diag=0.036048s
+[sweep] figure8 n=3 seed=1 e04d/f64 dt=T/250 steps=2500 t_steps=0.0183216s diag=0.0353275s
+[sweep] figure8 n=3 seed=1 k8/f64 dt=T/250 steps=2500 t_steps=0.0184145s diag=0.035397s
+[sweep] figure8 n=3 seed=1 p32/f64 dt=T/250 steps=2500 t_steps=0.0190541s diag=0.0376592s
+[sweep] figure8 n=3 seed=1 f64/f64 dt=T/250 steps=2500 t_steps=0.0237515s diag=0.0380866s
+[sweep] figure8 n=3 seed=1 e00/f32 dt=T/500 steps=5000 t_steps=0.053606s diag=0.0408253s
+[sweep] figure8 n=3 seed=1 e04/f32 dt=T/500 steps=5000 t_steps=0.0493262s diag=0.047838s
+[sweep] figure8 n=3 seed=1 e04d/f32 dt=T/500 steps=5000 t_steps=0.035806s diag=0.0336445s
+[sweep] figure8 n=3 seed=1 k8/f32 dt=T/500 steps=5000 t_steps=0.0373597s diag=0.0343179s
+[sweep] figure8 n=3 seed=1 p32/f32 dt=T/500 steps=5000 t_steps=0.0373892s diag=0.0351818s
+[sweep] figure8 n=3 seed=1 e00/f64 dt=T/500 steps=5000 t_steps=0.0434642s diag=0.0384978s
+[sweep] figure8 n=3 seed=1 e04/f64 dt=T/500 steps=5000 t_steps=0.0375349s diag=0.0368471s
+[sweep] figure8 n=3 seed=1 e04d/f64 dt=T/500 steps=5000 t_steps=0.0357339s diag=0.0388738s
+[sweep] figure8 n=3 seed=1 k8/f64 dt=T/500 steps=5000 t_steps=0.0378252s diag=0.0374738s
+[sweep] figure8 n=3 seed=1 p32/f64 dt=T/500 steps=5000 t_steps=0.0370916s diag=0.0383233s
+[sweep] figure8 n=3 seed=1 f64/f64 dt=T/500 steps=5000 t_steps=0.0379421s diag=0.0359492s
+[sweep] figure8 n=3 seed=1 e00/f32 dt=T/1000 steps=10000 t_steps=0.0714858s diag=0.0379271s
+[sweep] figure8 n=3 seed=1 e04/f32 dt=T/1000 steps=10000 t_steps=0.0725993s diag=0.0371465s
+[sweep] figure8 n=3 seed=1 e04d/f32 dt=T/1000 steps=10000 t_steps=0.0780544s diag=0.037951s
+[sweep] figure8 n=3 seed=1 k8/f32 dt=T/1000 steps=10000 t_steps=0.0784309s diag=0.0385842s
+[sweep] figure8 n=3 seed=1 p32/f32 dt=T/1000 steps=10000 t_steps=0.0711853s diag=0.035208s
+[sweep] figure8 n=3 seed=1 e00/f64 dt=T/1000 steps=10000 t_steps=0.0694906s diag=0.037085s
+[sweep] figure8 n=3 seed=1 e04/f64 dt=T/1000 steps=10000 t_steps=0.081449s diag=0.0444336s
+[sweep] figure8 n=3 seed=1 e04d/f64 dt=T/1000 steps=10000 t_steps=0.0678372s diag=0.0381053s
+[sweep] figure8 n=3 seed=1 k8/f64 dt=T/1000 steps=10000 t_steps=0.0798381s diag=0.0465887s
+[sweep] figure8 n=3 seed=1 p32/f64 dt=T/1000 steps=10000 t_steps=0.0829063s diag=0.0424326s
+[sweep] figure8 n=3 seed=1 f64/f64 dt=T/1000 steps=10000 t_steps=0.0767345s diag=0.0395871s
+[sweep] figure8 n=3 seed=1 e00/f32 dt=T/2000 steps=20000 t_steps=0.14595s diag=0.039545s
+[sweep] figure8 n=3 seed=1 e04/f32 dt=T/2000 steps=20000 t_steps=0.146077s diag=0.0415407s
+[sweep] figure8 n=3 seed=1 e04d/f32 dt=T/2000 steps=20000 t_steps=0.129823s diag=0.0329966s
+[sweep] figure8 n=3 seed=1 k8/f32 dt=T/2000 steps=20000 t_steps=0.135457s diag=0.0383476s
+[sweep] figure8 n=3 seed=1 p32/f32 dt=T/2000 steps=20000 t_steps=0.137666s diag=0.0369208s
+[sweep] figure8 n=3 seed=1 e00/f64 dt=T/2000 steps=20000 t_steps=0.150874s diag=0.0434054s
+[sweep] figure8 n=3 seed=1 e04/f64 dt=T/2000 steps=20000 t_steps=0.161924s diag=0.0460224s
+[sweep] figure8 n=3 seed=1 e04d/f64 dt=T/2000 steps=20000 t_steps=0.153834s diag=0.0466442s
+[sweep] figure8 n=3 seed=1 k8/f64 dt=T/2000 steps=20000 t_steps=0.145727s diag=0.0432295s
+[sweep] figure8 n=3 seed=1 p32/f64 dt=T/2000 steps=20000 t_steps=0.169099s diag=0.0519899s
+[sweep] figure8 n=3 seed=1 f64/f64 dt=T/2000 steps=20000 t_steps=0.201045s diag=0.0523615s
+== B: Plummer N=1024 vs CPU FP64
+[sweep] plummer n=1024 seed=1 e00/f32 dt=0.005 steps=800 t_steps=0.0408597s diag=0.148139s
+[sweep] plummer n=1024 seed=1 e04/f32 dt=0.005 steps=800 t_steps=0.0170439s diag=0.150768s
+[sweep] plummer n=1024 seed=1 e04d/f32 dt=0.005 steps=800 t_steps=0.0194664s diag=0.147999s
+[sweep] plummer n=1024 seed=1 k8/f32 dt=0.005 steps=800 t_steps=0.0176077s diag=0.152332s
+[sweep] plummer n=1024 seed=1 p32/f32 dt=0.005 steps=800 t_steps=0.00865531s diag=0.154429s
+[sweep] plummer n=1024 seed=1 e00/f64 dt=0.005 steps=800 t_steps=0.0428742s diag=0.282344s
+[sweep] plummer n=1024 seed=1 e04/f64 dt=0.005 steps=800 t_steps=0.0191235s diag=0.286452s
+[sweep] plummer n=1024 seed=1 e04d/f64 dt=0.005 steps=800 t_steps=0.0213224s diag=0.274923s
+[sweep] plummer n=1024 seed=1 k8/f64 dt=0.005 steps=800 t_steps=0.018688s diag=0.274172s
+[sweep] plummer n=1024 seed=1 p32/f64 dt=0.005 steps=800 t_steps=0.00777764s diag=0.276405s
+[sweep] plummer n=1024 seed=1 f64/f64 dt=0.005 steps=800 t_steps=1.11939s diag=0.179259s
+== decomposition N=16384
+[sweep] plummer n=16384 seed=1 e04/f32 dt=0.02 steps=500 t_steps=0.140017s diag=1.32648s
+[sweep] plummer n=16384 seed=1 e04d/f32 dt=0.02 steps=500 t_steps=0.167133s diag=1.33681s
+[sweep] plummer n=16384 seed=1 k8/f32 dt=0.02 steps=500 t_steps=0.145835s diag=1.33392s
+[sweep] plummer n=16384 seed=1 p32/f32 dt=0.02 steps=500 t_steps=0.129294s diag=1.346s
+[sweep] plummer n=16384 seed=1 e04/f32 dt=0.01 steps=1000 t_steps=0.278508s diag=1.32885s
+[sweep] plummer n=16384 seed=1 e04d/f32 dt=0.01 steps=1000 t_steps=0.331438s diag=1.33507s
+[sweep] plummer n=16384 seed=1 k8/f32 dt=0.01 steps=1000 t_steps=0.288942s diag=1.34688s
+[sweep] plummer n=16384 seed=1 p32/f32 dt=0.01 steps=1000 t_steps=0.257403s diag=1.33501s
+[sweep] plummer n=16384 seed=1 e04/f32 dt=0.005 steps=2000 t_steps=0.554995s diag=1.33345s
+[sweep] plummer n=16384 seed=1 e04d/f32 dt=0.005 steps=2000 t_steps=0.664092s diag=1.33776s
+[sweep] plummer n=16384 seed=1 k8/f32 dt=0.005 steps=2000 t_steps=0.575271s diag=1.33484s
+[sweep] plummer n=16384 seed=1 p32/f32 dt=0.005 steps=2000 t_steps=0.514483s diag=1.33539s
+[sweep] plummer n=16384 seed=1 e04/f32 dt=0.0025 steps=4000 t_steps=1.11016s diag=1.33641s
+[sweep] plummer n=16384 seed=1 e04d/f32 dt=0.0025 steps=4000 t_steps=1.32349s diag=1.35129s
+[sweep] plummer n=16384 seed=1 k8/f32 dt=0.0025 steps=4000 t_steps=1.15155s diag=1.35564s
+[sweep] plummer n=16384 seed=1 p32/f32 dt=0.0025 steps=4000 t_steps=1.03328s diag=1.36629s
+[sweep] plummer n=16384 seed=1 e04/f64 dt=0.02 steps=500 t_steps=0.141977s diag=2.54997s
+[sweep] plummer n=16384 seed=1 k8/f64 dt=0.02 steps=500 t_steps=0.145983s diag=2.49966s
+[sweep] plummer n=16384 seed=1 p32/f64 dt=0.02 steps=500 t_steps=0.129443s diag=2.4791s
+[sweep] plummer n=16384 seed=1 f64/f64 dt=0.02 steps=500 t_steps=11.1792s diag=1.35282s
+[sweep] plummer n=16384 seed=1 e04/f64 dt=0.01 steps=1000 t_steps=0.27999s diag=2.51725s
+[sweep] plummer n=16384 seed=1 k8/f64 dt=0.01 steps=1000 t_steps=0.289899s diag=2.50824s
+[sweep] plummer n=16384 seed=1 p32/f64 dt=0.01 steps=1000 t_steps=0.259328s diag=2.51337s
+[sweep] plummer n=16384 seed=1 f64/f64 dt=0.01 steps=1000 t_steps=22.3568s diag=1.36233s
+[sweep] plummer n=16384 seed=1 e04/f64 dt=0.005 steps=2000 t_steps=0.557142s diag=2.52568s
+[sweep] plummer n=16384 seed=1 k8/f64 dt=0.005 steps=2000 t_steps=0.577269s diag=2.52284s
+[sweep] plummer n=16384 seed=1 p32/f64 dt=0.005 steps=2000 t_steps=0.518016s diag=2.5312s
+[sweep] plummer n=16384 seed=1 f64/f64 dt=0.005 steps=2000 t_steps=44.7115s diag=1.36269s
+[sweep] plummer n=16384 seed=1 e04/f64 dt=0.0025 steps=4000 t_steps=1.11429s diag=2.5334s
+[sweep] plummer n=16384 seed=1 k8/f64 dt=0.0025 steps=4000 t_steps=1.15487s diag=2.53925s
+[sweep] plummer n=16384 seed=1 p32/f64 dt=0.0025 steps=4000 t_steps=1.03548s diag=2.52557s
+[sweep] plummer n=16384 seed=1 f64/f64 dt=0.0025 steps=4000 t_steps=89.4247s diag=1.36029s
+[sweep] collapse n=16384 seed=1 e04/f32 dt=0.004 steps=1000 t_steps=0.278627s diag=1.07471s
+[sweep] collapse n=16384 seed=1 e04d/f32 dt=0.004 steps=1000 t_steps=0.331406s diag=1.07518s
+[sweep] collapse n=16384 seed=1 k8/f32 dt=0.004 steps=1000 t_steps=0.288968s diag=1.07833s
+[sweep] collapse n=16384 seed=1 p32/f32 dt=0.004 steps=1000 t_steps=0.258566s diag=1.07889s
+[sweep] collapse n=16384 seed=1 e04/f32 dt=0.002 steps=2000 t_steps=0.556502s diag=1.08202s
+[sweep] collapse n=16384 seed=1 e04d/f32 dt=0.002 steps=2000 t_steps=0.662249s diag=1.08805s
+[sweep] collapse n=16384 seed=1 k8/f32 dt=0.002 steps=2000 t_steps=0.575938s diag=1.07045s
+[sweep] collapse n=16384 seed=1 p32/f32 dt=0.002 steps=2000 t_steps=0.516706s diag=1.07566s
+[sweep] collapse n=16384 seed=1 e04/f32 dt=0.001 steps=4000 t_steps=1.11733s diag=1.08642s
+[sweep] collapse n=16384 seed=1 e04d/f32 dt=0.001 steps=4000 t_steps=1.32765s diag=1.09839s
+[sweep] collapse n=16384 seed=1 k8/f32 dt=0.001 steps=4000 t_steps=1.15726s diag=1.0932s
+[sweep] collapse n=16384 seed=1 p32/f32 dt=0.001 steps=4000 t_steps=1.03778s diag=1.0897s
+[sweep] collapse n=16384 seed=1 e04/f32 dt=0.0005 steps=8000 t_steps=2.25792s diag=1.09093s
+[sweep] collapse n=16384 seed=1 e04d/f32 dt=0.0005 steps=8000 t_steps=2.67717s diag=1.09585s
+[sweep] collapse n=16384 seed=1 k8/f32 dt=0.0005 steps=8000 t_steps=2.33707s diag=1.09621s
+[sweep] collapse n=16384 seed=1 p32/f32 dt=0.0005 steps=8000 t_steps=2.0942s diag=1.11488s
+[sweep] collapse n=16384 seed=1 e04/f64 dt=0.004 steps=1000 t_steps=0.280857s diag=2.03256s
+[sweep] collapse n=16384 seed=1 k8/f64 dt=0.004 steps=1000 t_steps=0.290465s diag=2.0253s
+[sweep] collapse n=16384 seed=1 p32/f64 dt=0.004 steps=1000 t_steps=0.260364s diag=2.02534s
+[sweep] collapse n=16384 seed=1 f64/f64 dt=0.004 steps=1000 t_steps=22.4092s diag=1.09406s
+[sweep] collapse n=16384 seed=1 e04/f64 dt=0.002 steps=2000 t_steps=0.558254s diag=2.02281s
+[sweep] collapse n=16384 seed=1 k8/f64 dt=0.002 steps=2000 t_steps=0.578584s diag=2.0439s
+[sweep] collapse n=16384 seed=1 p32/f64 dt=0.002 steps=2000 t_steps=0.518265s diag=2.03117s
+[sweep] collapse n=16384 seed=1 f64/f64 dt=0.002 steps=2000 t_steps=44.7253s diag=1.09763s
+[sweep] collapse n=16384 seed=1 e04/f64 dt=0.001 steps=4000 t_steps=1.11662s diag=2.05443s
+[sweep] collapse n=16384 seed=1 k8/f64 dt=0.001 steps=4000 t_steps=1.15569s diag=2.05429s
+[sweep] collapse n=16384 seed=1 p32/f64 dt=0.001 steps=4000 t_steps=1.03762s diag=2.06089s
+[sweep] collapse n=16384 seed=1 f64/f64 dt=0.001 steps=4000 t_steps=89.4327s diag=1.10672s
+[sweep] collapse n=16384 seed=1 e04/f64 dt=0.0005 steps=8000 t_steps=2.24599s diag=2.06176s
+[sweep] collapse n=16384 seed=1 k8/f64 dt=0.0005 steps=8000 t_steps=2.32749s diag=2.0569s
+[sweep] collapse n=16384 seed=1 p32/f64 dt=0.0005 steps=8000 t_steps=2.08867s diag=2.0688s
+[sweep] collapse n=16384 seed=1 f64/f64 dt=0.0005 steps=8000 t_steps=178.874s diag=1.09983s
+[sweep] plummer n=16384 seed=2 e04/f32 dt=0.02 steps=500 t_steps=0.140953s diag=1.34179s
+[sweep] plummer n=16384 seed=2 e04d/f32 dt=0.02 steps=500 t_steps=0.167138s diag=1.33393s
+[sweep] plummer n=16384 seed=2 k8/f32 dt=0.02 steps=500 t_steps=0.145643s diag=1.33315s
+[sweep] plummer n=16384 seed=2 p32/f32 dt=0.02 steps=500 t_steps=0.130397s diag=1.33831s
+[sweep] plummer n=16384 seed=2 e04/f32 dt=0.01 steps=1000 t_steps=0.278823s diag=1.33995s
+[sweep] plummer n=16384 seed=2 e04d/f32 dt=0.01 steps=1000 t_steps=0.331805s diag=1.34211s
+[sweep] plummer n=16384 seed=2 k8/f32 dt=0.01 steps=1000 t_steps=0.288599s diag=1.33s
+[sweep] plummer n=16384 seed=2 p32/f32 dt=0.01 steps=1000 t_steps=0.258751s diag=1.34103s
+[sweep] plummer n=16384 seed=2 e04/f32 dt=0.005 steps=2000 t_steps=0.55612s diag=1.34048s
+[sweep] plummer n=16384 seed=2 e04d/f32 dt=0.005 steps=2000 t_steps=0.662337s diag=1.34572s
+[sweep] plummer n=16384 seed=2 k8/f32 dt=0.005 steps=2000 t_steps=0.576407s diag=1.34795s
+[sweep] plummer n=16384 seed=2 p32/f32 dt=0.005 steps=2000 t_steps=0.516226s diag=1.33755s
+[sweep] plummer n=16384 seed=2 e04/f32 dt=0.0025 steps=4000 t_steps=1.1139s diag=1.35813s
+[sweep] plummer n=16384 seed=2 e04d/f32 dt=0.0025 steps=4000 t_steps=1.32688s diag=1.35814s
+[sweep] plummer n=16384 seed=2 k8/f32 dt=0.0025 steps=4000 t_steps=1.15598s diag=1.37054s
+[sweep] plummer n=16384 seed=2 p32/f32 dt=0.0025 steps=4000 t_steps=1.036s diag=1.35599s
+[sweep] plummer n=16384 seed=2 e04/f64 dt=0.02 steps=500 t_steps=0.142129s diag=2.52662s
+[sweep] plummer n=16384 seed=2 k8/f64 dt=0.02 steps=500 t_steps=0.147164s diag=2.53731s
+[sweep] plummer n=16384 seed=2 p32/f64 dt=0.02 steps=500 t_steps=0.131202s diag=2.53577s
+[sweep] plummer n=16384 seed=2 f64/f64 dt=0.02 steps=500 t_steps=11.1801s diag=1.36926s
+[sweep] plummer n=16384 seed=2 e04/f64 dt=0.01 steps=1000 t_steps=0.280273s diag=2.52476s
+[sweep] plummer n=16384 seed=2 k8/f64 dt=0.01 steps=1000 t_steps=0.290581s diag=2.53783s
+[sweep] plummer n=16384 seed=2 p32/f64 dt=0.01 steps=1000 t_steps=0.259636s diag=2.53038s
+[sweep] plummer n=16384 seed=2 f64/f64 dt=0.01 steps=1000 t_steps=22.3556s diag=1.35796s
+[sweep] plummer n=16384 seed=2 e04/f64 dt=0.005 steps=2000 t_steps=0.558054s diag=2.53565s
+[sweep] plummer n=16384 seed=2 k8/f64 dt=0.005 steps=2000 t_steps=0.578714s diag=2.5317s
+[sweep] plummer n=16384 seed=2 p32/f64 dt=0.005 steps=2000 t_steps=0.517942s diag=2.53789s
+[sweep] plummer n=16384 seed=2 f64/f64 dt=0.005 steps=2000 t_steps=44.7122s diag=1.3656s
+[sweep] plummer n=16384 seed=2 e04/f64 dt=0.0025 steps=4000 t_steps=1.11439s diag=2.53152s
+[sweep] plummer n=16384 seed=2 k8/f64 dt=0.0025 steps=4000 t_steps=1.15439s diag=2.5394s
+[sweep] plummer n=16384 seed=2 p32/f64 dt=0.0025 steps=4000 t_steps=1.0361s diag=2.54267s
+[sweep] plummer n=16384 seed=2 f64/f64 dt=0.0025 steps=4000 t_steps=89.425s diag=1.36539s
+[sweep] collapse n=16384 seed=2 e04/f32 dt=0.004 steps=1000 t_steps=0.278681s diag=1.08093s
+[sweep] collapse n=16384 seed=2 e04d/f32 dt=0.004 steps=1000 t_steps=0.332019s diag=1.08769s
+[sweep] collapse n=16384 seed=2 k8/f32 dt=0.004 steps=1000 t_steps=0.288857s diag=1.08372s
+[sweep] collapse n=16384 seed=2 p32/f32 dt=0.004 steps=1000 t_steps=0.258165s diag=1.08511s
+[sweep] collapse n=16384 seed=2 e04/f32 dt=0.002 steps=2000 t_steps=0.557134s diag=1.07985s
+[sweep] collapse n=16384 seed=2 e04d/f32 dt=0.002 steps=2000 t_steps=0.663296s diag=1.07457s
+[sweep] collapse n=16384 seed=2 k8/f32 dt=0.002 steps=2000 t_steps=0.578837s diag=1.09361s
+[sweep] collapse n=16384 seed=2 p32/f32 dt=0.002 steps=2000 t_steps=0.516605s diag=1.08568s
+[sweep] collapse n=16384 seed=2 e04/f32 dt=0.001 steps=4000 t_steps=1.11883s diag=1.09144s
+[sweep] collapse n=16384 seed=2 e04d/f32 dt=0.001 steps=4000 t_steps=1.33179s diag=1.10392s
+[sweep] collapse n=16384 seed=2 k8/f32 dt=0.001 steps=4000 t_steps=1.15903s diag=1.09247s
+[sweep] collapse n=16384 seed=2 p32/f32 dt=0.001 steps=4000 t_steps=1.0369s diag=1.09899s
+[sweep] collapse n=16384 seed=2 e04/f32 dt=0.0005 steps=8000 t_steps=2.25661s diag=1.10625s
+[sweep] collapse n=16384 seed=2 e04d/f32 dt=0.0005 steps=8000 t_steps=2.67703s diag=1.1081s
+[sweep] collapse n=16384 seed=2 k8/f32 dt=0.0005 steps=8000 t_steps=2.33817s diag=1.09817s
+[sweep] collapse n=16384 seed=2 p32/f32 dt=0.0005 steps=8000 t_steps=2.0899s diag=1.12041s
+[sweep] collapse n=16384 seed=2 e04/f64 dt=0.004 steps=1000 t_steps=0.281086s diag=2.03795s
+[sweep] collapse n=16384 seed=2 k8/f64 dt=0.004 steps=1000 t_steps=0.29079s diag=2.04754s
+[sweep] collapse n=16384 seed=2 p32/f64 dt=0.004 steps=1000 t_steps=0.260555s diag=2.04047s
+[sweep] collapse n=16384 seed=2 f64/f64 dt=0.004 steps=1000 t_steps=22.427s diag=1.10656s
+[sweep] collapse n=16384 seed=2 e04/f64 dt=0.002 steps=2000 t_steps=0.558573s diag=2.03645s
+[sweep] collapse n=16384 seed=2 k8/f64 dt=0.002 steps=2000 t_steps=0.578388s diag=2.04233s
+[sweep] collapse n=16384 seed=2 p32/f64 dt=0.002 steps=2000 t_steps=0.518158s diag=2.04753s
+[sweep] collapse n=16384 seed=2 f64/f64 dt=0.002 steps=2000 t_steps=44.7185s diag=1.0968s
+[sweep] collapse n=16384 seed=2 e04/f64 dt=0.001 steps=4000 t_steps=1.11462s diag=2.04233s
+[sweep] collapse n=16384 seed=2 k8/f64 dt=0.001 steps=4000 t_steps=1.15391s diag=2.04962s
+[sweep] collapse n=16384 seed=2 p32/f64 dt=0.001 steps=4000 t_steps=1.03723s diag=2.04356s
+[sweep] collapse n=16384 seed=2 f64/f64 dt=0.001 steps=4000 t_steps=89.4328s diag=1.10381s
+[sweep] collapse n=16384 seed=2 e04/f64 dt=0.0005 steps=8000 t_steps=2.23899s diag=2.02407s
+[sweep] collapse n=16384 seed=2 k8/f64 dt=0.0005 steps=8000 t_steps=2.32051s diag=2.06011s
+[sweep] collapse n=16384 seed=2 p32/f64 dt=0.0005 steps=8000 t_steps=2.08398s diag=2.07135s
+[sweep] collapse n=16384 seed=2 f64/f64 dt=0.0005 steps=8000 t_steps=178.888s diag=1.11382s
+[sweep] plummer n=16384 seed=3 e04/f32 dt=0.02 steps=500 t_steps=0.140683s diag=1.33161s
+[sweep] plummer n=16384 seed=3 e04d/f32 dt=0.02 steps=500 t_steps=0.167253s diag=1.34098s
+[sweep] plummer n=16384 seed=3 k8/f32 dt=0.02 steps=500 t_steps=0.146005s diag=1.33633s
+[sweep] plummer n=16384 seed=3 p32/f32 dt=0.02 steps=500 t_steps=0.130168s diag=1.35252s
+[sweep] plummer n=16384 seed=3 e04/f32 dt=0.01 steps=1000 t_steps=0.279441s diag=1.35264s
+[sweep] plummer n=16384 seed=3 e04d/f32 dt=0.01 steps=1000 t_steps=0.332772s diag=1.3425s
+[sweep] plummer n=16384 seed=3 k8/f32 dt=0.01 steps=1000 t_steps=0.289582s diag=1.34816s
+[sweep] plummer n=16384 seed=3 p32/f32 dt=0.01 steps=1000 t_steps=0.258991s diag=1.34694s
+[sweep] plummer n=16384 seed=3 e04/f32 dt=0.005 steps=2000 t_steps=0.557981s diag=1.3452s
+[sweep] plummer n=16384 seed=3 e04d/f32 dt=0.005 steps=2000 t_steps=0.66432s diag=1.34926s
+[sweep] plummer n=16384 seed=3 k8/f32 dt=0.005 steps=2000 t_steps=0.578574s diag=1.34557s
+[sweep] plummer n=16384 seed=3 p32/f32 dt=0.005 steps=2000 t_steps=0.515861s diag=1.33472s
+[sweep] plummer n=16384 seed=3 e04/f32 dt=0.0025 steps=4000 t_steps=1.11573s diag=1.34461s
+[sweep] plummer n=16384 seed=3 e04d/f32 dt=0.0025 steps=4000 t_steps=1.32871s diag=1.35663s
+[sweep] plummer n=16384 seed=3 k8/f32 dt=0.0025 steps=4000 t_steps=1.15651s diag=1.36111s
+[sweep] plummer n=16384 seed=3 p32/f32 dt=0.0025 steps=4000 t_steps=1.03649s diag=1.3584s
+[sweep] plummer n=16384 seed=3 e04/f64 dt=0.02 steps=500 t_steps=0.141958s diag=2.52708s
+[sweep] plummer n=16384 seed=3 k8/f64 dt=0.02 steps=500 t_steps=0.146788s diag=2.5218s
+[sweep] plummer n=16384 seed=3 p32/f64 dt=0.02 steps=500 t_steps=0.131023s diag=2.53984s
+[sweep] plummer n=16384 seed=3 f64/f64 dt=0.02 steps=500 t_steps=11.1816s diag=1.3622s
+[sweep] plummer n=16384 seed=3 e04/f64 dt=0.01 steps=1000 t_steps=0.280313s diag=2.52163s
+[sweep] plummer n=16384 seed=3 k8/f64 dt=0.01 steps=1000 t_steps=0.290478s diag=2.53297s
+[sweep] plummer n=16384 seed=3 p32/f64 dt=0.01 steps=1000 t_steps=0.259892s diag=2.5266s
+[sweep] plummer n=16384 seed=3 f64/f64 dt=0.01 steps=1000 t_steps=22.358s diag=1.35692s
+[sweep] plummer n=16384 seed=3 e04/f64 dt=0.005 steps=2000 t_steps=0.557717s diag=2.49783s
+[sweep] plummer n=16384 seed=3 k8/f64 dt=0.005 steps=2000 t_steps=0.577929s diag=2.488s
+[sweep] plummer n=16384 seed=3 p32/f64 dt=0.005 steps=2000 t_steps=0.51779s diag=2.53198s
+[sweep] plummer n=16384 seed=3 f64/f64 dt=0.005 steps=2000 t_steps=44.7177s diag=1.36307s
+[sweep] plummer n=16384 seed=3 e04/f64 dt=0.0025 steps=4000 t_steps=1.11461s diag=2.54664s
+[sweep] plummer n=16384 seed=3 k8/f64 dt=0.0025 steps=4000 t_steps=1.15439s diag=2.53607s
+[sweep] plummer n=16384 seed=3 p32/f64 dt=0.0025 steps=4000 t_steps=1.03703s diag=2.53274s
+[sweep] plummer n=16384 seed=3 f64/f64 dt=0.0025 steps=4000 t_steps=89.4443s diag=1.36028s
+[sweep] collapse n=16384 seed=3 e04/f32 dt=0.004 steps=1000 t_steps=0.278898s diag=1.08117s
+[sweep] collapse n=16384 seed=3 e04d/f32 dt=0.004 steps=1000 t_steps=0.332031s diag=1.07678s
+[sweep] collapse n=16384 seed=3 k8/f32 dt=0.004 steps=1000 t_steps=0.288874s diag=1.07933s
+[sweep] collapse n=16384 seed=3 p32/f32 dt=0.004 steps=1000 t_steps=0.260055s diag=1.0748s
+[sweep] collapse n=16384 seed=3 e04/f32 dt=0.002 steps=2000 t_steps=0.555594s diag=1.06885s
+[sweep] collapse n=16384 seed=3 e04d/f32 dt=0.002 steps=2000 t_steps=0.663532s diag=1.07651s
+[sweep] collapse n=16384 seed=3 k8/f32 dt=0.002 steps=2000 t_steps=0.578859s diag=1.09412s
+[sweep] collapse n=16384 seed=3 p32/f32 dt=0.002 steps=2000 t_steps=0.516753s diag=1.08647s
+[sweep] collapse n=16384 seed=3 e04/f32 dt=0.001 steps=4000 t_steps=1.11674s diag=1.08955s
+[sweep] collapse n=16384 seed=3 e04d/f32 dt=0.001 steps=4000 t_steps=1.32754s diag=1.09351s
+[sweep] collapse n=16384 seed=3 k8/f32 dt=0.001 steps=4000 t_steps=1.15669s diag=1.09889s
+[sweep] collapse n=16384 seed=3 p32/f32 dt=0.001 steps=4000 t_steps=1.0391s diag=1.08467s
+[sweep] collapse n=16384 seed=3 e04/f32 dt=0.0005 steps=8000 t_steps=2.25935s diag=1.08483s
+[sweep] collapse n=16384 seed=3 e04d/f32 dt=0.0005 steps=8000 t_steps=2.67754s diag=1.09561s
+[sweep] collapse n=16384 seed=3 k8/f32 dt=0.0005 steps=8000 t_steps=2.33747s diag=1.10517s
+[sweep] collapse n=16384 seed=3 p32/f32 dt=0.0005 steps=8000 t_steps=2.09102s diag=1.12176s
+[sweep] collapse n=16384 seed=3 e04/f64 dt=0.004 steps=1000 t_steps=0.281087s diag=2.03403s
+[sweep] collapse n=16384 seed=3 k8/f64 dt=0.004 steps=1000 t_steps=0.29049s diag=2.02568s
+[sweep] collapse n=16384 seed=3 p32/f64 dt=0.004 steps=1000 t_steps=0.260452s diag=2.025s
+[sweep] collapse n=16384 seed=3 f64/f64 dt=0.004 steps=1000 t_steps=22.4258s diag=1.09819s
+[sweep] collapse n=16384 seed=3 e04/f64 dt=0.002 steps=2000 t_steps=0.558237s diag=2.025s
+[sweep] collapse n=16384 seed=3 k8/f64 dt=0.002 steps=2000 t_steps=0.578634s diag=2.04126s
+[sweep] collapse n=16384 seed=3 p32/f64 dt=0.002 steps=2000 t_steps=0.518444s diag=2.03929s
+[sweep] collapse n=16384 seed=3 f64/f64 dt=0.002 steps=2000 t_steps=44.7225s diag=1.0894s
+[sweep] collapse n=16384 seed=3 e04/f64 dt=0.001 steps=4000 t_steps=1.11531s diag=2.03839s
+[sweep] collapse n=16384 seed=3 k8/f64 dt=0.001 steps=4000 t_steps=1.15494s diag=2.05158s
+[sweep] collapse n=16384 seed=3 p32/f64 dt=0.001 steps=4000 t_steps=1.037s diag=2.05567s
+[sweep] collapse n=16384 seed=3 f64/f64 dt=0.001 steps=4000 t_steps=89.4421s diag=1.10255s
+[sweep] collapse n=16384 seed=3 e04/f64 dt=0.0005 steps=8000 t_steps=2.2425s diag=2.05106s
+[sweep] collapse n=16384 seed=3 k8/f64 dt=0.0005 steps=8000 t_steps=2.32393s diag=2.05479s
+[sweep] collapse n=16384 seed=3 p32/f64 dt=0.0005 steps=8000 t_steps=2.08627s diag=2.06338s
+[sweep] collapse n=16384 seed=3 f64/f64 dt=0.0005 steps=8000 t_steps=178.892s diag=1.09431s
+== demonstration N=100000
+[sweep] collapse n=100000 seed=1 e00/f32 dt=0.002 steps=2000 t_steps=24.2217s diag=29.0064s
+[sweep] collapse n=100000 seed=1 e04/f32 dt=0.002 steps=2000 t_steps=16.094s diag=29.0348s
+[sweep] collapse n=100000 seed=1 e04d/f32 dt=0.002 steps=2000 t_steps=18.6595s diag=29.1006s
+[sweep] collapse n=100000 seed=1 k8/f32 dt=0.002 steps=2000 t_steps=16.0953s diag=29.0355s
+[sweep] collapse n=100000 seed=1 p32/f32 dt=0.002 steps=2000 t_steps=21.0359s diag=29.1498s
+[sweep] collapse n=100000 seed=1 e00/f32 dt=0.001 steps=4000 t_steps=48.9336s diag=29.0749s
+[sweep] collapse n=100000 seed=1 e04/f32 dt=0.001 steps=4000 t_steps=31.0734s diag=28.9815s
+[sweep] collapse n=100000 seed=1 e04d/f32 dt=0.001 steps=4000 t_steps=37.6789s diag=29.0303s
+[sweep] collapse n=100000 seed=1 k8/f32 dt=0.001 steps=4000 t_steps=32.656s diag=29.0599s
+[sweep] collapse n=100000 seed=1 p32/f32 dt=0.001 steps=4000 t_steps=42.7738s diag=29.2488s
+[sweep] plummer n=100000 seed=1 e00/f32 dt=0.01 steps=1000 t_steps=12.0534s diag=29.0265s
+[sweep] plummer n=100000 seed=1 e04/f32 dt=0.01 steps=1000 t_steps=7.8815s diag=28.9961s
+[sweep] plummer n=100000 seed=1 e04d/f32 dt=0.01 steps=1000 t_steps=9.13908s diag=28.9889s
+[sweep] plummer n=100000 seed=1 k8/f32 dt=0.01 steps=1000 t_steps=7.8705s diag=29.0328s
+[sweep] plummer n=100000 seed=1 p32/f32 dt=0.01 steps=1000 t_steps=10.2748s diag=29.1452s
+[sweep] plummer n=100000 seed=1 e00/f32 dt=0.005 steps=2000 t_steps=24.2672s diag=29.055s
+[sweep] plummer n=100000 seed=1 e04/f32 dt=0.005 steps=2000 t_steps=15.4239s diag=28.9868s
+[sweep] plummer n=100000 seed=1 e04d/f32 dt=0.005 steps=2000 t_steps=18.5881s diag=29.0168s
+[sweep] plummer n=100000 seed=1 k8/f32 dt=0.005 steps=2000 t_steps=16.0558s diag=28.9752s
+[sweep] plummer n=100000 seed=1 p32/f32 dt=0.005 steps=2000 t_steps=21.0273s diag=29.17s
+== performance (no diagnostics in timed loops)
+[perf] rep 0 n=1024 e00 step 0.0500609 ms, force 0.050688 ms
+[perf] rep 0 n=1024 e04 step 0.0196833 ms, force 0.020064 ms
+[perf] rep 0 n=1024 e04d step 0.022999 ms, force 0.022528 ms
+[perf] rep 0 n=1024 k8 step 0.020325 ms, force 0.02048 ms
+[perf] rep 0 n=1024 p32 step 0.00748661 ms, force 0.007168 ms
+[perf] rep 0 n=16384 e00 step 0.871918 ms, force 0.872064 ms
+[perf] rep 0 n=16384 e04 step 0.295046 ms, force 0.296544 ms
+[perf] rep 0 n=16384 e04d step 0.343383 ms, force 0.343648 ms
+[perf] rep 0 n=16384 k8 step 0.30397 ms, force 0.304704 ms
+[perf] rep 0 n=16384 p32 step 0.28072 ms, force 0.281216 ms
+[perf] rep 0 n=100000 e00 step 12.2627 ms, force 12.2843 ms
+[perf] rep 0 n=100000 e04 step 8.25049 ms, force 8.27229 ms
+[perf] rep 0 n=100000 e04d step 9.52442 ms, force 9.54307 ms
+[perf] rep 0 n=100000 k8 step 8.24626 ms, force 8.26518 ms
+[perf] rep 0 n=100000 p32 step 10.8 ms, force 10.8425 ms
+[perf] rep 1 n=1024 e04 step 0.0196876 ms, force 0.020064 ms
+[perf] rep 1 n=1024 e04d step 0.0229994 ms, force 0.022112 ms
+[perf] rep 1 n=1024 k8 step 0.0203258 ms, force 0.020064 ms
+[perf] rep 1 n=1024 p32 step 0.00879491 ms, force 0.00688 ms
+[perf] rep 1 n=1024 e00 step 0.0500634 ms, force 0.05072 ms
+[perf] rep 1 n=16384 e04 step 0.295917 ms, force 0.296544 ms
+[perf] rep 1 n=16384 e04d step 0.344886 ms, force 0.344672 ms
+[perf] rep 1 n=16384 k8 step 0.304881 ms, force 0.306656 ms
+[perf] rep 1 n=16384 p32 step 0.281626 ms, force 0.282208 ms
+[perf] rep 1 n=16384 e00 step 0.875274 ms, force 0.876064 ms
+[perf] rep 1 n=100000 e04 step 8.25678 ms, force 8.2776 ms
+[perf] rep 1 n=100000 e04d step 9.53314 ms, force 9.55843 ms
+[perf] rep 1 n=100000 k8 step 8.26095 ms, force 8.27846 ms
+[perf] rep 1 n=100000 p32 step 10.8337 ms, force 10.8558 ms
+[perf] rep 1 n=100000 e00 step 12.2884 ms, force 12.3192 ms
+[perf] rep 2 n=1024 e04d step 0.0230042 ms, force 0.022112 ms
+[perf] rep 2 n=1024 k8 step 0.0203272 ms, force 0.020064 ms
+[perf] rep 2 n=1024 p32 step 0.00851805 ms, force 0.006144 ms
+[perf] rep 2 n=1024 e00 step 0.0499724 ms, force 0.050688 ms
+[perf] rep 2 n=1024 e04 step 0.0196817 ms, force 0.020064 ms
+[perf] rep 2 n=16384 e04d step 0.344194 ms, force 0.345504 ms
+[perf] rep 2 n=16384 k8 step 0.304804 ms, force 0.30576 ms
+[perf] rep 2 n=16384 p32 step 0.281427 ms, force 0.28224 ms
+[perf] rep 2 n=16384 e00 step 0.875285 ms, force 0.876 ms
+[perf] rep 2 n=16384 e04 step 0.296047 ms, force 0.296928 ms
+[perf] rep 2 n=100000 e04d step 9.53618 ms, force 9.5625 ms
+[perf] rep 2 n=100000 k8 step 8.25731 ms, force 8.28051 ms
+[perf] rep 2 n=100000 p32 step 10.813 ms, force 10.8416 ms
+[perf] rep 2 n=100000 e00 step 12.2819 ms, force 12.3131 ms
+[perf] rep 2 n=100000 e04 step 8.264 ms, force 8.28253 ms
+== Nsight Systems (one perf pass, N=100000 and 1024)
+== compute-sanitizer (short runs: every kernel, both state precisions, diagnostics, snapshots)
+racecheck: exit 0
+synccheck: exit 0
+memcheck: exit 0
+initcheck: exit 0
+memcheck check-mode: exit 0
+done

@@ -1,0 +1,6 @@
+[sweep] plummer n=100000 seed=1 e04/f64 dt=0.005 steps=2000 t_steps=16.0547s diag=57.6379s
+[sweep] plummer n=100000 seed=1 k8/f64 dt=0.005 steps=2000 t_steps=16.0265s diag=57.6726s
+[sweep] plummer n=100000 seed=1 p32/f64 dt=0.005 steps=2000 t_steps=20.9611s diag=57.8101s
+[sweep] collapse n=100000 seed=1 e04/f64 dt=0.002 steps=2000 t_steps=16.0577s diag=57.6523s
+[sweep] collapse n=100000 seed=1 k8/f64 dt=0.002 steps=2000 t_steps=16.0421s diag=57.634s
+[sweep] collapse n=100000 seed=1 p32/f64 dt=0.002 steps=2000 t_steps=21.0012s diag=57.8315s

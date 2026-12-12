@@ -1,0 +1,202 @@
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = build/e07_main.o build/e07_e00k.o build/e07_e05k.o build/e07_e04d.o build/e07_e06k.o 
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e07_sim.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main3k64I6float4EEvP7double4PKT_id:
+  REG:18 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main3k64I7double4EEvPS1_PKT_id:
+  REG:20 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main4kd64I6float4EEvP7double4S3_PKT_PS1_idd:
+  REG:32 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main4kd64I7double4EEvPS1_S2_PKT_P6float4idd:
+  REG:30 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main3k32EP6float4PKS0_if:
+  REG:14 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main4kd32EP6float4S1_PKS0_iff:
+  REG:22 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:932 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main6to_f64EPK6float4P7double4i:
+  REG:22 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:916 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main9force_f64EPK7double4PS0_id:
+  REG:46 STACK:0 SHARED:9216 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = src/e07_sim.cu
+ptxasOptions = -v  --generate-line-info 
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e07_e00k.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _ZN4e00k13gravity_naiveEPK6float4PS0_if:
+  REG:40 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = src/e07_e00k.cu
+ptxasOptions = -v  --generate-line-info 
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e05_kernels.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _ZN3e059naive_accILi16ELi16EEEvPK6float4PS1_if:
+  REG:80 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059naive_accILi4ELi16EEEvPK6float4PS1_if:
+  REG:48 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059naive_accILi1ELi16EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi8ELi8EEEvPK6float4PS1_if:
+  REG:48 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi4ELi4EEEvPK6float4PS1_if:
+  REG:38 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi2ELi2EEEvPK6float4PS1_if:
+  REG:28 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi16ELi16EEEvPK6float4PS1_if:
+  REG:72 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi8ELi16EEEvPK6float4PS1_if:
+  REG:56 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi4ELi16EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi2ELi16EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi1ELi16EEEvPK6float4PS1_if:
+  REG:39 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi1ELi8EEEvPK6float4PS1_if:
+  REG:39 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi1ELi4EEEvPK6float4PS1_if:
+  REG:38 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi1ELi2EEEvPK6float4PS1_if:
+  REG:28 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi1ELi1EEEvPK6float4PS1_if:
+  REG:19 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN8e05_base21gravity_tiled_nocheckEPK6float4PS0_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN8e05_base21gravity_naive_nocheckEPK6float4PS0_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = src/e05_kernels.cu
+ptxasOptions = -v  --generate-line-info 
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e04_kernels_default.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _ZN9k_default21gravity_tiled_nocheckEPK6float4PS0_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN9k_default21gravity_naive_nocheckEPK6float4PS0_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = src/e04_kernels_default.cu
+ptxasOptions = -v  --generate-line-info 
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e06_kernels.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _ZN3e0610coop_tiledILi32EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e0610coop_tiledILi16EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e0610coop_tiledILi8EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e0610coop_tiledILi4EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e0610coop_tiledILi2EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e0610coop_tiledILi1EEEvPK6float4PS1_if:
+  REG:38 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e0610coop_naiveILi32EEEvPK6float4PS1_if:
+  REG:36 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e0610coop_naiveILi16EEEvPK6float4PS1_if:
+  REG:36 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e0610coop_naiveILi8EEEvPK6float4PS1_if:
+  REG:36 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e0610coop_naiveILi4EEEvPK6float4PS1_if:
+  REG:36 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e0610coop_naiveILi2EEEvPK6float4PS1_if:
+  REG:36 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e0610coop_naiveILi1EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = src/e06_kernels.cu
+ptxasOptions = -v  --generate-line-info 

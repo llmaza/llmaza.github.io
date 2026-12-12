@@ -1,0 +1,7 @@
+========= COMPUTE-SANITIZER
+lattice16              N= 4096 within-K substantive 0  K1 1.15e-06 K2 6.35e-07 K4 4.20e-07 K8 2.95e-07 K16 1.40e-07  (0.6s)
+shell4096_interior64   N= 4160 within-K substantive 0  K1 1.31e-06 K2 5.86e-07 K4 3.23e-07 K8 2.12e-07 K16 1.50e-07  (0.4s)
+plummer16384           N=16384 within-K substantive 0  K1 1.87e-06 K2 9.28e-07 K4 4.67e-07 K8 2.38e-07 K16 1.23e-07  (2.7s)
+two_clusters16384      N=16384 within-K substantive 0  K1 6.86e-05 K2 3.65e-05 K4 4.15e-06 K8 1.57e-06 K16 1.30e-06  (2.7s)
+inversion16384         N=16384 within-K substantive 0  K1 1.86e-06 K2 9.42e-07 K4 4.81e-07 K8 2.50e-07 K16 1.39e-07  (2.7s)
+========= ERROR SUMMARY: 0 errors

@@ -1,0 +1,38 @@
++ cd /root/cosmos-exp03-exec
++ T=345476
++ nvidia-smi --query-gpu=timestamp,clocks.sm,temperature.gpu,power.draw,utilization.gpu --format=csv,nounits -lms 200
++ bash benchmarks/e08_window.sh /workspace/cosmos-exp03/results/e08
+## rep=1 program=sample n=100000 iterations=10
+100096 bodies, total time for 10 iterations: 83.263 ms
+## rep=1 program=harness n=100000 steps=10
+[step] N=100000 nvfused:256        median 8.34089 ms/step  119.9 steps/s
+## rep=1 program=sample n=100000 iterations=100
+100096 bodies, total time for 100 iterations: 887.777 ms
+## rep=1 program=harness n=100000 steps=100
+[step] N=100000 nvfused:256        median 8.88377 ms/step  112.6 steps/s
+## rep=2 program=sample n=100000 iterations=10
+100096 bodies, total time for 10 iterations: 83.241 ms
+## rep=2 program=harness n=100000 steps=10
+[step] N=100000 nvfused:256        median 8.34499 ms/step  119.8 steps/s
+## rep=2 program=sample n=100000 iterations=100
+100096 bodies, total time for 100 iterations: 887.516 ms
+## rep=2 program=harness n=100000 steps=100
+[step] N=100000 nvfused:256        median 8.88118 ms/step  112.6 steps/s
+## rep=3 program=sample n=100000 iterations=10
+100096 bodies, total time for 10 iterations: 83.063 ms
+## rep=3 program=harness n=100000 steps=10
+[step] N=100000 nvfused:256        median 8.35687 ms/step  119.7 steps/s
+## rep=3 program=sample n=100000 iterations=100
+100096 bodies, total time for 100 iterations: 888.324 ms
+## rep=3 program=harness n=100000 steps=100
+[step] N=100000 nvfused:256        median 8.88932 ms/step  112.5 steps/s
++ bash benchmarks/e08_repro.sh /root/e08repro_work /workspace/cosmos-exp03/results/e08/repro
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+  File "<stdin>", line 8, in cmp_hashes
+  File "<stdin>", line 4, in load
+FileNotFoundError: [Errno 2] No such file or directory: '/root/cosmos-exp03-exec/results/e07/sweep_plummer1k.jsonl'
++ python3 benchmarks/e07_render.py /workspace/cosmos-exp03/results/e07/snapshots /root/e08render
++ kill 345476
++ echo POSTDONE
+POSTDONE

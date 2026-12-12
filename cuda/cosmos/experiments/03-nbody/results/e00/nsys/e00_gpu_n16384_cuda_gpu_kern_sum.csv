@@ -1,0 +1,2 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+100.0,19759619,23,859113.9,859617.0,850434,864546,4000.6,"<unnamed>::gravity_naive(const float4 *, float4 *, int, float)"

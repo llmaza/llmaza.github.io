@@ -1,0 +1,47 @@
+naive64/two_body/gpu_vs_exact                                     2.216e-07  tol  4.0e-06  PASS
+naive128/two_body/gpu_vs_exact                                    2.216e-07  tol  4.0e-06  PASS
+naive256/two_body/gpu_vs_exact                                    2.216e-07  tol  4.0e-06  PASS
+tiled64/two_body/gpu_vs_exact                                     2.216e-07  tol  4.0e-06  PASS
+tiled128/two_body/gpu_vs_exact                                    2.216e-07  tol  4.0e-06  PASS
+tiled256/two_body/gpu_vs_exact                                    2.216e-07  tol  4.0e-06  PASS
+analytic + partial-tile checks: 246, all pass: yes
+N=   256  block   64  tiled vs naive differing floats: 0
+N=   256  block  128  tiled vs naive differing floats: 0
+N=   256  block  256  tiled vs naive differing floats: 0
+N=   256  tiled256 vs fp64: rel_l2=2.514e-07 max_abs=6.819e-07  (0.0s)
+N=   512  block   64  tiled vs naive differing floats: 0
+N=   512  block  128  tiled vs naive differing floats: 0
+N=   512  block  256  tiled vs naive differing floats: 0
+N=   512  tiled256 vs fp64: rel_l2=3.369e-07 max_abs=5.537e-07  (0.0s)
+N=  1024  block   64  tiled vs naive differing floats: 0
+N=  1024  block  128  tiled vs naive differing floats: 0
+N=  1024  block  256  tiled vs naive differing floats: 0
+N=  1024  tiled256 vs fp64: rel_l2=4.590e-07 max_abs=8.875e-07  (0.0s)
+N=  2048  block   64  tiled vs naive differing floats: 0
+N=  2048  block  128  tiled vs naive differing floats: 0
+N=  2048  block  256  tiled vs naive differing floats: 0
+N=  2048  tiled256 vs fp64: rel_l2=6.716e-07 max_abs=1.404e-06  (0.0s)
+N=  4096  block   64  tiled vs naive differing floats: 0
+N=  4096  block  128  tiled vs naive differing floats: 0
+N=  4096  block  256  tiled vs naive differing floats: 0
+N=  4096  tiled256 vs fp64: rel_l2=9.361e-07 max_abs=2.015e-06  (0.1s)
+N=  8192  block   64  tiled vs naive differing floats: 0
+N=  8192  block  128  tiled vs naive differing floats: 0
+N=  8192  block  256  tiled vs naive differing floats: 0
+N=  8192  tiled256 vs fp64: rel_l2=1.312e-06 max_abs=3.117e-06  (0.5s)
+N= 16384  block   64  tiled vs naive differing floats: 0
+N= 16384  block  128  tiled vs naive differing floats: 0
+N= 16384  block  256  tiled vs naive differing floats: 0
+N= 16384  tiled256 vs fp64: rel_l2=1.876e-06 max_abs=4.770e-06  (1.8s)
+N= 32768  block   64  tiled vs naive differing floats: 0
+N= 32768  block  128  tiled vs naive differing floats: 0
+N= 32768  block  256  tiled vs naive differing floats: 0
+N= 32768  tiled256 vs fp64: rel_l2=2.642e-06 max_abs=6.461e-06  (0.4s)
+N= 65536  block   64  tiled vs naive differing floats: 0
+N= 65536  block  128  tiled vs naive differing floats: 0
+N= 65536  block  256  tiled vs naive differing floats: 0
+N= 65536  tiled256 vs fp64: rel_l2=3.713e-06 max_abs=7.967e-06  (1.6s)
+N=100000  block   64  tiled vs naive differing floats: 0
+N=100000  block  128  tiled vs naive differing floats: 0
+N=100000  block  256  tiled vs naive differing floats: 0
+N=100000  tiled256 vs fp64: rel_l2=4.586e-06 max_abs=1.097e-05  (3.6s)

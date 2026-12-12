@@ -1,0 +1,1 @@
+Nsight Compute: unavailable (ERR_NVGPUCTRPERM on this pod; not bypassed). See profiling/toolchain_check_2026-12-09.md

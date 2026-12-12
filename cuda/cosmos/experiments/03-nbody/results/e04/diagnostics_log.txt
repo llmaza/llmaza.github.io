@@ -1,0 +1,10 @@
+far_pair_r1e12             fp64 a0.x=1.0000e-24    naive_nc 1.0000e-24  naive_nc_ftz 1.0000e-24  tiled_nc 1.0000e-24  tiled_nc_ftz 1.0000e-24   substantive diffs (all pairs, all blocks): 0
+far_pair_r3e12             fp64 a0.x=1.1111e-25    naive_nc 1.1111e-25  naive_nc_ftz 1.1111e-25  tiled_nc 1.1111e-25  tiled_nc_ftz 1.1111e-25   substantive diffs (all pairs, all blocks): 0
+far_pair_r1e13             fp64 a0.x=1.0000e-26    naive_nc 1.0000e-26  naive_nc_ftz 0.0000e+00  tiled_nc 1.0000e-26  tiled_nc_ftz 0.0000e+00   substantive diffs (all pairs, all blocks): 12
+far_pair_r1e14             fp64 a0.x=1.0000e-28    naive_nc 1.0005e-28  naive_nc_ftz 0.0000e+00  tiled_nc 1.0005e-28  tiled_nc_ftz 0.0000e+00   substantive diffs (all pairs, all blocks): 12
+far_pair_r1e16             fp64 a0.x=1.0000e-32    naive_nc 0.0000e+00  naive_nc_ftz 0.0000e+00  tiled_nc 0.0000e+00  tiled_nc_ftz 0.0000e+00   substantive diffs (all pairs, all blocks): 0
+subnormal_offsets_1e-39    fp64 a0.x=1.9375e-33    naive_nc 1.9375e-33  naive_nc_ftz 1.6797e-33  tiled_nc 1.9375e-33  tiled_nc_ftz 1.6797e-33   substantive diffs (all pairs, all blocks): 576
+subnormal_masses_1e-39     fp64 a0.x=-7.7722e-38   naive_nc -7.7722e-38  naive_nc_ftz 0.0000e+00  tiled_nc -7.7722e-38  tiled_nc_ftz 0.0000e+00   substantive diffs (all pairs, all blocks): 4608
+tiny_offsets_1e-20         fp64 a0.x=3.9375e-14    naive_nc 3.9375e-14  naive_nc_ftz 3.9375e-14  tiled_nc 3.9375e-14  tiled_nc_ftz 3.9375e-14   substantive diffs (all pairs, all blocks): 0
+tiny_offsets_1e-30         fp64 a0.x=3.9375e-24    naive_nc 3.9375e-24  naive_nc_ftz 3.9375e-24  tiled_nc 3.9375e-24  tiled_nc_ftz 3.9375e-24   substantive diffs (all pairs, all blocks): 0
+near_coincident_ulp        fp64 a0.x=1.1735e-01    naive_nc 1.1735e-01  naive_nc_ftz 1.1735e-01  tiled_nc 1.1735e-01  tiled_nc_ftz 1.1735e-01   substantive diffs (all pairs, all blocks): 0

@@ -1,0 +1,7 @@
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.1.1.0 (build 35528883) (public-release)
+==PROF== Connected to process 345422 (/root/cosmos-exp03-exec/build/e08_compare)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+[force] cube N=  1024 nv_b256      median 0.2627 ms  4.0 G/s  relL2 4.590e-07
+==PROF== Disconnected from process 345422

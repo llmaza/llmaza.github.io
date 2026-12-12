@@ -1,0 +1,92 @@
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e03_microbench.cu 
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e03_microbench.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main12k_ilp_sharedILi8EEEvPKjiS2_iiPmPj:
+  REG:22 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main12k_ilp_sharedILi4EEEvPKjiS2_iiPmPj:
+  REG:18 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main12k_ilp_sharedILi2EEEvPKjiS2_iiPmPj:
+  REG:15 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main12k_ilp_sharedILi1EEEvPKjiS2_iiPmPj:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main12k_ilp_globalILi8EEEvPKmiiiPmS3_:
+  REG:38 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:936 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main12k_ilp_globalILi4EEEvPKmiiiPmS3_:
+  REG:29 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:936 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main12k_ilp_globalILi2EEEvPKmiiiPmS3_:
+  REG:18 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:936 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main12k_ilp_globalILi1EEEvPKmiiiPmS3_:
+  REG:12 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:936 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main7k_chaseILi6EEEvmiiiPmS1_S1_:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main7k_chaseILi5EEEvmiiiPmS1_S1_:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main7k_chaseILi4EEEvmiiiPmS1_S1_:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main7k_chaseILi3EEEvmiiiPmS1_S1_:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main7k_chaseILi2EEEvmiiiPmS1_S1_:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main7k_chaseILi1EEEvmiiiPmS1_S1_:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main7k_chaseILi0EEEvmiiiPmS1_S1_:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main8k_sharedILi4EEEvPKjiS2_iiPmS3_Pj:
+  REG:38 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main8k_sharedILi1EEEvPKjiS2_iiPmS3_Pj:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main10k_ctrl_aluILi5EEEviiPmS1_Pf:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main10k_ctrl_aluILi4EEEviiPmS1_Pf:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main10k_ctrl_aluILi3EEEviiPmS1_Pf:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main10k_ctrl_aluILi2EEEviiPmS1_Pf:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main10k_ctrl_aluILi1EEEviiPmS1_Pf:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main10k_ctrl_aluILi0EEEviiPmS1_Pf:
+  REG:18 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main7k_buildEPcPKmPKjm:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main7k_flushEPK5uint4mPj:
+  REG:14 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main15k_stream_globalEmiPmS0_S0_:
+  REG:22 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:936 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main12k_tlp_sharedEPKjiS1_iiPmPj:
+  REG:16 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:944 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main12k_tlp_globalEPKmiiiPmS2_:
+  REG:19 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:936 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN46_GLOBAL__N__a425cc34_17_e03_microbench_cu_main12k_ctrl_clockEiPm:
+  REG:10 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:912 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = src/e03_microbench.cu
+ptxasOptions = -v  --generate-line-info 

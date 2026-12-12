@@ -1,0 +1,231 @@
+mkdir -p build results/e07/compiler
+nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" -Xptxas -v -c src/e07_sim.cu -o build/e07_main.o 2>&1 | tee results/e07/compiler/ptxas_verbose_harness.txt
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main3k64I6float4EEvP7double4PKT_id' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main3k64I6float4EEvP7double4PKT_id
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers
+ptxas info    : Compile time = 4.315 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main3k64I7double4EEvPS1_PKT_id' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main3k64I7double4EEvPS1_PKT_id
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 20 registers, used 0 barriers
+ptxas info    : Compile time = 1.736 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main4kd64I6float4EEvP7double4S3_PKT_PS1_idd' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main4kd64I6float4EEvP7double4S3_PKT_PS1_idd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers
+ptxas info    : Compile time = 2.338 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main4kd64I7double4EEvPS1_S2_PKT_P6float4idd' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main4kd64I7double4EEvPS1_S2_PKT_P6float4idd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, used 0 barriers
+ptxas info    : Compile time = 1.891 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main3k32EP6float4PKS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main3k32EP6float4PKS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers
+ptxas info    : Compile time = 1.222 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main4kd32EP6float4S1_PKS0_iff' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main4kd32EP6float4S1_PKS0_iff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers
+ptxas info    : Compile time = 1.554 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main6to_f64EPK6float4P7double4i' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main6to_f64EPK6float4P7double4i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers
+ptxas info    : Compile time = 1.235 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main9force_f64EPK7double4PS0_id' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__2b27563e_10_e07_sim_cu_main9force_f64EPK7double4PS0_id
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 46 registers, used 1 barriers, 8192 bytes smem
+ptxas info    : Compile time = 33.079 ms
+mkdir -p build results/e07/compiler
+sed -n '/^__global__ void gravity_naive/,/^}/p' src/e00_baseline.cu > build/e07_e00_gravity_naive.inc
+sed -n '/^__global__ void gravity_naive/,/^}/p' src/nbody.cu > build/e07_nbody_gravity_naive.txt
+{ echo "E00 kernel extracted from src/e00_baseline.cu: $(wc -l < build/e07_e00_gravity_naive.inc) lines"; \
+  if cmp -s build/e07_e00_gravity_naive.inc build/e07_nbody_gravity_naive.txt; then echo "identical to gravity_naive in src/nbody.cu: yes"; \
+  else echo "identical to gravity_naive in src/nbody.cu: NO"; fi; } > results/e07/compiler/e00_kernel_extract_check.txt
+nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" -Ibuild -Xptxas -v -c src/e07_e00k.cu -o build/e07_e00k.o 2>&1 | tee results/e07/compiler/ptxas_verbose_e00.txt
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN4e00k13gravity_naiveEPK6float4PS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN4e00k13gravity_naiveEPK6float4PS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 14.073 ms
+mkdir -p build results/e07/compiler
+nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" -ftz=true -Xptxas -v -c src/e05_kernels.cu -o build/e07_e05k.o 2>&1 | tee results/e07/compiler/ptxas_verbose_e05.txt
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN3e059naive_accILi16ELi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059naive_accILi16ELi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, used 0 barriers
+ptxas info    : Compile time = 26.871 ms
+ptxas info    : Compiling entry function '_ZN3e059naive_accILi4ELi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059naive_accILi4ELi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers
+ptxas info    : Compile time = 17.953 ms
+ptxas info    : Compiling entry function '_ZN3e059naive_accILi1ELi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059naive_accILi1ELi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 16.384 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi8ELi8EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi8ELi8EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers
+ptxas info    : Compile time = 12.005 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi4ELi4EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi4ELi4EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers
+ptxas info    : Compile time = 6.870 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi2ELi2EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi2ELi2EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 28 registers, used 1 barriers
+ptxas info    : Compile time = 4.628 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi16ELi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi16ELi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, used 1 barriers
+ptxas info    : Compile time = 22.330 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi8ELi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi8ELi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 1 barriers
+ptxas info    : Compile time = 19.912 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi4ELi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi4ELi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 18.310 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi2ELi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi2ELi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 17.544 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi1ELi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi1ELi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers
+ptxas info    : Compile time = 16.843 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi1ELi8EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi1ELi8EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers
+ptxas info    : Compile time = 9.672 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi1ELi4EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi1ELi4EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers
+ptxas info    : Compile time = 6.186 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi1ELi2EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi1ELi2EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 28 registers, used 1 barriers
+ptxas info    : Compile time = 4.512 ms
+ptxas info    : Compiling entry function '_ZN3e059tiled_accILi1ELi1EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e059tiled_accILi1ELi1EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, used 1 barriers
+ptxas info    : Compile time = 3.444 ms
+ptxas info    : Compiling entry function '_ZN8e05_base21gravity_tiled_nocheckEPK6float4PS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN8e05_base21gravity_tiled_nocheckEPK6float4PS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 6.426 ms
+ptxas info    : Compiling entry function '_ZN8e05_base21gravity_naive_nocheckEPK6float4PS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN8e05_base21gravity_naive_nocheckEPK6float4PS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 4.908 ms
+mkdir -p build results/e07/compiler
+nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" -Xptxas -v -c src/e04_kernels_default.cu -o build/e07_e04d.o 2>&1 | tee results/e07/compiler/ptxas_verbose_e04_default.txt
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN9k_default21gravity_tiled_nocheckEPK6float4PS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN9k_default21gravity_tiled_nocheckEPK6float4PS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 10.246 ms
+ptxas info    : Compiling entry function '_ZN9k_default21gravity_naive_nocheckEPK6float4PS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN9k_default21gravity_naive_nocheckEPK6float4PS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 6.735 ms
+mkdir -p build results/e07/compiler
+nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" -ftz=true -Xptxas -v -c src/e06_kernels.cu -o build/e07_e06k.o 2>&1 | tee results/e07/compiler/ptxas_verbose_e06.txt
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi32EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi32EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 10.371 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 8.321 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi8EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi8EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 7.349 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi4EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi4EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 6.925 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi2EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi2EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 6.746 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi1EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi1EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers
+ptxas info    : Compile time = 6.223 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi32EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi32EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 6.044 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 5.895 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi8EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi8EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 5.743 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi4EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi4EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 5.585 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi2EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi2EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 5.452 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi1EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi1EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 5.115 ms
+nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" build/e07_main.o build/e07_e00k.o build/e07_e05k.o build/e07_e04d.o build/e07_e06k.o -o build/e07_sim -lgomp
+cuobjdump -sass build/e07_main.o > results/e07/compiler/e07_harness.sass
+cuobjdump -sass build/e07_e00k.o > results/e07/compiler/e07_e00k.sass
+cuobjdump -res-usage build/e07_sim > results/e07/compiler/resource_usage.txt
+nvcc --version > results/e07/compiler/nvcc_version.txt
+{ echo "e00:     nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" -Ibuild -Xptxas -v -c src/e07_e00k.cu"; \
+  echo "e05:     nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" -ftz=true -Xptxas -v -c src/e05_kernels.cu"; \
+  echo "e04d:    nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" -Xptxas -v -c src/e04_kernels_default.cu"; \
+  echo "e06:     nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" -ftz=true -Xptxas -v -c src/e06_kernels.cu"; \
+  echo "harness: nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" -Xptxas -v -c src/e07_sim.cu"; \
+  echo "link:    nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler "-O3 -march=native -fopenmp" *.o -o build/e07_sim -lgomp"; } > results/e07/compiler/build_command.txt

@@ -1,0 +1,11 @@
+ptxas info    : 3 bytes gmem
+ptxas info    : Compiling entry function '_ZN5nvftz15integrateBodiesIfEEvPNS_4vec4IT_E4TypeES5_S5_jjffi' for 'sm_120'
+ptxas info    : Function properties for _ZN5nvftz15integrateBodiesIfEEvPNS_4vec4IT_E4TypeES5_S5_jjffi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 69.718 ms
+ptxas info    : Compiling entry function '_ZN5nvftz9forceOnlyIfEEvPNS_4vec4IT_E4TypeES5_ji' for 'sm_120'
+ptxas info    : Function properties for _ZN5nvftz9forceOnlyIfEEvPNS_4vec4IT_E4TypeES5_ji
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 64.609 ms

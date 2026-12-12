@@ -1,0 +1,26 @@
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = /root/e08ext/cuda-samples/cpp/5_Domain_Specific/nbody/bodysystemcuda.cu
+ptxasOptions =  --generate-line-info 
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = /root/e08ext/cuda-samples/cpp/5_Domain_Specific/nbody/bodysystemcuda.cu
+
+Resource usage:
+ Common:
+  GLOBAL:3 CONSTANT[3]:16 CONSTANT[4]:24
+ Function _Z15integrateBodiesIdEvPN4vec4IT_E4TypeES4_S4_jjffi:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:940 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z15integrateBodiesIfEvPN4vec4IT_E4TypeES4_S4_jjffi:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:940 TEXTURE:0 SURFACE:0 SAMPLER:0

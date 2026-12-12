@@ -1,0 +1,768 @@
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e04_kernels_ftz.cu
+
+	code for sm_120
+	.target	sm_120
+
+		Function : _ZN5k_ftz21gravity_tiled_nocheckEPK6float4PS0_if
+	.headerflags	@"EF_CUDA_SM120 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM120)"
+        /*0000*/                   LDC R1, c[0x0][0x37c]                           &wr=0x0                  ?trans1;           /* 0x0000df00ff017b82 */
+                                                                                                                               /* 0x000e220000000800 */
+        /*0010*/                   S2R R3, SR_CTAID.X                              &wr=0x1                  ?trans1;           /* 0x0000000000037919 */
+                                                                                                                               /* 0x000e620000002500 */
+        /*0020*/                   LDCU UR10, c[0x0][0x360]                        &wr=0x1                  ?trans1;           /* 0x00006c00ff0a77ac */
+                                                                                                                               /* 0x000e620008000800 */
+        /*0030*/                   CS2R R8, SRZ                                                             ?trans1;           /* 0x0000000000087805 */
+                                                                                                                               /* 0x000fe2000001ff00 */
+        /*0040*/                   HFMA2 R10, -RZ, RZ, 0, 0                                                 ?trans1;           /* 0x00000000ff0a7431 */
+                                                                                                                               /* 0x000fe200000001ff */
+        /*0050*/                   S2R R2, SR_TID.X                                &wr=0x1                  ?trans1;           /* 0x0000000000027919 */
+                                                                                                                               /* 0x000e620000002100 */
+        /*0060*/                   LDCU UR4, c[0x0][0x390]                         &wr=0x2                  ?trans1;           /* 0x00007200ff0477ac */
+                                                                                                                               /* 0x000ea20008000800 */
+        /*0070*/                   LDCU.64 UR8, c[0x0][0x358]                      &wr=0x3                  ?trans1;           /* 0x00006b00ff0877ac */
+                                                                                                                               /* 0x000ee20008000a00 */
+        /*0080*/                   IMAD R0, R3, UR10, R2                           &req={1}                 ?trans1;           /* 0x0000000a03007c24 */
+                                                                                                                               /* 0x002fe2000f8e0202 */
+        /*0090*/                   MOV R3, UR4                                     &req={2}                 ?WAIT5_END_GROUP;  /* 0x0000000400037c02 */
+                                                                                                                               /* 0x004fca0008000f00 */
+        /*00a0*/                   ISETP.GE.AND P0, PT, R0, R3, PT                                          ?WAIT13_END_GROUP; /* 0x000000030000720c */
+                                                                                                                               /* 0x000fda0003f06270 */
+        /*00b0*/              @!P0 LDC.64 R12, c[0x0][0x380]                       &wr=0x1                  ?trans1;           /* 0x0000e000ff0c8b82 */
+                                                                                                                               /* 0x000e620000000a00 */
+        /*00c0*/                   CS2R R4, SRZ                                                             ?trans1;           /* 0x0000000000047805 */
+                                                                                                                               /* 0x000fe2000001ff00 */
+        /*00d0*/                   MOV R6, RZ                                                               ?trans1;           /* 0x000000ff00067202 */
+                                                                                                                               /* 0x000fe20000000f00 */
+        /*00e0*/              @!P0 IMAD.WIDE R12, R0, 0x10, R12                    &req={1}                 ?WAIT5_END_GROUP;  /* 0x00000010000c8825 */
+                                                                                                                               /* 0x002fca00078e020c */
+        /*00f0*/              @!P0 LDG.E.128.CONSTANT R8, desc[UR8][R12.64]        &req={3} &rd=0x1 &wr=0x5 ?trans1;           /* 0x000000080c088981 */
+                                                                                                                               /* 0x008362000c1e9d00 */
+        /*0100*/                   ISETP.GE.AND P0, PT, R3, 0x1, PT                                         ?WAIT13_END_GROUP; /* 0x000000010300780c */
+                                                                                                                               /* 0x000fda0003f06270 */
+        /*0110*/              @!P0 BRA 0xb20                                       &req={1,0}               ?trans5;           /* 0x0000000800808947 */
+                                                                                                                               /* 0x003fea0003800000 */
+        /*0120*/                   S2UR UR6, SR_CgaCtaId                           &wr=0x0                  ?trans1;           /* 0x00000000000679c3 */
+                                                                                                                               /* 0x000e220000008800 */
+        /*0130*/                   LDCU UR5, c[0x0][0x390]                         &wr=0x1                  ?trans1;           /* 0x00007200ff0577ac */
+                                                                                                                               /* 0x000e620008000800 */
+        /*0140*/                   MOV R6, RZ                                                               ?trans1;           /* 0x000000ff00067202 */
+                                                                                                                               /* 0x000fe20000000f00 */
+        /*0150*/                   CS2R R4, SRZ                                                             ?trans1;           /* 0x0000000000047805 */
+                                                                                                                               /* 0x000fe2000001ff00 */
+        /*0160*/                   UMOV UR4, 0x400                                                          ?trans1;           /* 0x0000040000047882 */
+                                                                                                                               /* 0x000fe20000000000 */
+        /*0170*/                   MOV R29, UR5                                    &req={1}                 ?trans1;           /* 0x00000005001d7c02 */
+                                                                                                                               /* 0x002fe20008000f00 */
+        /*0180*/                   ULEA UR6, UR6, UR4, 0x18                        &req={0}                 ?WAIT3_END_GROUP;  /* 0x0000000406067291 */
+                                                                                                                               /* 0x001fc6000f8ec0ff */
+        /*0190*/                   UMOV UR4, URZ                                                            ?WAIT3_END_GROUP;  /* 0x000000ff00047c82 */
+                                                                                                                               /* 0x000fc60008000000 */
+        /*01a0*/                   LEA R7, R2, UR6, 0x4                                                     ?WAIT7_END_GROUP;  /* 0x0000000602077c11 */
+                                                                                                                               /* 0x000fce000f8e20ff */
+        /*01b0*/                   LDC R3, c[0x0][0x390]                           &req={0} &wr=0x0         ?trans1;           /* 0x0000e400ff037b82 */
+                                                                                                                               /* 0x001e220000000800 */
+        /*01c0*/                   IADD3 R11, PT, PT, R2, UR4, RZ                  &req={5}                 ?WAIT5_END_GROUP;  /* 0x00000004020b7c10 */
+                                                                                                                               /* 0x020fca000fffe0ff */
+        /*01d0*/                   ISETP.GE.AND P0, PT, R11, R3, PT                &req={0}                 ?WAIT13_END_GROUP; /* 0x000000030b00720c */
+                                                                                                                               /* 0x001fda0003f06270 */
+        /*01e0*/              @!P0 LDC.64 R12, c[0x0][0x380]                       &wr=0x0                  ?trans2;           /* 0x0000e000ff0c8b82 */
+                                                                                                                               /* 0x000e240000000a00 */
+        /*01f0*/              @!P0 IMAD.WIDE R12, R11, 0x10, R12                   &req={0}                 ?WAIT6_END_GROUP;  /* 0x000000100b0c8825 */
+                                                                                                                               /* 0x001fcc00078e020c */
+        /*0200*/              @!P0 LDG.E.128.CONSTANT R12, desc[UR8][R12.64]       &wr=0x2                  ?trans1;           /* 0x000000080c0c8981 */
+                                                                                                                               /* 0x000ea2000c1e9d00 */
+        /*0210*/                   VIMNMX.S32 R16, R0, UR4, !PT                                             ?trans1;           /* 0x0000000400107c48 */
+                                                                                                                               /* 0x000fe2000ffe0100 */
+        /*0220*/                   BSSY.RECONVERGENT B0, 0xad0                                              ?trans2;           /* 0x000008a000007945 */
+                                                                                                                               /* 0x000fe40003800200 */
+        /*0230*/              @!P0 STS.128 [R7], R12                               &req={2} &rd=0x0         ?trans1;           /* 0x0000000c07008388 */
+                                                                                                                               /* 0x0041e20000000c00 */
+        /*0240*/                   BAR.SYNC.DEFER_BLOCKING 0x0                                              ?trans1;           /* 0x0000000000007b1d */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*0250*/                   ISETP.GE.AND P0, PT, R16, R3, PT                                         ?WAIT13_END_GROUP; /* 0x000000031000720c */
+                                                                                                                               /* 0x000fda0003f06270 */
+        /*0260*/               @P0 BRA 0xac0                                                                ?trans5;           /* 0x0000000800140947 */
+                                                                                                                               /* 0x000fea0003800000 */
+        /*0270*/                   VIMNMX.S32 R11, R29, UR10, PT                                            ?trans1;           /* 0x0000000a1d0b7c48 */
+                                                                                                                               /* 0x000fe2000bfe0100 */
+        /*0280*/                   UMOV UR5, URZ                                                            ?WAIT4_END_GROUP;  /* 0x000000ff00057c82 */
+                                                                                                                               /* 0x000fc80008000000 */
+        /*0290*/                   ISETP.GE.AND P1, PT, R11.reuse, 0x4, PT                                  ?trans1;           /* 0x000000040b00780c */
+                                                                                                                               /* 0x040fe20003f26270 */
+        /*02a0*/                   VIMNMX.S32 R28, R11, 0x1, !PT                                            ?WAIT5_END_GROUP;  /* 0x000000010b1c7848 */
+                                                                                                                               /* 0x000fca0007fe0100 */
+        /*02b0*/                   LOP3.LUT R32, R28, 0x3, RZ, 0xc0, !PT                                    ?WAIT5_END_GROUP;  /* 0x000000031c207812 */
+                                                                                                                               /* 0x000fca00078ec0ff */
+        /*02c0*/                   ISETP.NE.AND P0, PT, R32, RZ, PT                                         ?trans2;           /* 0x000000ff2000720c */
+                                                                                                                               /* 0x000fe40003f05270 */
+        /*02d0*/              @!P1 BRA 0x740                                                                ?trans11;          /* 0x0000000400189947 */
+                                                                                                                               /* 0x000ff60003800000 */
+        /*02e0*/                   LOP3.LUT R11, R28, 0x7ffffffc, RZ, 0xc0, !PT                             ?trans1;           /* 0x7ffffffc1c0b7812 */
+                                                                                                                               /* 0x000fe200078ec0ff */
+        /*02f0*/                   LDCU UR11, c[0x0][0x394]                        &wr=0x1                  ?trans3;           /* 0x00007280ff0b77ac */
+                                                                                                                               /* 0x000e660008000800 */
+        /*0300*/                   IADD3 R11, PT, PT, -R11, RZ, RZ                                          ?trans1;           /* 0x000000ff0b0b7210 */
+                                                                                                                               /* 0x000fe20007ffe1ff */
+        /*0310*/                   UIADD3 UR7, UPT, UPT, UR6, 0x20, URZ                                     ?trans1;           /* 0x0000002006077890 */
+                                                                                                                               /* 0x000fe2000fffe0ff */
+        /*0320*/                   UMOV UR5, URZ                                                            ?WAIT11_END_GROUP; /* 0x000000ff00057c82 */
+                                                                                                                               /* 0x000fd60008000000 */
+        /*0330*/                   LDS.128 R12, [UR7+-0x20]                        &req={0} &wr=0x0         ?trans1;           /* 0xffffe007ff0c7984 */
+                                                                                                                               /* 0x001e220008000c00 */
+        /*0340*/                   IADD3 R11, PT, PT, R11, 0x4, RZ                                          ?trans1;           /* 0x000000040b0b7810 */
+                                                                                                                               /* 0x000fe20007ffe0ff */
+        /*0350*/                   UIADD3 UR5, UPT, UPT, UR5, 0x4, URZ                                      ?trans2;           /* 0x0000000405057890 */
+                                                                                                                               /* 0x000fe4000fffe0ff */
+        /*0360*/                   LDS.128 R16, [UR7+-0x10]                        &wr=0x2                  ?trans2;           /* 0xfffff007ff107984 */
+                                                                                                                               /* 0x000ea40008000c00 */
+        /*0370*/                   ISETP.NE.AND P1, PT, R11, RZ, PT                                         ?trans2;           /* 0x000000ff0b00720c */
+                                                                                                                               /* 0x000fe40003f25270 */
+        /*0380*/                   LDS.128 R20, [UR7]                              &wr=0x3                  ?trans4;           /* 0x00000007ff147984 */
+                                                                                                                               /* 0x000ee80008000c00 */
+        /*0390*/                   LDS.128 R24, [UR7+0x10]                         &wr=0x4                  ?trans1;           /* 0x00001007ff187984 */
+                                                                                                                               /* 0x000f220008000c00 */
+        /*03a0*/                   UIADD3 UR7, UPT, UPT, UR7, 0x40, URZ                                     ?trans1;           /* 0x0000004007077890 */
+                                                                                                                               /* 0x000fe2000fffe0ff */
+        /*03b0*/                   FADD.FTZ R30, R13, -R9                          &req={0}                 ?trans1;           /* 0x800000090d1e7221 */
+                                                                                                                               /* 0x001fe20000010000 */
+        /*03c0*/                   FADD.FTZ R13, R12, -R8                                                   ?trans1;           /* 0x800000080c0d7221 */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*03d0*/                   FADD.FTZ R31, R14, -R10                                                  ?WAIT2_END_GROUP;  /* 0x8000000a0e1f7221 */
+                                                                                                                               /* 0x000fc40000010000 */
+        /*03e0*/                   FMUL.FTZ R12, R30, R30                                                   ?trans1;           /* 0x0000001e1e0c7220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*03f0*/                   FADD.FTZ R17, R17, -R9.reuse                    &req={2}                 ?trans1;           /* 0x8000000911117221 */
+                                                                                                                               /* 0x104fe20000010000 */
+        /*0400*/                   FADD.FTZ R16, R16, -R8                                                   ?trans1;           /* 0x8000000810107221 */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*0410*/                   FADD.FTZ R18, R18, -R10                                                  ?trans1;           /* 0x8000000a12127221 */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*0420*/                   FFMA.FTZ R12, R13, R13, R12                                              ?trans1;           /* 0x0000000d0d0c7223 */
+                                                                                                                               /* 0x000fe2000001000c */
+        /*0430*/                   FADD.FTZ R21, R21, -R9.reuse                    &req={3}                 ?trans1;           /* 0x8000000915157221 */
+                                                                                                                               /* 0x108fe20000010000 */
+        /*0440*/                   FMUL.FTZ R33, R17, R17                                                   ?trans1;           /* 0x0000001111217220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*0450*/                   FADD.FTZ R20, R20, -R8                                                   ?trans1;           /* 0x8000000814147221 */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*0460*/                   FFMA.FTZ R12, R31, R31, R12                                              ?trans1;           /* 0x0000001f1f0c7223 */
+                                                                                                                               /* 0x000fe2000001000c */
+        /*0470*/                   FMUL.FTZ R35, R21, R21                                                   ?trans1;           /* 0x0000001515237220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*0480*/                   FADD.FTZ R25, R25, -R9                          &req={4}                 ?trans1;           /* 0x8000000919197221 */
+                                                                                                                               /* 0x010fe20000010000 */
+        /*0490*/                   FFMA.FTZ R33, R16, R16, R33                                              ?trans1;           /* 0x0000001010217223 */
+                                                                                                                               /* 0x000fe20000010021 */
+        /*04a0*/                   FADD.FTZ R12, R12, UR11                         &req={1}                 ?trans1;           /* 0x0000000b0c0c7e21 */
+                                                                                                                               /* 0x002fe20008010000 */
+        /*04b0*/                   FADD.FTZ R22, R22, -R10                                                  ?trans1;           /* 0x8000000a16167221 */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*04c0*/                   FADD.FTZ R24, R24, -R8                                                   ?trans1;           /* 0x8000000818187221 */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*04d0*/                   FFMA.FTZ R35, R20, R20, R35                                              ?trans1;           /* 0x0000001414237223 */
+                                                                                                                               /* 0x000fe20000010023 */
+        /*04e0*/                   FMUL.FTZ R37, R25, R25                                                   ?trans1;           /* 0x0000001919257220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*04f0*/                   FFMA.FTZ R33, R18, R18, R33                                              ?trans1;           /* 0x0000001212217223 */
+                                                                                                                               /* 0x000fe20000010021 */
+        /*0500*/                   FADD.FTZ R26, R26, -R10                                                  ?trans1;           /* 0x8000000a1a1a7221 */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*0510*/                   FFMA.FTZ R35, R22, R22, R35                                              ?trans1;           /* 0x0000001616237223 */
+                                                                                                                               /* 0x000fe20000010023 */
+        /*0520*/                   FFMA.FTZ R37, R24, R24, R37                                              ?trans1;           /* 0x0000001818257223 */
+                                                                                                                               /* 0x000fe20000010025 */
+        /*0530*/                   MUFU.RSQ R12, R12                               &wr=0x0                  ?trans1;           /* 0x0000000c000c7308 */
+                                                                                                                               /* 0x000e220000001400 */
+        /*0540*/                   FADD.FTZ R33, R33, UR11                                                  ?trans1;           /* 0x0000000b21217e21 */
+                                                                                                                               /* 0x000fe20008010000 */
+        /*0550*/                   FADD.FTZ R14, R35, UR11                                                  ?trans1;           /* 0x0000000b230e7e21 */
+                                                                                                                               /* 0x000fe20008010000 */
+        /*0560*/                   FFMA.FTZ R37, R26, R26, R37                                              ?WAIT4_END_GROUP;  /* 0x0000001a1a257223 */
+                                                                                                                               /* 0x000fc80000010025 */
+        /*0570*/                   FADD.FTZ R36, R37, UR11                                                  ?trans1;           /* 0x0000000b25247e21 */
+                                                                                                                               /* 0x000fe20008010000 */
+        /*0580*/                   MUFU.RSQ R34, R33                               &wr=0x1                  ?trans1;           /* 0x0000002100227308 */
+                                                                                                                               /* 0x000e620000001400 */
+        /*0590*/                   MUFU.RSQ R14, R14                               &wr=0x2                  ?trans1;           /* 0x0000000e000e7308 */
+                                                                                                                               /* 0x000ea20000001400 */
+        /*05a0*/                   FMUL.FTZ R15, R15, R12                          &req={0}                 ?WAIT4_END_GROUP;  /* 0x0000000c0f0f7220 */
+                                                                                                                               /* 0x001fc80000410000 */
+        /*05b0*/                   FMUL.FTZ R15, R12.reuse, R15                                             ?trans1;           /* 0x0000000f0c0f7220 */
+                                                                                                                               /* 0x040fe20000410000 */
+        /*05c0*/                   MUFU.RSQ R36, R36                               &wr=0x0                  ?trans1;           /* 0x0000002400247308 */
+                                                                                                                               /* 0x000e220000001400 */
+        /*05d0*/                   FMUL.FTZ R19, R19, R34                          &req={1}                 ?trans2;           /* 0x0000002213137220 */
+                                                                                                                               /* 0x002fe40000410000 */
+        /*05e0*/                   FMUL.FTZ R12, R12, R15                                                   ?trans2;           /* 0x0000000f0c0c7220 */
+                                                                                                                               /* 0x000fe40000410000 */
+        /*05f0*/                   FMUL.FTZ R19, R34, R19                                                   ?trans2;           /* 0x0000001322137220 */
+                                                                                                                               /* 0x000fe40000410000 */
+        /*0600*/                   FFMA.FTZ R15, R13, R12.reuse, R4                                         ?trans1;           /* 0x0000000c0d0f7223 */
+                                                                                                                               /* 0x080fe20000010004 */
+        /*0610*/                   FFMA.FTZ R30, R30, R12.reuse, R5                                         ?trans1;           /* 0x0000000c1e1e7223 */
+                                                                                                                               /* 0x080fe20000010005 */
+        /*0620*/                   FFMA.FTZ R31, R31, R12, R6                                               ?trans1;           /* 0x0000000c1f1f7223 */
+                                                                                                                               /* 0x000fe20000010006 */
+        /*0630*/                   FMUL.FTZ R23, R23, R14                          &req={2}                 ?trans1;           /* 0x0000000e17177220 */
+                                                                                                                               /* 0x004fe20000410000 */
+        /*0640*/                   FMUL.FTZ R13, R34, R19                                                   ?WAIT3_END_GROUP;  /* 0x00000013220d7220 */
+                                                                                                                               /* 0x000fc60000410000 */
+        /*0650*/                   FMUL.FTZ R23, R14, R23                                                   ?trans1;           /* 0x000000170e177220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*0660*/                   FFMA.FTZ R15, R16, R13.reuse, R15                                        ?trans1;           /* 0x0000000d100f7223 */
+                                                                                                                               /* 0x080fe2000001000f */
+        /*0670*/                   FFMA.FTZ R30, R17, R13.reuse, R30                                        ?trans1;           /* 0x0000000d111e7223 */
+                                                                                                                               /* 0x080fe2000001001e */
+        /*0680*/                   FFMA.FTZ R31, R18, R13, R31                                              ?trans1;           /* 0x0000000d121f7223 */
+                                                                                                                               /* 0x000fe2000001001f */
+        /*0690*/                   FMUL.FTZ R27, R27, R36                          &req={0}                 ?trans1;           /* 0x000000241b1b7220 */
+                                                                                                                               /* 0x001fe20000410000 */
+        /*06a0*/                   FMUL.FTZ R23, R14, R23                                                   ?WAIT3_END_GROUP;  /* 0x000000170e177220 */
+                                                                                                                               /* 0x000fc60000410000 */
+        /*06b0*/                   FMUL.FTZ R27, R36, R27                                                   ?trans1;           /* 0x0000001b241b7220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*06c0*/                   FFMA.FTZ R15, R20, R23.reuse, R15                                        ?trans1;           /* 0x00000017140f7223 */
+                                                                                                                               /* 0x080fe2000001000f */
+        /*06d0*/                   FFMA.FTZ R30, R21, R23.reuse, R30                                        ?trans1;           /* 0x00000017151e7223 */
+                                                                                                                               /* 0x080fe2000001001e */
+        /*06e0*/                   FFMA.FTZ R31, R22, R23, R31                                              ?trans1;           /* 0x00000017161f7223 */
+                                                                                                                               /* 0x000fe2000001001f */
+        /*06f0*/                   FMUL.FTZ R27, R36, R27                                                   ?WAIT4_END_GROUP;  /* 0x0000001b241b7220 */
+                                                                                                                               /* 0x000fc80000410000 */
+        /*0700*/                   FFMA.FTZ R4, R24, R27.reuse, R15                                         ?trans1;           /* 0x0000001b18047223 */
+                                                                                                                               /* 0x080fe2000001000f */
+        /*0710*/                   FFMA.FTZ R5, R25, R27.reuse, R30                                         ?trans1;           /* 0x0000001b19057223 */
+                                                                                                                               /* 0x080fe2000001001e */
+        /*0720*/                   FFMA.FTZ R6, R26, R27, R31                                               ?trans1;           /* 0x0000001b1a067223 */
+                                                                                                                               /* 0x000fe2000001001f */
+        /*0730*/               @P1 BRA 0x330                                                                ?trans6;           /* 0xfffffff800fc1947 */
+                                                                                                                               /* 0x000fec000383ffff */
+        /*0740*/              @!P0 BRA 0xac0                                                                ?trans5;           /* 0x0000000000dc8947 */
+                                                                                                                               /* 0x000fea0003800000 */
+        /*0750*/                   ISETP.NE.AND P0, PT, R32, 0x1, PT                                        ?trans1;           /* 0x000000012000780c */
+                                                                                                                               /* 0x000fe20003f05270 */
+        /*0760*/                   LOP3.LUT R28, R28, 0x1, RZ, 0xc0, !PT                                    ?WAIT5_END_GROUP;  /* 0x000000011c1c7812 */
+                                                                                                                               /* 0x000fca00078ec0ff */
+        /*0770*/                   ISETP.NE.U32.AND P1, PT, R28, 0x1, PT                                    ?WAIT7_END_GROUP;  /* 0x000000011c00780c */
+                                                                                                                               /* 0x000fce0003f25070 */
+        /*0780*/              @!P0 BRA 0x9a0                                                                ?trans6;           /* 0x0000000000848947 */
+                                                                                                                               /* 0x000fec0003800000 */
+        /*0790*/                   ULEA UR7, UR5, UR6, 0x4                                                  ?trans1;           /* 0x0000000605077291 */
+                                                                                                                               /* 0x000fe2000f8e20ff */
+        /*07a0*/                   UIADD3 UR5, UPT, UPT, UR5, 0x2, URZ                                      ?WAIT8_END_GROUP;  /* 0x0000000205057890 */
+                                                                                                                               /* 0x000fd0000fffe0ff */
+        /*07b0*/                   LDS.128 R12, [UR7]                              &req={0} &wr=0x0         ?trans4;           /* 0x00000007ff0c7984 */
+                                                                                                                               /* 0x001e280008000c00 */
+        /*07c0*/                   LDS.128 R16, [UR7+0x10]                         &wr=0x1                  ?trans1;           /* 0x00001007ff107984 */
+                                                                                                                               /* 0x000e620008000c00 */
+        /*07d0*/                   LDCU UR7, c[0x0][0x394]                         &wr=0x2                  ?trans1;           /* 0x00007280ff0777ac */
+                                                                                                                               /* 0x000ea20008000800 */
+        /*07e0*/                   FADD.FTZ R20, R13, -R9.reuse                    &req={0}                 ?trans1;           /* 0x800000090d147221 */
+                                                                                                                               /* 0x101fe20000010000 */
+        /*07f0*/                   FADD.FTZ R13, R12, -R8                                                   ?trans1;           /* 0x800000080c0d7221 */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*0800*/                   FADD.FTZ R11, R14, -R10                                                  ?trans2;           /* 0x8000000a0e0b7221 */
+                                                                                                                               /* 0x000fe40000010000 */
+        /*0810*/                   FMUL.FTZ R12, R20, R20                                                   ?trans1;           /* 0x00000014140c7220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*0820*/                   FADD.FTZ R17, R17, -R9                          &req={1}                 ?trans1;           /* 0x8000000911117221 */
+                                                                                                                               /* 0x002fe20000010000 */
+        /*0830*/                   FADD.FTZ R16, R16, -R8                                                   ?trans1;           /* 0x8000000810107221 */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*0840*/                   FADD.FTZ R21, R18, -R10                                                  ?trans1;           /* 0x8000000a12157221 */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*0850*/                   FFMA.FTZ R12, R13, R13, R12                                              ?trans1;           /* 0x0000000d0d0c7223 */
+                                                                                                                               /* 0x000fe2000001000c */
+        /*0860*/                   FMUL.FTZ R23, R17, R17                                                   ?WAIT3_END_GROUP;  /* 0x0000001111177220 */
+                                                                                                                               /* 0x000fc60000410000 */
+        /*0870*/                   FFMA.FTZ R12, R11, R11, R12                                              ?trans1;           /* 0x0000000b0b0c7223 */
+                                                                                                                               /* 0x000fe2000001000c */
+        /*0880*/                   FFMA.FTZ R14, R16, R16, R23                                              ?WAIT3_END_GROUP;  /* 0x00000010100e7223 */
+                                                                                                                               /* 0x000fc60000010017 */
+        /*0890*/                   FADD.FTZ R12, R12, UR7                          &req={2}                 ?trans1;           /* 0x000000070c0c7e21 */
+                                                                                                                               /* 0x004fe20008010000 */
+        /*08a0*/                   FFMA.FTZ R14, R21, R21, R14                                              ?WAIT4_END_GROUP;  /* 0x00000015150e7223 */
+                                                                                                                               /* 0x000fc8000001000e */
+        /*08b0*/                   FADD.FTZ R14, R14, UR7                                                   ?trans1;           /* 0x000000070e0e7e21 */
+                                                                                                                               /* 0x000fe20008010000 */
+        /*08c0*/                   MUFU.RSQ R12, R12                               &wr=0x0                  ?trans5;           /* 0x0000000c000c7308 */
+                                                                                                                               /* 0x000e2a0000001400 */
+        /*08d0*/                   MUFU.RSQ R14, R14                               &wr=0x1                  ?trans1;           /* 0x0000000e000e7308 */
+                                                                                                                               /* 0x000e620000001400 */
+        /*08e0*/                   FMUL.FTZ R15, R15, R12                          &req={0}                 ?WAIT4_END_GROUP;  /* 0x0000000c0f0f7220 */
+                                                                                                                               /* 0x001fc80000410000 */
+        /*08f0*/                   FMUL.FTZ R15, R12, R15                                                   ?trans1;           /* 0x0000000f0c0f7220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*0900*/                   FMUL.FTZ R19, R19, R14                          &req={1}                 ?WAIT3_END_GROUP;  /* 0x0000000e13137220 */
+                                                                                                                               /* 0x002fc60000410000 */
+        /*0910*/                   FMUL.FTZ R15, R12, R15                                                   ?trans1;           /* 0x0000000f0c0f7220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*0920*/                   FMUL.FTZ R19, R14, R19                                                   ?WAIT3_END_GROUP;  /* 0x000000130e137220 */
+                                                                                                                               /* 0x000fc60000410000 */
+        /*0930*/                   FFMA.FTZ R13, R13, R15.reuse, R4                                         ?trans1;           /* 0x0000000f0d0d7223 */
+                                                                                                                               /* 0x080fe20000010004 */
+        /*0940*/                   FFMA.FTZ R20, R20, R15.reuse, R5                                         ?trans1;           /* 0x0000000f14147223 */
+                                                                                                                               /* 0x080fe20000010005 */
+        /*0950*/                   FFMA.FTZ R6, R11, R15, R6                                                ?trans1;           /* 0x0000000f0b067223 */
+                                                                                                                               /* 0x000fe20000010006 */
+        /*0960*/                   FMUL.FTZ R19, R14, R19                                                   ?WAIT4_END_GROUP;  /* 0x000000130e137220 */
+                                                                                                                               /* 0x000fc80000410000 */
+        /*0970*/                   FFMA.FTZ R4, R16, R19.reuse, R13                                         ?trans1;           /* 0x0000001310047223 */
+                                                                                                                               /* 0x080fe2000001000d */
+        /*0980*/                   FFMA.FTZ R5, R17, R19.reuse, R20                                         ?trans1;           /* 0x0000001311057223 */
+                                                                                                                               /* 0x080fe20000010014 */
+        /*0990*/                   FFMA.FTZ R6, R21, R19, R6                                                ?WAIT7_END_GROUP;  /* 0x0000001315067223 */
+                                                                                                                               /* 0x000fce0000010006 */
+        /*09a0*/               @P1 BRA 0xac0                                                                ?trans5;           /* 0x0000000000441947 */
+                                                                                                                               /* 0x000fea0003800000 */
+        /*09b0*/                   ULEA UR5, UR5, UR6, 0x4                                                  ?WAIT9_END_GROUP;  /* 0x0000000605057291 */
+                                                                                                                               /* 0x000fd2000f8e20ff */
+        /*09c0*/                   LDS.128 R12, [UR5]                              &req={0} &wr=0x0         ?trans2;           /* 0x00000005ff0c7984 */
+                                                                                                                               /* 0x001e240008000c00 */
+        /*09d0*/                   LDCU UR5, c[0x0][0x394]                         &wr=0x1                  ?trans1;           /* 0x00007280ff0577ac */
+                                                                                                                               /* 0x000e620008000800 */
+        /*09e0*/                   FADD.FTZ R16, R13, -R9                          &req={0}                 ?trans1;           /* 0x800000090d107221 */
+                                                                                                                               /* 0x001fe20000010000 */
+        /*09f0*/                   FADD.FTZ R11, R12, -R8                                                   ?trans1;           /* 0x800000080c0b7221 */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*0a00*/                   FADD.FTZ R13, R14, -R10                                                  ?trans2;           /* 0x8000000a0e0d7221 */
+                                                                                                                               /* 0x000fe40000010000 */
+        /*0a10*/                   FMUL.FTZ R12, R16, R16                                                   ?WAIT4_END_GROUP;  /* 0x00000010100c7220 */
+                                                                                                                               /* 0x000fc80000410000 */
+        /*0a20*/                   FFMA.FTZ R12, R11, R11, R12                                              ?WAIT4_END_GROUP;  /* 0x0000000b0b0c7223 */
+                                                                                                                               /* 0x000fc8000001000c */
+        /*0a30*/                   FFMA.FTZ R12, R13, R13, R12                                              ?WAIT4_END_GROUP;  /* 0x0000000d0d0c7223 */
+                                                                                                                               /* 0x000fc8000001000c */
+        /*0a40*/                   FADD.FTZ R12, R12, UR5                          &req={1}                 ?WAIT6_END_GROUP;  /* 0x000000050c0c7e21 */
+                                                                                                                               /* 0x002fcc0008010000 */
+        /*0a50*/                   MUFU.RSQ R12, R12                               &wr=0x0                  ?trans2;           /* 0x0000000c000c7308 */
+                                                                                                                               /* 0x000e240000001400 */
+        /*0a60*/                   FMUL.FTZ R15, R15, R12                          &req={0}                 ?WAIT4_END_GROUP;  /* 0x0000000c0f0f7220 */
+                                                                                                                               /* 0x001fc80000410000 */
+        /*0a70*/                   FMUL.FTZ R15, R12, R15                                                   ?WAIT4_END_GROUP;  /* 0x0000000f0c0f7220 */
+                                                                                                                               /* 0x000fc80000410000 */
+        /*0a80*/                   FMUL.FTZ R15, R12, R15                                                   ?WAIT4_END_GROUP;  /* 0x0000000f0c0f7220 */
+                                                                                                                               /* 0x000fc80000410000 */
+        /*0a90*/                   FFMA.FTZ R4, R11, R15.reuse, R4                                          ?trans1;           /* 0x0000000f0b047223 */
+                                                                                                                               /* 0x080fe20000010004 */
+        /*0aa0*/                   FFMA.FTZ R5, R16, R15.reuse, R5                                          ?trans1;           /* 0x0000000f10057223 */
+                                                                                                                               /* 0x080fe20000010005 */
+        /*0ab0*/                   FFMA.FTZ R6, R13, R15, R6                                                ?WAIT7_END_GROUP;  /* 0x0000000f0d067223 */
+                                                                                                                               /* 0x000fce0000010006 */
+        /*0ac0*/                   BSYNC.RECONVERGENT B0                                                    ?trans5;           /* 0x0000000000007941 */
+                                                                                                                               /* 0x000fea0003800200 */
+        /*0ad0*/                   UIADD3 UR4, UPT, UPT, UR10, UR4, URZ                                     ?trans1;           /* 0x000000040a047290 */
+                                                                                                                               /* 0x000fe2000fffe0ff */
+        /*0ae0*/                   BAR.SYNC.DEFER_BLOCKING 0x0                                              ?trans1;           /* 0x0000000000007b1d */
+                                                                                                                               /* 0x000fe20000010000 */
+        /*0af0*/                   IADD3 R29, PT, PT, R29, -UR10, RZ                                        ?WAIT4_END_GROUP;  /* 0x8000000a1d1d7c10 */
+                                                                                                                               /* 0x000fc8000fffe0ff */
+        /*0b00*/                   ISETP.LE.AND P0, PT, R3, UR4, PT                                         ?WAIT13_END_GROUP; /* 0x0000000403007c0c */
+                                                                                                                               /* 0x000fda000bf03270 */
+        /*0b10*/              @!P0 BRA 0x1b0                                                                ?trans5;           /* 0xfffffff400a48947 */
+                                                                                                                               /* 0x000fea000383ffff */
+        /*0b20*/                   ISETP.GE.AND P0, PT, R0, R3, PT                                          ?WAIT13_END_GROUP; /* 0x000000030000720c */
+                                                                                                                               /* 0x000fda0003f06270 */
+        /*0b30*/               @P0 EXIT                                                                     ?trans5;           /* 0x000000000000094d */
+                                                                                                                               /* 0x000fea0003800000 */
+        /*0b40*/                   LDC.64 R2, c[0x0][0x388]                        &wr=0x1                  ?trans1;           /* 0x0000e200ff027b82 */
+                                                                                                                               /* 0x000e620000000a00 */
+        /*0b50*/                   HFMA2 R7, -RZ, RZ, 0, 0                         &req={0}                 ?trans2;           /* 0x00000000ff077431 */
+                                                                                                                               /* 0x001fe400000001ff */
+        /*0b60*/                   IMAD.WIDE R2, R0, 0x10, R2                      &req={1}                 ?WAIT5_END_GROUP;  /* 0x0000001000027825 */
+                                                                                                                               /* 0x002fca00078e0202 */
+        /*0b70*/                   STG.E.128 desc[UR8][R2.64], R4                                           ?trans1;           /* 0x0000000402007986 */
+                                                                                                                               /* 0x000fe2000c101d08 */
+        /*0b80*/                   EXIT                                                                     ?trans5;           /* 0x000000000000794d */
+                                                                                                                               /* 0x000fea0003800000 */
+        /*0b90*/                   BRA 0xb90;                                                                                  /* 0xfffffffc00fc7947 */
+                                                                                                                               /* 0x000fc0000383ffff */
+        /*0ba0*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0bb0*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0bc0*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0bd0*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0be0*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0bf0*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0c00*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0c10*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0c20*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0c30*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0c40*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0c50*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0c60*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0c70*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+		..........
+
+
+		Function : _ZN5k_ftz21gravity_naive_nocheckEPK6float4PS0_if
+	.headerflags	@"EF_CUDA_SM120 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM120)"
+        /*0000*/                   LDC R1, c[0x0][0x37c]                           &wr=0x0                  ?trans1;           /* 0x0000df00ff017b82 */
+                                                                                                                               /* 0x000e220000000800 */
+        /*0010*/                   S2R R2, SR_TID.X                                &wr=0x1                  ?trans7;           /* 0x0000000000027919 */
+                                                                                                                               /* 0x000e6e0000002100 */
+        /*0020*/                   S2UR UR4, SR_CTAID.X                            &wr=0x1                  ?trans8;           /* 0x00000000000479c3 */
+                                                                                                                               /* 0x000e700000002500 */
+        /*0030*/                   LDC R7, c[0x0][0x360]                           &wr=0x1                  ?trans8;           /* 0x0000d800ff077b82 */
+                                                                                                                               /* 0x000e700000000800 */
+        /*0040*/                   LDC R0, c[0x0][0x390]                           &wr=0x2                  ?trans1;           /* 0x0000e400ff007b82 */
+                                                                                                                               /* 0x000ea20000000800 */
+        /*0050*/                   IMAD R7, R7, UR4, R2                            &req={1}                 ?WAIT5_END_GROUP;  /* 0x0000000407077c24 */
+                                                                                                                               /* 0x002fca000f8e0202 */
+        /*0060*/                   ISETP.GE.AND P0, PT, R7, R0, PT                 &req={2}                 ?WAIT13_END_GROUP; /* 0x000000000700720c */
+                                                                                                                               /* 0x004fda0003f06270 */
+        /*0070*/               @P0 EXIT                                            &req={0}                 ?trans5;           /* 0x000000000000094d */
+                                                                                                                               /* 0x001fea0003800000 */
+        /*0080*/                   ISETP.GE.AND P0, PT, R0, 0x1, PT                                         ?trans1;           /* 0x000000010000780c */
+                                                                                                                               /* 0x000fe20003f06270 */
+        /*0090*/                   LDCU.64 UR4, c[0x0][0x358]                      &wr=0x0                  ?trans1;           /* 0x00006b00ff0477ac */
+                                                                                                                               /* 0x000e220008000a00 */
+        /*00a0*/                   HFMA2 R6, -RZ, RZ, 0, 0                                                  ?trans1;           /* 0x00000000ff067431 */
+                                                                                                                               /* 0x000fe200000001ff */
+        /*00b0*/                   SHF.R.S32.HI R30, RZ, 0x1f, R7                                           ?trans1;           /* 0x0000001fff1e7819 */
+                                                                                                                               /* 0x000fe20000011407 */
+        /*00c0*/                   CS2R R4, SRZ                                                             ?WAIT9_END_GROUP;  /* 0x0000000000047805 */
+                                                                                                                               /* 0x000fd2000001ff00 */
+        /*00d0*/              @!P0 BRA 0x970                                                                ?trans5;           /* 0x0000000800248947 */
+                                                                                                                               /* 0x000fea0003800000 */
+        /*00e0*/                   LDC.64 R2, c[0x0][0x380]                        &wr=0x1                  ?trans1;           /* 0x0000e000ff027b82 */
+                                                                                                                               /* 0x000e620000000a00 */
+        /*00f0*/                   ISETP.GE.U32.AND P1, PT, R0.reuse, 0x4, PT                               ?trans1;           /* 0x000000040000780c */
+                                                                                                                               /* 0x040fe20003f26070 */
+        /*0100*/                   LOP3.LUT R31, R0, 0x3, RZ, 0xc0, !PT                                     ?trans1;           /* 0x00000003001f7812 */
+                                                                                                                               /* 0x000fe200078ec0ff */
+        /*0110*/                   CS2R R4, SRZ                                                             ?trans1;           /* 0x0000000000047805 */
+                                                                                                                               /* 0x000fe2000001ff00 */
+        /*0120*/                   MOV R33, RZ                                                              ?trans1;           /* 0x000000ff00217202 */
+                                                                                                                               /* 0x000fe20000000f00 */
+        /*0130*/                   MOV R6, RZ                                                               ?trans2;           /* 0x000000ff00067202 */
+                                                                                                                               /* 0x000fe40000000f00 */
+        /*0140*/                   ISETP.NE.AND P0, PT, R31, RZ, PT                                         ?trans1;           /* 0x000000ff1f00720c */
+                                                                                                                               /* 0x000fe20003f05270 */
+        /*0150*/                   IMAD.WIDE R8, R7, 0x10, R2                      &req={1}                 ?WAIT6_END_GROUP;  /* 0x0000001007087825 */
+                                                                                                                               /* 0x002fcc00078e0202 */
+        /*0160*/                   LDG.E.128.CONSTANT R8, desc[UR4][R8.64]         &req={0} &wr=0x5         ?trans1;           /* 0x0000000408087981 */
+                                                                                                                               /* 0x001f62000c1e9d00 */
+        /*0170*/              @!P1 BRA 0x5f0                                                                ?trans5;           /* 0x00000004001c9947 */
+                                                                                                                               /* 0x000fea0003800000 */
+        /*0180*/                   LOP3.LUT R11, R0, 0x7ffffffc, RZ, 0xc0, !PT     &req={5}                 ?trans1;           /* 0x7ffffffc000b7812 */
+                                                                                                                               /* 0x020fe200078ec0ff */
+        /*0190*/                   IADD.64 R28, R2, 0x20                                                    ?trans2;           /* 0x00000020021c7835 */
+                                                                                                                               /* 0x000fe400078e0200 */
+        /*01a0*/                   HFMA2 R6, -RZ, RZ, 0, 0                                                  ?trans1;           /* 0x00000000ff067431 */
+                                                                                                                               /* 0x000fe200000001ff */
+        /*01b0*/                   MOV R33, RZ                                                              ?trans1;           /* 0x000000ff00217202 */
+                                                                                                                               /* 0x000fe20000000f00 */
+        /*01c0*/                   IADD3 R11, PT, PT, -R11, RZ, RZ                                          ?trans1;           /* 0x000000ff0b0b7210 */
+                                                                                                                               /* 0x000fe20007ffe1ff */
+        /*01d0*/                   LDCU UR6, c[0x0][0x394]                         &wr=0x0                  ?trans6;           /* 0x00007280ff0677ac */
+                                                                                                                               /* 0x000e2c0008000800 */
+        /*01e0*/                   LDG.E.128.CONSTANT R12, desc[UR4][R28.64+-0x20] &wr=0x2                  ?trans4;           /* 0xffffe0041c0c7981 */
+                                                                                                                               /* 0x000ea8000c1e9d00 */
+        /*01f0*/                   LDG.E.128.CONSTANT R16, desc[UR4][R28.64+-0x10] &wr=0x3                  ?trans4;           /* 0xfffff0041c107981 */
+                                                                                                                               /* 0x000ee8000c1e9d00 */
+        /*0200*/                   LDG.E.128.CONSTANT R20, desc[UR4][R28.64]       &wr=0x4                  ?trans4;           /* 0x000000041c147981 */
+                                                                                                                               /* 0x000f28000c1e9d00 */
+        /*0210*/                   LDG.E.128.CONSTANT R24, desc[UR4][R28.64+0x10]  &rd=0x1 &wr=0x5          ?trans1;           /* 0x000010041c187981 */
+                                                                                                                               /* 0x000362000c1e9d00 */
+        /*0220*/                   IADD3 R11, PT, PT, R11, 0x4, RZ                                          ?WAIT2_END_GROUP;  /* 0x000000040b0b7810 */
+                                                                                                                               /* 0x000fc40007ffe0ff */
+        /*0230*/                   IADD3 R33, PT, PT, R33, 0x4, RZ                                          ?WAIT3_END_GROUP;  /* 0x0000000421217810 */
+                                                                                                                               /* 0x000fc60007ffe0ff */
+        /*0240*/                   ISETP.NE.AND P1, PT, R11, RZ, PT                                         ?trans1;           /* 0x000000ff0b00720c */
+                                                                                                                               /* 0x000fe20003f25270 */
+        /*0250*/                   IADD.64 R28, R28, 0x40                          &req={1}                 ?trans2;           /* 0x000000401c1c7835 */
+                                                                                                                               /* 0x002fe400078e0200 */
+        /*0260*/                   FADD.FTZ R32, -R9.reuse, R13                    &req={2}                 ?trans1;           /* 0x0000000d09207221 */
+                                                                                                                               /* 0x044fe20000010100 */
+        /*0270*/                   FADD.FTZ R35, -R8, R12                                                   ?trans1;           /* 0x0000000c08237221 */
+                                                                                                                               /* 0x000fe20000010100 */
+        /*0280*/                   FADD.FTZ R13, -R10, R14                                                  ?trans2;           /* 0x0000000e0a0d7221 */
+                                                                                                                               /* 0x000fe40000010100 */
+        /*0290*/                   FMUL.FTZ R12, R32, R32                                                   ?trans1;           /* 0x00000020200c7220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*02a0*/                   FADD.FTZ R17, -R9, R17                          &req={3}                 ?trans1;           /* 0x0000001109117221 */
+                                                                                                                               /* 0x008fe20000010100 */
+        /*02b0*/                   FADD.FTZ R18, -R10, R18                                                  ?trans2;           /* 0x000000120a127221 */
+                                                                                                                               /* 0x000fe40000010100 */
+        /*02c0*/                   FFMA.FTZ R12, R35, R35, R12                                              ?trans1;           /* 0x00000023230c7223 */
+                                                                                                                               /* 0x000fe2000001000c */
+        /*02d0*/                   FMUL.FTZ R14, R17, R17                                                   ?trans1;           /* 0x00000011110e7220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*02e0*/                   FADD.FTZ R21, -R9, R21                          &req={4}                 ?trans1;           /* 0x0000001509157221 */
+                                                                                                                               /* 0x010fe20000010100 */
+        /*02f0*/                   FADD.FTZ R20, -R8, R20                                                   ?trans1;           /* 0x0000001408147221 */
+                                                                                                                               /* 0x000fe20000010100 */
+        /*0300*/                   FFMA.FTZ R12, R13, R13, R12                                              ?trans1;           /* 0x0000000d0d0c7223 */
+                                                                                                                               /* 0x000fe2000001000c */
+        /*0310*/                   FADD.FTZ R25, -R9, R25                          &req={5}                 ?trans1;           /* 0x0000001909197221 */
+                                                                                                                               /* 0x020fe20000010100 */
+        /*0320*/                   FADD.FTZ R22, -R10, R22                                                  ?trans1;           /* 0x000000160a167221 */
+                                                                                                                               /* 0x000fe20000010100 */
+        /*0330*/                   FADD.FTZ R24, -R8, R24                                                   ?trans1;           /* 0x0000001808187221 */
+                                                                                                                               /* 0x000fe20000010100 */
+        /*0340*/                   FADD.FTZ R12, R12, UR6                          &req={0}                 ?trans1;           /* 0x000000060c0c7e21 */
+                                                                                                                               /* 0x001fe20008010000 */
+        /*0350*/                   FADD.FTZ R26, -R10, R26                                                  ?WAIT5_END_GROUP;  /* 0x0000001a0a1a7221 */
+                                                                                                                               /* 0x000fca0000010100 */
+        /*0360*/                   MUFU.RSQ R12, R12                               &wr=0x0                  ?trans2;           /* 0x0000000c000c7308 */
+                                                                                                                               /* 0x000e240000001400 */
+        /*0370*/                   FMUL.FTZ R15, R15, R12                          &req={0}                 ?WAIT4_END_GROUP;  /* 0x0000000c0f0f7220 */
+                                                                                                                               /* 0x001fc80000410000 */
+        /*0380*/                   FMUL.FTZ R15, R12, R15                                                   ?WAIT4_END_GROUP;  /* 0x0000000f0c0f7220 */
+                                                                                                                               /* 0x000fc80000410000 */
+        /*0390*/                   FMUL.FTZ R15, R12, R15                                                   ?trans1;           /* 0x0000000f0c0f7220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*03a0*/                   FMUL.FTZ R12, R21, R21                                                   ?WAIT3_END_GROUP;  /* 0x00000015150c7220 */
+                                                                                                                               /* 0x000fc60000410000 */
+        /*03b0*/                   FFMA.FTZ R4, R35, R15.reuse, R4                                          ?trans1;           /* 0x0000000f23047223 */
+                                                                                                                               /* 0x080fe20000010004 */
+        /*03c0*/                   FADD.FTZ R35, -R8, R16                                                   ?trans1;           /* 0x0000001008237221 */
+                                                                                                                               /* 0x000fe20000010100 */
+        /*03d0*/                   FFMA.FTZ R12, R20, R20, R12                                              ?trans1;           /* 0x00000014140c7223 */
+                                                                                                                               /* 0x000fe2000001000c */
+        /*03e0*/                   FFMA.FTZ R32, R32, R15.reuse, R5                                         ?trans1;           /* 0x0000000f20207223 */
+                                                                                                                               /* 0x080fe20000010005 */
+        /*03f0*/                   FFMA.FTZ R13, R13, R15, R6                                               ?trans1;           /* 0x0000000f0d0d7223 */
+                                                                                                                               /* 0x000fe20000010006 */
+        /*0400*/                   FFMA.FTZ R37, R35, R35, R14                                              ?trans1;           /* 0x0000002323257223 */
+                                                                                                                               /* 0x000fe2000001000e */
+        /*0410*/                   FFMA.FTZ R12, R22, R22, R12                                              ?WAIT3_END_GROUP;  /* 0x00000016160c7223 */
+                                                                                                                               /* 0x000fc6000001000c */
+        /*0420*/                   FFMA.FTZ R37, R18, R18, R37                                              ?trans1;           /* 0x0000001212257223 */
+                                                                                                                               /* 0x000fe20000010025 */
+        /*0430*/                   FADD.FTZ R14, R12, UR6                                                   ?WAIT3_END_GROUP;  /* 0x000000060c0e7e21 */
+                                                                                                                               /* 0x000fc60008010000 */
+        /*0440*/                   FADD.FTZ R16, R37, UR6                                                   ?trans1;           /* 0x0000000625107e21 */
+                                                                                                                               /* 0x000fe20008010000 */
+        /*0450*/                   FMUL.FTZ R37, R25, R25                                                   ?trans2;           /* 0x0000001919257220 */
+                                                                                                                               /* 0x000fe40000410000 */
+        /*0460*/                   MUFU.RSQ R14, R14                               &wr=0x0                  ?trans2;           /* 0x0000000e000e7308 */
+                                                                                                                               /* 0x000e240000001400 */
+        /*0470*/                   FFMA.FTZ R37, R24, R24, R37                                              ?WAIT4_END_GROUP;  /* 0x0000001818257223 */
+                                                                                                                               /* 0x000fc80000010025 */
+        /*0480*/                   FFMA.FTZ R37, R26, R26, R37                                              ?trans1;           /* 0x0000001a1a257223 */
+                                                                                                                               /* 0x000fe20000010025 */
+        /*0490*/                   MUFU.RSQ R16, R16                               &wr=0x1                  ?trans3;           /* 0x0000001000107308 */
+                                                                                                                               /* 0x000e660000001400 */
+        /*04a0*/                   FADD.FTZ R12, R37, UR6                                                   ?WAIT6_END_GROUP;  /* 0x00000006250c7e21 */
+                                                                                                                               /* 0x000fcc0008010000 */
+        /*04b0*/                   MUFU.RSQ R12, R12                               &wr=0x2                  ?trans1;           /* 0x0000000c000c7308 */
+                                                                                                                               /* 0x000ea20000001400 */
+        /*04c0*/                   FMUL.FTZ R23, R23, R14                          &req={0}                 ?WAIT4_END_GROUP;  /* 0x0000000e17177220 */
+                                                                                                                               /* 0x001fc80000410000 */
+        /*04d0*/                   FMUL.FTZ R23, R14, R23                                                   ?trans1;           /* 0x000000170e177220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*04e0*/                   FMUL.FTZ R19, R19, R16                          &req={1}                 ?WAIT3_END_GROUP;  /* 0x0000001013137220 */
+                                                                                                                               /* 0x002fc60000410000 */
+        /*04f0*/                   FMUL.FTZ R23, R14, R23                                                   ?trans1;           /* 0x000000170e177220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*0500*/                   FMUL.FTZ R19, R16, R19                                                   ?WAIT4_END_GROUP;  /* 0x0000001310137220 */
+                                                                                                                               /* 0x000fc80000410000 */
+        /*0510*/                   FMUL.FTZ R19, R16, R19                                                   ?trans1;           /* 0x0000001310137220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*0520*/                   FMUL.FTZ R27, R27, R12                          &req={2}                 ?WAIT3_END_GROUP;  /* 0x0000000c1b1b7220 */
+                                                                                                                               /* 0x004fc60000410000 */
+        /*0530*/                   FFMA.FTZ R35, R35, R19.reuse, R4                                         ?trans1;           /* 0x0000001323237223 */
+                                                                                                                               /* 0x080fe20000010004 */
+        /*0540*/                   FFMA.FTZ R32, R17, R19, R32                                              ?trans1;           /* 0x0000001311207223 */
+                                                                                                                               /* 0x000fe20000010020 */
+        /*0550*/                   FMUL.FTZ R27, R12, R27                                                   ?trans1;           /* 0x0000001b0c1b7220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*0560*/                   FFMA.FTZ R13, R18, R19, R13                                              ?trans1;           /* 0x00000013120d7223 */
+                                                                                                                               /* 0x000fe2000001000d */
+        /*0570*/                   FFMA.FTZ R35, R20, R23.reuse, R35                                        ?trans1;           /* 0x0000001714237223 */
+                                                                                                                               /* 0x080fe20000010023 */
+        /*0580*/                   FFMA.FTZ R32, R21, R23, R32                                              ?trans1;           /* 0x0000001715207223 */
+                                                                                                                               /* 0x000fe20000010020 */
+        /*0590*/                   FMUL.FTZ R27, R12, R27                                                   ?trans1;           /* 0x0000001b0c1b7220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*05a0*/                   FFMA.FTZ R13, R22, R23, R13                                              ?WAIT3_END_GROUP;  /* 0x00000017160d7223 */
+                                                                                                                               /* 0x000fc6000001000d */
+        /*05b0*/                   FFMA.FTZ R4, R24, R27.reuse, R35                                         ?trans1;           /* 0x0000001b18047223 */
+                                                                                                                               /* 0x080fe20000010023 */
+        /*05c0*/                   FFMA.FTZ R5, R25, R27.reuse, R32                                         ?trans1;           /* 0x0000001b19057223 */
+                                                                                                                               /* 0x080fe20000010020 */
+        /*05d0*/                   FFMA.FTZ R6, R26, R27, R13                                               ?trans1;           /* 0x0000001b1a067223 */
+                                                                                                                               /* 0x000fe2000001000d */
+        /*05e0*/               @P1 BRA 0x1e0                                                                ?trans6;           /* 0xfffffff800fc1947 */
+                                                                                                                               /* 0x000fec000383ffff */
+        /*05f0*/              @!P0 BRA 0x970                                                                ?trans5;           /* 0x0000000000dc8947 */
+                                                                                                                               /* 0x000fea0003800000 */
+        /*0600*/                   ISETP.NE.AND P0, PT, R31, 0x1, PT                                        ?trans1;           /* 0x000000011f00780c */
+                                                                                                                               /* 0x000fe20003f05270 */
+        /*0610*/                   LOP3.LUT R0, R0, 0x1, RZ, 0xc0, !PT                                      ?WAIT5_END_GROUP;  /* 0x0000000100007812 */
+                                                                                                                               /* 0x000fca00078ec0ff */
+        /*0620*/                   ISETP.NE.U32.AND P1, PT, R0, 0x1, PT                                     ?WAIT7_END_GROUP;  /* 0x000000010000780c */
+                                                                                                                               /* 0x000fce0003f25070 */
+        /*0630*/              @!P0 BRA 0x850                                                                ?trans6;           /* 0x0000000000848947 */
+                                                                                                                               /* 0x000fec0003800000 */
+        /*0640*/                   IMAD.WIDE.U32 R20, R33.reuse, 0x10, R2                                   ?trans1;           /* 0x0000001021147825 */
+                                                                                                                               /* 0x040fe200078e0002 */
+        /*0650*/                   LDCU UR6, c[0x0][0x394]                         &wr=0x0                  ?trans4;           /* 0x00007280ff0677ac */
+                                                                                                                               /* 0x000e280008000800 */
+        /*0660*/                   LDG.E.128.CONSTANT R16, desc[UR4][R20.64]       &wr=0x2                  ?trans4;           /* 0x0000000414107981 */
+                                                                                                                               /* 0x000ea8000c1e9d00 */
+        /*0670*/                   LDG.E.128.CONSTANT R12, desc[UR4][R20.64+0x10]  &wr=0x3                  ?trans1;           /* 0x00001004140c7981 */
+                                                                                                                               /* 0x000ee2000c1e9d00 */
+        /*0680*/                   IADD3 R33, PT, PT, R33, 0x2, RZ                                          ?trans1;           /* 0x0000000221217810 */
+                                                                                                                               /* 0x000fe20007ffe0ff */
+        /*0690*/                   FADD.FTZ R0, -R9, R17                           &req={5,2}               ?trans1;           /* 0x0000001109007221 */
+                                                                                                                               /* 0x024fe20000010100 */
+        /*06a0*/                   FADD.FTZ R17, -R8, R16                                                   ?trans1;           /* 0x0000001008117221 */
+                                                                                                                               /* 0x000fe20000010100 */
+        /*06b0*/                   FADD.FTZ R11, -R10, R18                                                  ?WAIT2_END_GROUP;  /* 0x000000120a0b7221 */
+                                                                                                                               /* 0x000fc40000010100 */
+        /*06c0*/                   FMUL.FTZ R16, R0, R0                                                     ?trans1;           /* 0x0000000000107220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*06d0*/                   FADD.FTZ R13, -R9, R13                          &req={3}                 ?trans1;           /* 0x0000000d090d7221 */
+                                                                                                                               /* 0x008fe20000010100 */
+        /*06e0*/                   FADD.FTZ R12, -R8, R12                                                   ?trans1;           /* 0x0000000c080c7221 */
+                                                                                                                               /* 0x000fe20000010100 */
+        /*06f0*/                   FADD.FTZ R23, -R10, R14                                                  ?trans1;           /* 0x0000000e0a177221 */
+                                                                                                                               /* 0x000fe20000010100 */
+        /*0700*/                   FFMA.FTZ R16, R17, R17, R16                                              ?trans1;           /* 0x0000001111107223 */
+                                                                                                                               /* 0x000fe20000010010 */
+        /*0710*/                   FMUL.FTZ R25, R13, R13                                                   ?WAIT3_END_GROUP;  /* 0x0000000d0d197220 */
+                                                                                                                               /* 0x000fc60000410000 */
+        /*0720*/                   FFMA.FTZ R16, R11, R11, R16                                              ?trans1;           /* 0x0000000b0b107223 */
+                                                                                                                               /* 0x000fe20000010010 */
+        /*0730*/                   FFMA.FTZ R14, R12, R12, R25                                              ?WAIT3_END_GROUP;  /* 0x0000000c0c0e7223 */
+                                                                                                                               /* 0x000fc60000010019 */
+        /*0740*/                   FADD.FTZ R16, R16, UR6                          &req={0}                 ?trans1;           /* 0x0000000610107e21 */
+                                                                                                                               /* 0x001fe20008010000 */
+        /*0750*/                   FFMA.FTZ R14, R23, R23, R14                                              ?WAIT4_END_GROUP;  /* 0x00000017170e7223 */
+                                                                                                                               /* 0x000fc8000001000e */
+        /*0760*/                   FADD.FTZ R14, R14, UR6                                                   ?trans1;           /* 0x000000060e0e7e21 */
+                                                                                                                               /* 0x000fe20008010000 */
+        /*0770*/                   MUFU.RSQ R16, R16                               &wr=0x0                  ?trans5;           /* 0x0000001000107308 */
+                                                                                                                               /* 0x000e2a0000001400 */
+        /*0780*/                   MUFU.RSQ R14, R14                               &wr=0x1                  ?trans1;           /* 0x0000000e000e7308 */
+                                                                                                                               /* 0x000e620000001400 */
+        /*0790*/                   FMUL.FTZ R19, R19, R16                          &req={0}                 ?WAIT4_END_GROUP;  /* 0x0000001013137220 */
+                                                                                                                               /* 0x001fc80000410000 */
+        /*07a0*/                   FMUL.FTZ R19, R16, R19                                                   ?trans1;           /* 0x0000001310137220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*07b0*/                   FMUL.FTZ R15, R15, R14                          &req={1}                 ?WAIT3_END_GROUP;  /* 0x0000000e0f0f7220 */
+                                                                                                                               /* 0x002fc60000410000 */
+        /*07c0*/                   FMUL.FTZ R19, R16, R19                                                   ?trans1;           /* 0x0000001310137220 */
+                                                                                                                               /* 0x000fe20000410000 */
+        /*07d0*/                   FMUL.FTZ R15, R14, R15                                                   ?WAIT3_END_GROUP;  /* 0x0000000f0e0f7220 */
+                                                                                                                               /* 0x000fc60000410000 */
+        /*07e0*/                   FFMA.FTZ R17, R17, R19.reuse, R4                                         ?trans1;           /* 0x0000001311117223 */
+                                                                                                                               /* 0x080fe20000010004 */
+        /*07f0*/                   FFMA.FTZ R0, R0, R19.reuse, R5                                           ?trans1;           /* 0x0000001300007223 */
+                                                                                                                               /* 0x080fe20000010005 */
+        /*0800*/                   FFMA.FTZ R6, R11, R19, R6                                                ?trans1;           /* 0x000000130b067223 */
+                                                                                                                               /* 0x000fe20000010006 */
+        /*0810*/                   FMUL.FTZ R15, R14, R15                                                   ?WAIT4_END_GROUP;  /* 0x0000000f0e0f7220 */
+                                                                                                                               /* 0x000fc80000410000 */
+        /*0820*/                   FFMA.FTZ R4, R12, R15.reuse, R17                                         ?trans1;           /* 0x0000000f0c047223 */
+                                                                                                                               /* 0x080fe20000010011 */
+        /*0830*/                   FFMA.FTZ R5, R13, R15.reuse, R0                                          ?trans1;           /* 0x0000000f0d057223 */
+                                                                                                                               /* 0x080fe20000010000 */
+        /*0840*/                   FFMA.FTZ R6, R23, R15, R6                                                ?WAIT7_END_GROUP;  /* 0x0000000f17067223 */
+                                                                                                                               /* 0x000fce0000010006 */
+        /*0850*/               @P1 BRA 0x970                                                                ?trans5;           /* 0x0000000000441947 */
+                                                                                                                               /* 0x000fea0003800000 */
+        /*0860*/                   IMAD.WIDE.U32 R12, R33, 0x10, R2                                         ?trans1;           /* 0x00000010210c7825 */
+                                                                                                                               /* 0x000fe200078e0002 */
+        /*0870*/                   LDCU UR6, c[0x0][0x394]                         &wr=0x0                  ?trans5;           /* 0x00007280ff0677ac */
+                                                                                                                               /* 0x000e2a0008000800 */
+        /*0880*/                   LDG.E.128.CONSTANT R12, desc[UR4][R12.64]       &wr=0x2                  ?trans2;           /* 0x000000040c0c7981 */
+                                                                                                                               /* 0x000ea4000c1e9d00 */
+        /*0890*/                   FADD.FTZ R0, -R9, R13                           &req={5,2}               ?trans1;           /* 0x0000000d09007221 */
+                                                                                                                               /* 0x024fe20000010100 */
+        /*08a0*/                   FADD.FTZ R3, -R8, R12                                                    ?trans1;           /* 0x0000000c08037221 */
+                                                                                                                               /* 0x000fe20000010100 */
+        /*08b0*/                   FADD.FTZ R9, -R10, R14                                                   ?WAIT2_END_GROUP;  /* 0x0000000e0a097221 */
+                                                                                                                               /* 0x000fc40000010100 */
+        /*08c0*/                   FMUL.FTZ R2, R0, R0                                                      ?WAIT4_END_GROUP;  /* 0x0000000000027220 */
+                                                                                                                               /* 0x000fc80000410000 */
+        /*08d0*/                   FFMA.FTZ R2, R3, R3, R2                                                  ?WAIT4_END_GROUP;  /* 0x0000000303027223 */
+                                                                                                                               /* 0x000fc80000010002 */
+        /*08e0*/                   FFMA.FTZ R2, R9, R9, R2                                                  ?WAIT4_END_GROUP;  /* 0x0000000909027223 */
+                                                                                                                               /* 0x000fc80000010002 */
+        /*08f0*/                   FADD.FTZ R2, R2, UR6                            &req={0}                 ?WAIT6_END_GROUP;  /* 0x0000000602027e21 */
+                                                                                                                               /* 0x001fcc0008010000 */
+        /*0900*/                   MUFU.RSQ R2, R2                                 &wr=0x0                  ?trans2;           /* 0x0000000200027308 */
+                                                                                                                               /* 0x000e240000001400 */
+        /*0910*/                   FMUL.FTZ R15, R15, R2                           &req={0}                 ?WAIT4_END_GROUP;  /* 0x000000020f0f7220 */
+                                                                                                                               /* 0x001fc80000410000 */
+        /*0920*/                   FMUL.FTZ R15, R2, R15                                                    ?WAIT4_END_GROUP;  /* 0x0000000f020f7220 */
+                                                                                                                               /* 0x000fc80000410000 */
+        /*0930*/                   FMUL.FTZ R15, R2, R15                                                    ?WAIT4_END_GROUP;  /* 0x0000000f020f7220 */
+                                                                                                                               /* 0x000fc80000410000 */
+        /*0940*/                   FFMA.FTZ R4, R3, R15.reuse, R4                                           ?trans1;           /* 0x0000000f03047223 */
+                                                                                                                               /* 0x080fe20000010004 */
+        /*0950*/                   FFMA.FTZ R5, R0, R15.reuse, R5                                           ?trans1;           /* 0x0000000f00057223 */
+                                                                                                                               /* 0x080fe20000010005 */
+        /*0960*/                   FFMA.FTZ R6, R9, R15, R6                                                 ?WAIT7_END_GROUP;  /* 0x0000000f09067223 */
+                                                                                                                               /* 0x000fce0000010006 */
+        /*0970*/                   LDCU.64 UR6, c[0x0][0x388]                      &wr=0x1                  ?trans2;           /* 0x00007100ff0677ac */
+                                                                                                                               /* 0x000e640008000a00 */
+        /*0980*/                   LEA R2, P0, R7, UR6, 0x4                        &req={1}                 ?WAIT4_END_GROUP;  /* 0x0000000607027c11 */
+                                                                                                                               /* 0x002fc8000f8020ff */
+        /*0990*/                   LEA.HI.X R3, R7, UR7, R30, 0x4, P0                                       ?trans1;           /* 0x0000000707037c11 */
+                                                                                                                               /* 0x000fe200080f241e */
+        /*09a0*/                   MOV R7, RZ                                                               ?WAIT5_END_GROUP;  /* 0x000000ff00077202 */
+                                                                                                                               /* 0x000fca0000000f00 */
+        /*09b0*/                   STG.E.128 desc[UR4][R2.64], R4                  &req={0}                 ?trans1;           /* 0x0000000402007986 */
+                                                                                                                               /* 0x001fe2000c101d04 */
+        /*09c0*/                   EXIT                                                                     ?trans5;           /* 0x000000000000794d */
+                                                                                                                               /* 0x000fea0003800000 */
+        /*09d0*/                   BRA 0x9d0;                                                                                  /* 0xfffffffc00fc7947 */
+                                                                                                                               /* 0x000fc0000383ffff */
+        /*09e0*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*09f0*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0a00*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0a10*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0a20*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0a30*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0a40*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0a50*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0a60*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+        /*0a70*/                   NOP;                                                                                        /* 0x0000000000007918 */
+                                                                                                                               /* 0x000fc00000000000 */
+		..........
+
+
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = src/e04_kernels_ftz.cu
+ptxasOptions = -v  --generate-line-info 

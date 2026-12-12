@@ -1,0 +1,24 @@
+cpu_fp64_scalar  N=   256 median 0.263 ms p95 0.318  0.248 Ginter/s  threads=1
+cpu_fp32_scalar  N=   256 median 0.194 ms p95 0.200  0.337 Ginter/s  threads=1
+cpu_fp32_omp     N=   256 median 0.010 ms p95 0.011  6.594 Ginter/s  threads=13
+cpu_fp64_scalar  N=   512 median 1.042 ms p95 1.051  0.251 Ginter/s  threads=1
+cpu_fp32_scalar  N=   512 median 0.801 ms p95 0.806  0.326 Ginter/s  threads=1
+cpu_fp32_omp     N=   512 median 0.024 ms p95 0.024  11.109 Ginter/s  threads=13
+cpu_fp64_scalar  N=  1024 median 4.171 ms p95 4.214  0.251 Ginter/s  threads=1
+cpu_fp32_scalar  N=  1024 median 3.119 ms p95 3.126  0.336 Ginter/s  threads=1
+cpu_fp32_omp     N=  1024 median 0.042 ms p95 0.046  25.103 Ginter/s  threads=13
+cpu_fp64_scalar  N=  2048 median 16.629 ms p95 16.635  0.252 Ginter/s  threads=1
+cpu_fp32_scalar  N=  2048 median 12.515 ms p95 12.543  0.335 Ginter/s  threads=1
+cpu_fp32_omp     N=  2048 median 0.257 ms p95 0.318  16.331 Ginter/s  threads=13
+cpu_fp64_scalar  N=  4096 median 66.544 ms p95 66.631  0.252 Ginter/s  threads=1
+cpu_fp32_scalar  N=  4096 median 50.339 ms p95 50.387  0.333 Ginter/s  threads=1
+cpu_fp32_omp     N=  4096 median 0.841 ms p95 0.846  19.952 Ginter/s  threads=13
+cpu_fp64_scalar  N=  8192 median 265.892 ms p95 265.926  0.252 Ginter/s  threads=1
+cpu_fp32_scalar  N=  8192 median 200.794 ms p95 200.977  0.334 Ginter/s  threads=1
+cpu_fp32_omp     N=  8192 median 2.258 ms p95 2.663  29.712 Ginter/s  threads=13
+cpu_fp64_scalar  N= 16384 median 1068.191 ms p95 1072.126  0.251 Ginter/s  threads=1
+cpu_fp32_scalar  N= 16384 median 798.991 ms p95 801.917  0.336 Ginter/s  threads=1
+cpu_fp32_omp     N= 16384 median 7.283 ms p95 8.564  36.855 Ginter/s  threads=13
+cpu_fp32_omp     N= 32768 median 30.769 ms p95 30.884  34.896 Ginter/s  threads=13
+cpu_fp32_omp     N= 65536 median 123.127 ms p95 123.157  34.882 Ginter/s  threads=13
+cpu_fp32_omp     N=100000 median 284.649 ms p95 286.719  35.131 Ginter/s  threads=13

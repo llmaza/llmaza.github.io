@@ -1,0 +1,1161 @@
+== external sample: unmodified build
+built /root/e08ext/build_orig/nbody
+== device info, occupancy, padding check
+[padcheck] cube B=64 force diff 0, 10 fused steps diff 0
+[padcheck] cube B=128 force diff 0, 10 fused steps diff 0
+[padcheck] cube B=256 force diff 0, 10 fused steps diff 0
+[padcheck] plummer B=64 force diff 0, 10 fused steps diff 0
+[padcheck] plummer B=128 force diff 0, 10 fused steps diff 0
+[padcheck] plummer B=256 force diff 0, 10 fused steps diff 0
+== force accuracy on the Plummer input (no timing)
+[force] plummer N=   256 e00_b256     median 0.0000 ms  inf G/s  relL2 2.872e-07
+[force] plummer N=   256 t_e04_b64    median 0.0000 ms  inf G/s  relL2 2.872e-07
+[force] plummer N=   256 t_e04_b128   median 0.0000 ms  inf G/s  relL2 2.872e-07
+[force] plummer N=   256 t_e04_b256   median 0.0000 ms  inf G/s  relL2 2.872e-07
+[force] plummer N=   256 t_e04d_b256  median 0.0000 ms  inf G/s  relL2 2.872e-07
+[force] plummer N=   256 t_k8u16_b256 median 0.0000 ms  inf G/s  relL2 1.320e-07
+[force] plummer N=   256 ct_p16_b256  median 0.0000 ms  inf G/s  relL2 1.262e-07
+[force] plummer N=   256 cn_p32_b128  median 0.0000 ms  inf G/s  relL2 1.246e-07
+[force] plummer N=   256 cn_p16_b128  median 0.0000 ms  inf G/s  relL2 1.262e-07
+[force] plummer N=   256 cn_p8_b64    median 0.0000 ms  inf G/s  relL2 1.320e-07
+[force] plummer N=   256 cn_p32_b256  median 0.0000 ms  inf G/s  relL2 1.246e-07
+[force] plummer N=   256 nv_b64       median 0.0000 ms  inf G/s  relL2 2.872e-07
+[force] plummer N=   256 nv_b128      median 0.0000 ms  inf G/s  relL2 2.872e-07
+[force] plummer N=   256 nv_b256      median 0.0000 ms  inf G/s  relL2 2.872e-07
+[force] plummer N=   256 nv_ftz_b256  median 0.0000 ms  inf G/s  relL2 2.872e-07
+[force] plummer N=   512 e00_b256     median 0.0000 ms  inf G/s  relL2 3.547e-07
+[force] plummer N=   512 t_e04_b64    median 0.0000 ms  inf G/s  relL2 3.547e-07
+[force] plummer N=   512 t_e04_b128   median 0.0000 ms  inf G/s  relL2 3.547e-07
+[force] plummer N=   512 t_e04_b256   median 0.0000 ms  inf G/s  relL2 3.547e-07
+[force] plummer N=   512 t_e04d_b256  median 0.0000 ms  inf G/s  relL2 3.547e-07
+[force] plummer N=   512 t_k8u16_b256 median 0.0000 ms  inf G/s  relL2 1.025e-07
+[force] plummer N=   512 ct_p16_b256  median 0.0000 ms  inf G/s  relL2 8.916e-08
+[force] plummer N=   512 cn_p32_b128  median 0.0000 ms  inf G/s  relL2 8.224e-08
+[force] plummer N=   512 cn_p16_b128  median 0.0000 ms  inf G/s  relL2 8.916e-08
+[force] plummer N=   512 cn_p8_b64    median 0.0000 ms  inf G/s  relL2 1.025e-07
+[force] plummer N=   512 cn_p32_b256  median 0.0000 ms  inf G/s  relL2 8.224e-08
+[force] plummer N=   512 nv_b64       median 0.0000 ms  inf G/s  relL2 3.547e-07
+[force] plummer N=   512 nv_b128      median 0.0000 ms  inf G/s  relL2 3.547e-07
+[force] plummer N=   512 nv_b256      median 0.0000 ms  inf G/s  relL2 3.547e-07
+[force] plummer N=   512 nv_ftz_b256  median 0.0000 ms  inf G/s  relL2 3.547e-07
+[force] plummer N=  1024 e00_b256     median 0.0000 ms  inf G/s  relL2 5.068e-07
+[force] plummer N=  1024 t_e04_b64    median 0.0000 ms  inf G/s  relL2 5.068e-07
+[force] plummer N=  1024 t_e04_b128   median 0.0000 ms  inf G/s  relL2 5.068e-07
+[force] plummer N=  1024 t_e04_b256   median 0.0000 ms  inf G/s  relL2 5.068e-07
+[force] plummer N=  1024 t_e04d_b256  median 0.0000 ms  inf G/s  relL2 5.068e-07
+[force] plummer N=  1024 t_k8u16_b256 median 0.0000 ms  inf G/s  relL2 1.015e-07
+[force] plummer N=  1024 ct_p16_b256  median 0.0000 ms  inf G/s  relL2 8.431e-08
+[force] plummer N=  1024 cn_p32_b128  median 0.0000 ms  inf G/s  relL2 7.185e-08
+[force] plummer N=  1024 cn_p16_b128  median 0.0000 ms  inf G/s  relL2 8.431e-08
+[force] plummer N=  1024 cn_p8_b64    median 0.0000 ms  inf G/s  relL2 1.015e-07
+[force] plummer N=  1024 cn_p32_b256  median 0.0000 ms  inf G/s  relL2 7.185e-08
+[force] plummer N=  1024 nv_b64       median 0.0000 ms  inf G/s  relL2 5.068e-07
+[force] plummer N=  1024 nv_b128      median 0.0000 ms  inf G/s  relL2 5.068e-07
+[force] plummer N=  1024 nv_b256      median 0.0000 ms  inf G/s  relL2 5.068e-07
+[force] plummer N=  1024 nv_ftz_b256  median 0.0000 ms  inf G/s  relL2 5.068e-07
+[force] plummer N=  2048 e00_b256     median 0.0000 ms  inf G/s  relL2 6.803e-07
+[force] plummer N=  2048 t_e04_b64    median 0.0000 ms  inf G/s  relL2 6.803e-07
+[force] plummer N=  2048 t_e04_b128   median 0.0000 ms  inf G/s  relL2 6.803e-07
+[force] plummer N=  2048 t_e04_b256   median 0.0000 ms  inf G/s  relL2 6.803e-07
+[force] plummer N=  2048 t_e04d_b256  median 0.0000 ms  inf G/s  relL2 6.803e-07
+[force] plummer N=  2048 t_k8u16_b256 median 0.0000 ms  inf G/s  relL2 1.187e-07
+[force] plummer N=  2048 ct_p16_b256  median 0.0000 ms  inf G/s  relL2 8.282e-08
+[force] plummer N=  2048 cn_p32_b128  median 0.0000 ms  inf G/s  relL2 6.883e-08
+[force] plummer N=  2048 cn_p16_b128  median 0.0000 ms  inf G/s  relL2 8.282e-08
+[force] plummer N=  2048 cn_p8_b64    median 0.0000 ms  inf G/s  relL2 1.187e-07
+[force] plummer N=  2048 cn_p32_b256  median 0.0000 ms  inf G/s  relL2 6.883e-08
+[force] plummer N=  2048 nv_b64       median 0.0000 ms  inf G/s  relL2 6.803e-07
+[force] plummer N=  2048 nv_b128      median 0.0000 ms  inf G/s  relL2 6.803e-07
+[force] plummer N=  2048 nv_b256      median 0.0000 ms  inf G/s  relL2 6.803e-07
+[force] plummer N=  2048 nv_ftz_b256  median 0.0000 ms  inf G/s  relL2 6.803e-07
+[force] plummer N=  4096 e00_b256     median 0.0000 ms  inf G/s  relL2 9.233e-07
+[force] plummer N=  4096 t_e04_b64    median 0.0000 ms  inf G/s  relL2 9.233e-07
+[force] plummer N=  4096 t_e04_b128   median 0.0000 ms  inf G/s  relL2 9.233e-07
+[force] plummer N=  4096 t_e04_b256   median 0.0000 ms  inf G/s  relL2 9.233e-07
+[force] plummer N=  4096 t_e04d_b256  median 0.0000 ms  inf G/s  relL2 9.233e-07
+[force] plummer N=  4096 t_k8u16_b256 median 0.0000 ms  inf G/s  relL2 1.431e-07
+[force] plummer N=  4096 ct_p16_b256  median 0.0000 ms  inf G/s  relL2 9.128e-08
+[force] plummer N=  4096 cn_p32_b128  median 0.0000 ms  inf G/s  relL2 6.830e-08
+[force] plummer N=  4096 cn_p16_b128  median 0.0000 ms  inf G/s  relL2 9.128e-08
+[force] plummer N=  4096 cn_p8_b64    median 0.0000 ms  inf G/s  relL2 1.431e-07
+[force] plummer N=  4096 cn_p32_b256  median 0.0000 ms  inf G/s  relL2 6.830e-08
+[force] plummer N=  4096 nv_b64       median 0.0000 ms  inf G/s  relL2 9.233e-07
+[force] plummer N=  4096 nv_b128      median 0.0000 ms  inf G/s  relL2 9.233e-07
+[force] plummer N=  4096 nv_b256      median 0.0000 ms  inf G/s  relL2 9.233e-07
+[force] plummer N=  4096 nv_ftz_b256  median 0.0000 ms  inf G/s  relL2 9.233e-07
+[force] plummer N=  8192 e00_b256     median 0.0000 ms  inf G/s  relL2 1.300e-06
+[force] plummer N=  8192 t_e04_b64    median 0.0000 ms  inf G/s  relL2 1.300e-06
+[force] plummer N=  8192 t_e04_b128   median 0.0000 ms  inf G/s  relL2 1.300e-06
+[force] plummer N=  8192 t_e04_b256   median 0.0000 ms  inf G/s  relL2 1.300e-06
+[force] plummer N=  8192 t_e04d_b256  median 0.0000 ms  inf G/s  relL2 1.300e-06
+[force] plummer N=  8192 t_k8u16_b256 median 0.0000 ms  inf G/s  relL2 1.818e-07
+[force] plummer N=  8192 ct_p16_b256  median 0.0000 ms  inf G/s  relL2 1.067e-07
+[force] plummer N=  8192 cn_p32_b128  median 0.0000 ms  inf G/s  relL2 7.291e-08
+[force] plummer N=  8192 cn_p16_b128  median 0.0000 ms  inf G/s  relL2 1.067e-07
+[force] plummer N=  8192 cn_p8_b64    median 0.0000 ms  inf G/s  relL2 1.818e-07
+[force] plummer N=  8192 cn_p32_b256  median 0.0000 ms  inf G/s  relL2 7.291e-08
+[force] plummer N=  8192 nv_b64       median 0.0000 ms  inf G/s  relL2 1.300e-06
+[force] plummer N=  8192 nv_b128      median 0.0000 ms  inf G/s  relL2 1.300e-06
+[force] plummer N=  8192 nv_b256      median 0.0000 ms  inf G/s  relL2 1.300e-06
+[force] plummer N=  8192 nv_ftz_b256  median 0.0000 ms  inf G/s  relL2 1.300e-06
+[force] plummer N= 16384 e00_b256     median 0.0000 ms  inf G/s  relL2 1.847e-06
+[force] plummer N= 16384 t_e04_b64    median 0.0000 ms  inf G/s  relL2 1.847e-06
+[force] plummer N= 16384 t_e04_b128   median 0.0000 ms  inf G/s  relL2 1.847e-06
+[force] plummer N= 16384 t_e04_b256   median 0.0000 ms  inf G/s  relL2 1.847e-06
+[force] plummer N= 16384 t_e04d_b256  median 0.0000 ms  inf G/s  relL2 1.847e-06
+[force] plummer N= 16384 t_k8u16_b256 median 0.0000 ms  inf G/s  relL2 2.464e-07
+[force] plummer N= 16384 ct_p16_b256  median 0.0000 ms  inf G/s  relL2 1.330e-07
+[force] plummer N= 16384 cn_p32_b128  median 0.0000 ms  inf G/s  relL2 8.229e-08
+[force] plummer N= 16384 cn_p16_b128  median 0.0000 ms  inf G/s  relL2 1.330e-07
+[force] plummer N= 16384 cn_p8_b64    median 0.0000 ms  inf G/s  relL2 2.464e-07
+[force] plummer N= 16384 cn_p32_b256  median 0.0000 ms  inf G/s  relL2 8.229e-08
+[force] plummer N= 16384 nv_b64       median 0.0000 ms  inf G/s  relL2 1.847e-06
+[force] plummer N= 16384 nv_b128      median 0.0000 ms  inf G/s  relL2 1.847e-06
+[force] plummer N= 16384 nv_b256      median 0.0000 ms  inf G/s  relL2 1.847e-06
+[force] plummer N= 16384 nv_ftz_b256  median 0.0000 ms  inf G/s  relL2 1.847e-06
+[force] plummer N= 32768 e00_b256     median 0.0000 ms  inf G/s  relL2 2.617e-06
+[force] plummer N= 32768 t_e04_b64    median 0.0000 ms  inf G/s  relL2 2.617e-06
+[force] plummer N= 32768 t_e04_b128   median 0.0000 ms  inf G/s  relL2 2.617e-06
+[force] plummer N= 32768 t_e04_b256   median 0.0000 ms  inf G/s  relL2 2.617e-06
+[force] plummer N= 32768 t_e04d_b256  median 0.0000 ms  inf G/s  relL2 2.617e-06
+[force] plummer N= 32768 t_k8u16_b256 median 0.0000 ms  inf G/s  relL2 3.369e-07
+[force] plummer N= 32768 ct_p16_b256  median 0.0000 ms  inf G/s  relL2 1.767e-07
+[force] plummer N= 32768 cn_p32_b128  median 0.0000 ms  inf G/s  relL2 1.008e-07
+[force] plummer N= 32768 cn_p16_b128  median 0.0000 ms  inf G/s  relL2 1.767e-07
+[force] plummer N= 32768 cn_p8_b64    median 0.0000 ms  inf G/s  relL2 3.369e-07
+[force] plummer N= 32768 cn_p32_b256  median 0.0000 ms  inf G/s  relL2 1.008e-07
+[force] plummer N= 32768 nv_b64       median 0.0000 ms  inf G/s  relL2 2.617e-06
+[force] plummer N= 32768 nv_b128      median 0.0000 ms  inf G/s  relL2 2.617e-06
+[force] plummer N= 32768 nv_b256      median 0.0000 ms  inf G/s  relL2 2.617e-06
+[force] plummer N= 32768 nv_ftz_b256  median 0.0000 ms  inf G/s  relL2 2.617e-06
+[force] plummer N= 65536 e00_b256     median 0.0000 ms  inf G/s  relL2 3.709e-06
+[force] plummer N= 65536 t_e04_b64    median 0.0000 ms  inf G/s  relL2 3.709e-06
+[force] plummer N= 65536 t_e04_b128   median 0.0000 ms  inf G/s  relL2 3.709e-06
+[force] plummer N= 65536 t_e04_b256   median 0.0000 ms  inf G/s  relL2 3.709e-06
+[force] plummer N= 65536 t_e04d_b256  median 0.0000 ms  inf G/s  relL2 3.709e-06
+[force] plummer N= 65536 t_k8u16_b256 median 0.0000 ms  inf G/s  relL2 4.719e-07
+[force] plummer N= 65536 ct_p16_b256  median 0.0000 ms  inf G/s  relL2 2.414e-07
+[force] plummer N= 65536 cn_p32_b128  median 0.0000 ms  inf G/s  relL2 1.303e-07
+[force] plummer N= 65536 cn_p16_b128  median 0.0000 ms  inf G/s  relL2 2.414e-07
+[force] plummer N= 65536 cn_p8_b64    median 0.0000 ms  inf G/s  relL2 4.719e-07
+[force] plummer N= 65536 cn_p32_b256  median 0.0000 ms  inf G/s  relL2 1.303e-07
+[force] plummer N= 65536 nv_b64       median 0.0000 ms  inf G/s  relL2 3.709e-06
+[force] plummer N= 65536 nv_b128      median 0.0000 ms  inf G/s  relL2 3.709e-06
+[force] plummer N= 65536 nv_b256      median 0.0000 ms  inf G/s  relL2 3.709e-06
+[force] plummer N= 65536 nv_ftz_b256  median 0.0000 ms  inf G/s  relL2 3.709e-06
+[force] plummer N=100000 e00_b256     median 0.0000 ms  inf G/s  relL2 4.566e-06
+[force] plummer N=100000 t_e04_b64    median 0.0000 ms  inf G/s  relL2 4.566e-06
+[force] plummer N=100000 t_e04_b128   median 0.0000 ms  inf G/s  relL2 4.566e-06
+[force] plummer N=100000 t_e04_b256   median 0.0000 ms  inf G/s  relL2 4.566e-06
+[force] plummer N=100000 t_e04d_b256  median 0.0000 ms  inf G/s  relL2 4.566e-06
+[force] plummer N=100000 t_k8u16_b256 median 0.0000 ms  inf G/s  relL2 5.788e-07
+[force] plummer N=100000 ct_p16_b256  median 0.0000 ms  inf G/s  relL2 2.929e-07
+[force] plummer N=100000 cn_p32_b128  median 0.0000 ms  inf G/s  relL2 1.548e-07
+[force] plummer N=100000 cn_p16_b128  median 0.0000 ms  inf G/s  relL2 2.929e-07
+[force] plummer N=100000 cn_p8_b64    median 0.0000 ms  inf G/s  relL2 5.788e-07
+[force] plummer N=100000 cn_p32_b256  median 0.0000 ms  inf G/s  relL2 1.548e-07
+[force] plummer N=100000 nv_b64       median 0.0000 ms  inf G/s  relL2 4.566e-06
+[force] plummer N=100000 nv_b128      median 0.0000 ms  inf G/s  relL2 4.566e-06
+[force] plummer N=100000 nv_b256      median 0.0000 ms  inf G/s  relL2 4.566e-06
+[force] plummer N=100000 nv_ftz_b256  median 0.0000 ms  inf G/s  relL2 4.566e-06
+== repeat 1: soak
+== repeat 1: force-only sweep
+[force] cube N=   256 e00_b256     median 0.0108 ms  6.0 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04_b64    median 0.0068 ms  9.6 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04_b128   median 0.0068 ms  9.6 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04_b256   median 0.0068 ms  9.6 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04d_b256  median 0.0086 ms  7.6 G/s  relL2 2.514e-07
+[force] cube N=   256 t_k8u16_b256 median 0.0084 ms  7.7 G/s  relL2 8.643e-08
+[force] cube N=   256 ct_p16_b256  median 0.0046 ms  14.2 G/s  relL2 9.277e-08
+[force] cube N=   256 cn_p32_b128  median 0.0038 ms  17.0 G/s  relL2 8.834e-08
+[force] cube N=   256 cn_p16_b128  median 0.0046 ms  14.2 G/s  relL2 9.277e-08
+[force] cube N=   256 cn_p8_b64    median 0.0047 ms  13.8 G/s  relL2 8.643e-08
+[force] cube N=   256 cn_p32_b256  median 0.0045 ms  14.6 G/s  relL2 8.834e-08
+[force] cube N=   256 nv_b64       median 0.0159 ms  4.1 G/s  relL2 2.514e-07
+[force] cube N=   256 nv_b128      median 0.0068 ms  9.5 G/s  relL2 2.514e-07
+[force] cube N=   256 nv_b256      median 0.0087 ms  7.5 G/s  relL2 2.514e-07
+[force] cube N=   256 nv_ftz_b256  median 0.0068 ms  9.6 G/s  relL2 2.514e-07
+[force] cube N=   512 e00_b256     median 0.0233 ms  11.2 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04_b64    median 0.0109 ms  23.9 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04_b128   median 0.0106 ms  24.7 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04_b256   median 0.0117 ms  22.3 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04d_b256  median 0.0130 ms  20.1 G/s  relL2 3.369e-07
+[force] cube N=   512 t_k8u16_b256 median 0.0120 ms  21.7 G/s  relL2 9.422e-08
+[force] cube N=   512 ct_p16_b256  median 0.0047 ms  56.2 G/s  relL2 8.298e-08
+[force] cube N=   512 cn_p32_b128  median 0.0046 ms  56.4 G/s  relL2 7.649e-08
+[force] cube N=   512 cn_p16_b128  median 0.0048 ms  54.1 G/s  relL2 8.298e-08
+[force] cube N=   512 cn_p8_b64    median 0.0059 ms  44.2 G/s  relL2 9.422e-08
+[force] cube N=   512 cn_p32_b256  median 0.0047 ms  56.0 G/s  relL2 7.649e-08
+[force] cube N=   512 nv_b64       median 0.0282 ms  9.3 G/s  relL2 3.369e-07
+[force] cube N=   512 nv_b128      median 0.0108 ms  24.3 G/s  relL2 3.369e-07
+[force] cube N=   512 nv_b256      median 0.0120 ms  21.7 G/s  relL2 3.369e-07
+[force] cube N=   512 nv_ftz_b256  median 0.0108 ms  24.2 G/s  relL2 3.369e-07
+[force] cube N=  1024 e00_b256     median 0.0509 ms  20.6 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04_b64    median 0.0190 ms  55.1 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04_b128   median 0.0169 ms  61.8 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04_b256   median 0.0210 ms  49.9 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04d_b256  median 0.0232 ms  45.2 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_k8u16_b256 median 0.0212 ms  49.5 G/s  relL2 1.091e-07
+[force] cube N=  1024 ct_p16_b256  median 0.0068 ms  155.1 G/s  relL2 8.642e-08
+[force] cube N=  1024 cn_p32_b128  median 0.0062 ms  168.3 G/s  relL2 7.524e-08
+[force] cube N=  1024 cn_p16_b128  median 0.0068 ms  153.0 G/s  relL2 8.642e-08
+[force] cube N=  1024 cn_p8_b64    median 0.0091 ms  114.7 G/s  relL2 1.091e-07
+[force] cube N=  1024 cn_p32_b256  median 0.0064 ms  162.5 G/s  relL2 7.524e-08
+[force] cube N=  1024 nv_b64       median 0.0518 ms  20.2 G/s  relL2 4.590e-07
+[force] cube N=  1024 nv_b128      median 0.0188 ms  55.6 G/s  relL2 4.590e-07
+[force] cube N=  1024 nv_b256      median 0.0210 ms  49.9 G/s  relL2 4.590e-07
+[force] cube N=  1024 nv_ftz_b256  median 0.0190 ms  55.2 G/s  relL2 4.590e-07
+[force] cube N=  2048 e00_b256     median 0.1036 ms  40.5 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04_b64    median 0.0354 ms  118.5 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04_b128   median 0.0314 ms  133.4 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04_b256   median 0.0381 ms  110.1 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04d_b256  median 0.0440 ms  95.2 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_k8u16_b256 median 0.0391 ms  107.3 G/s  relL2 1.239e-07
+[force] cube N=  2048 ct_p16_b256  median 0.0109 ms  384.2 G/s  relL2 8.811e-08
+[force] cube N=  2048 cn_p32_b128  median 0.0089 ms  472.1 G/s  relL2 7.285e-08
+[force] cube N=  2048 cn_p16_b128  median 0.0110 ms  379.7 G/s  relL2 8.811e-08
+[force] cube N=  2048 cn_p8_b64    median 0.0170 ms  246.0 G/s  relL2 1.239e-07
+[force] cube N=  2048 cn_p32_b256  median 0.0101 ms  415.9 G/s  relL2 7.285e-08
+[force] cube N=  2048 nv_b64       median 0.1012 ms  41.4 G/s  relL2 6.716e-07
+[force] cube N=  2048 nv_b128      median 0.0335 ms  125.1 G/s  relL2 6.716e-07
+[force] cube N=  2048 nv_b256      median 0.0400 ms  104.7 G/s  relL2 6.716e-07
+[force] cube N=  2048 nv_ftz_b256  median 0.0340 ms  123.2 G/s  relL2 6.716e-07
+[force] cube N=  4096 e00_b256     median 0.2147 ms  78.1 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04_b64    median 0.0677 ms  247.8 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04_b128   median 0.0612 ms  273.9 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04_b256   median 0.0722 ms  232.2 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04d_b256  median 0.0865 ms  193.9 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_k8u16_b256 median 0.0757 ms  221.5 G/s  relL2 1.510e-07
+[force] cube N=  4096 ct_p16_b256  median 0.0249 ms  674.6 G/s  relL2 9.646e-08
+[force] cube N=  4096 cn_p32_b128  median 0.0272 ms  617.7 G/s  relL2 7.172e-08
+[force] cube N=  4096 cn_p16_b128  median 0.0212 ms  790.0 G/s  relL2 9.646e-08
+[force] cube N=  4096 cn_p8_b64    median 0.0314 ms  534.3 G/s  relL2 1.510e-07
+[force] cube N=  4096 cn_p32_b256  median 0.0266 ms  631.5 G/s  relL2 7.172e-08
+[force] cube N=  4096 nv_b64       median 0.1993 ms  84.2 G/s  relL2 9.361e-07
+[force] cube N=  4096 nv_b128      median 0.0648 ms  258.8 G/s  relL2 9.361e-07
+[force] cube N=  4096 nv_b256      median 0.0776 ms  216.3 G/s  relL2 9.361e-07
+[force] cube N=  4096 nv_ftz_b256  median 0.0653 ms  257.0 G/s  relL2 9.361e-07
+[force] cube N=  8192 e00_b256     median 0.4348 ms  154.3 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04_b64    median 0.1320 ms  508.2 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04_b128   median 0.1183 ms  567.0 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04_b256   median 0.1412 ms  475.1 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04d_b256  median 0.1685 ms  398.2 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_k8u16_b256 median 0.1467 ms  457.5 G/s  relL2 1.898e-07
+[force] cube N=  8192 ct_p16_b256  median 0.0959 ms  699.7 G/s  relL2 1.114e-07
+[force] cube N=  8192 cn_p32_b128  median 0.0845 ms  793.7 G/s  relL2 7.500e-08
+[force] cube N=  8192 cn_p16_b128  median 0.0908 ms  738.6 G/s  relL2 1.114e-07
+[force] cube N=  8192 cn_p8_b64    median 0.0663 ms  1011.8 G/s  relL2 1.898e-07
+[force] cube N=  8192 cn_p32_b256  median 0.0681 ms  984.7 G/s  relL2 7.500e-08
+[force] cube N=  8192 nv_b64       median 0.3971 ms  169.0 G/s  relL2 1.312e-06
+[force] cube N=  8192 nv_b128      median 0.1249 ms  537.4 G/s  relL2 1.312e-06
+[force] cube N=  8192 nv_b256      median 0.1500 ms  447.5 G/s  relL2 1.312e-06
+[force] cube N=  8192 nv_ftz_b256  median 0.1269 ms  528.7 G/s  relL2 1.312e-06
+[force] cube N= 16384 e00_b256     median 0.8781 ms  305.7 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04_b64    median 0.3265 ms  822.2 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04_b128   median 0.2990 ms  897.8 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04_b256   median 0.2822 ms  951.1 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04d_b256  median 0.3379 ms  794.5 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_k8u16_b256 median 0.2936 ms  914.4 G/s  relL2 2.498e-07
+[force] cube N= 16384 ct_p16_b256  median 0.3228 ms  831.6 G/s  relL2 1.377e-07
+[force] cube N= 16384 cn_p32_b128  median 0.2782 ms  964.8 G/s  relL2 8.584e-08
+[force] cube N= 16384 cn_p16_b128  median 0.2807 ms  956.4 G/s  relL2 1.377e-07
+[force] cube N= 16384 cn_p8_b64    median 0.3754 ms  715.1 G/s  relL2 2.498e-07
+[force] cube N= 16384 cn_p32_b256  median 0.2618 ms  1025.1 G/s  relL2 8.584e-08
+[force] cube N= 16384 nv_b64       median 0.8358 ms  321.2 G/s  relL2 1.876e-06
+[force] cube N= 16384 nv_b128      median 0.3202 ms  838.2 G/s  relL2 1.876e-06
+[force] cube N= 16384 nv_b256      median 0.3028 ms  886.6 G/s  relL2 1.876e-06
+[force] cube N= 16384 nv_ftz_b256  median 0.2572 ms  1043.8 G/s  relL2 1.876e-06
+[force] cube N= 32768 e00_b256     median 1.8201 ms  589.9 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04_b64    median 1.1320 ms  948.5 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04_b128   median 1.0987 ms  977.2 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04_b256   median 1.0102 ms  1062.9 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04d_b256  median 1.1827 ms  907.9 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_k8u16_b256 median 1.0213 ms  1051.4 G/s  relL2 3.408e-07
+[force] cube N= 32768 ct_p16_b256  median 1.0666 ms  1006.7 G/s  relL2 1.812e-07
+[force] cube N= 32768 cn_p32_b128  median 1.1212 ms  957.6 G/s  relL2 1.036e-07
+[force] cube N= 32768 cn_p16_b128  median 1.0749 ms  998.9 G/s  relL2 1.812e-07
+[force] cube N= 32768 cn_p8_b64    median 1.1272 ms  952.5 G/s  relL2 3.408e-07
+[force] cube N= 32768 cn_p32_b256  median 1.0647 ms  1008.4 G/s  relL2 1.036e-07
+[force] cube N= 32768 nv_b64       median 1.8512 ms  580.0 G/s  relL2 2.642e-06
+[force] cube N= 32768 nv_b128      median 1.2217 ms  878.9 G/s  relL2 2.642e-06
+[force] cube N= 32768 nv_b256      median 1.1166 ms  961.6 G/s  relL2 2.642e-06
+[force] cube N= 32768 nv_ftz_b256  median 0.9789 ms  1096.9 G/s  relL2 2.642e-06
+[force] cube N= 65536 e00_b256     median 5.2890 ms  812.0 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04_b64    median 3.8601 ms  1112.6 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04_b128   median 3.7617 ms  1141.7 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04_b256   median 4.0669 ms  1056.1 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04d_b256  median 4.7420 ms  905.7 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_k8u16_b256 median 4.0733 ms  1054.4 G/s  relL2 4.742e-07
+[force] cube N= 65536 ct_p16_b256  median 4.2390 ms  1013.2 G/s  relL2 2.439e-07
+[force] cube N= 65536 cn_p32_b128  median 4.5036 ms  953.6 G/s  relL2 1.317e-07
+[force] cube N= 65536 cn_p16_b128  median 4.3770 ms  981.2 G/s  relL2 2.439e-07
+[force] cube N= 65536 cn_p8_b64    median 4.1582 ms  1032.9 G/s  relL2 4.742e-07
+[force] cube N= 65536 cn_p32_b256  median 4.3367 ms  990.4 G/s  relL2 1.317e-07
+[force] cube N= 65536 nv_b64       median 5.7220 ms  750.6 G/s  relL2 3.713e-06
+[force] cube N= 65536 nv_b128      median 4.1666 ms  1030.8 G/s  relL2 3.713e-06
+[force] cube N= 65536 nv_b256      median 4.4773 ms  959.3 G/s  relL2 3.713e-06
+[force] cube N= 65536 nv_ftz_b256  median 3.9774 ms  1079.8 G/s  relL2 3.713e-06
+[force] cube N=100000 e00_b256     median 12.4235 ms  804.9 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04_b64    median 8.5261 ms  1172.9 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04_b128   median 8.3213 ms  1201.7 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04_b256   median 8.0676 ms  1239.5 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04d_b256  median 9.3076 ms  1074.4 G/s  relL2 4.586e-06
+[force] cube N=100000 t_k8u16_b256 median 8.0630 ms  1240.2 G/s  relL2 5.820e-07
+[force] cube N=100000 ct_p16_b256  median 10.1245 ms  987.7 G/s  relL2 2.969e-07
+[force] cube N=100000 cn_p32_b128  median 10.7890 ms  926.9 G/s  relL2 1.565e-07
+[force] cube N=100000 cn_p16_b128  median 10.5352 ms  949.2 G/s  relL2 2.969e-07
+[force] cube N=100000 cn_p8_b64    median 10.0434 ms  995.7 G/s  relL2 5.820e-07
+[force] cube N=100000 cn_p32_b256  median 10.7587 ms  929.5 G/s  relL2 1.565e-07
+[force] cube N=100000 nv_b64       median 12.8739 ms  776.8 G/s  relL2 4.586e-06
+[force] cube N=100000 nv_b128      median 9.2669 ms  1079.1 G/s  relL2 4.586e-06
+[force] cube N=100000 nv_b256      median 8.9185 ms  1121.3 G/s  relL2 4.586e-06
+[force] cube N=100000 nv_ftz_b256  median 7.9468 ms  1258.4 G/s  relL2 4.586e-06
+== repeat 1: full-step sweep
+[step] N=   256 kdk:e00:256        median 0.00993 ms/step  100722.1 steps/s
+[step] N=   256 kdk:t_e04:128      median 0.00790 ms/step  126570.5 steps/s
+[step] N=   256 kdk:t_e04:256      median 0.00806 ms/step  124026.8 steps/s
+[step] N=   256 kdk:t_k8u16:256    median 0.00803 ms/step  124552.0 steps/s
+[step] N=   256 kdk:ct_p16:256     median 0.00849 ms/step  117763.7 steps/s
+[step] N=   256 kdk:cn_p32:128     median 0.00806 ms/step  124056.6 steps/s
+[step] N=   256 kdk:cn_p16:128     median 0.00755 ms/step  132537.3 steps/s
+[step] N=   256 kdk:cn_p8:64       median 0.00806 ms/step  124124.5 steps/s
+[step] N=   256 kdk:cn_p32:256     median 0.00833 ms/step  120106.6 steps/s
+[step] N=   256 kdk:nv:256         median 0.00820 ms/step  121879.2 steps/s
+[step] N=   256 nvfused:64         median 0.01313 ms/step  76182.1 steps/s
+[step] N=   256 nvfused:128        median 0.00428 ms/step  233448.7 steps/s
+[step] N=   256 nvfused:256        median 0.00515 ms/step  194278.9 steps/s
+[step] N=   256 nvfusedftz:256     median 0.00476 ms/step  210176.2 steps/s
+[step] N=   512 kdk:e00:256        median 0.02350 ms/step  42549.5 steps/s
+[step] N=   512 kdk:t_e04:128      median 0.00963 ms/step  103810.1 steps/s
+[step] N=   512 kdk:t_e04:256      median 0.01110 ms/step  90110.4 steps/s
+[step] N=   512 kdk:t_k8u16:256    median 0.01145 ms/step  87364.7 steps/s
+[step] N=   512 kdk:ct_p16:256     median 0.00887 ms/step  112684.2 steps/s
+[step] N=   512 kdk:cn_p32:128     median 0.00941 ms/step  106295.1 steps/s
+[step] N=   512 kdk:cn_p16:128     median 0.00805 ms/step  124208.7 steps/s
+[step] N=   512 kdk:cn_p8:64       median 0.00784 ms/step  127497.2 steps/s
+[step] N=   512 kdk:cn_p32:256     median 0.00939 ms/step  106541.0 steps/s
+[step] N=   512 kdk:nv:256         median 0.01176 ms/step  85054.6 steps/s
+[step] N=   512 nvfused:64         median 0.02536 ms/step  39439.5 steps/s
+[step] N=   512 nvfused:128        median 0.00763 ms/step  131047.0 steps/s
+[step] N=   512 nvfused:256        median 0.00931 ms/step  107463.4 steps/s
+[step] N=   512 nvfusedftz:256     median 0.00852 ms/step  117397.9 steps/s
+[step] N=  1024 kdk:e00:256        median 0.04993 ms/step  20028.5 steps/s
+[step] N=  1024 kdk:t_e04:128      median 0.01665 ms/step  60049.6 steps/s
+[step] N=  1024 kdk:t_e04:256      median 0.01958 ms/step  51066.4 steps/s
+[step] N=  1024 kdk:t_k8u16:256    median 0.02023 ms/step  49440.2 steps/s
+[step] N=  1024 kdk:ct_p16:256     median 0.00841 ms/step  118872.4 steps/s
+[step] N=  1024 kdk:cn_p32:128     median 0.00870 ms/step  114934.1 steps/s
+[step] N=  1024 kdk:cn_p16:128     median 0.00719 ms/step  139106.3 steps/s
+[step] N=  1024 kdk:cn_p8:64       median 0.00875 ms/step  114274.0 steps/s
+[step] N=  1024 kdk:cn_p32:256     median 0.00803 ms/step  124557.6 steps/s
+[step] N=  1024 kdk:nv:256         median 0.02080 ms/step  48075.3 steps/s
+[step] N=  1024 nvfused:64         median 0.04980 ms/step  20078.7 steps/s
+[step] N=  1024 nvfused:128        median 0.01434 ms/step  69714.6 steps/s
+[step] N=  1024 nvfused:256        median 0.01760 ms/step  56833.7 steps/s
+[step] N=  1024 nvfusedftz:256     median 0.01602 ms/step  62408.9 steps/s
+[step] N=  2048 kdk:e00:256        median 0.10299 ms/step  9709.4 steps/s
+[step] N=  2048 kdk:t_e04:128      median 0.03076 ms/step  32506.6 steps/s
+[step] N=  2048 kdk:t_e04:256      median 0.03657 ms/step  27346.7 steps/s
+[step] N=  2048 kdk:t_k8u16:256    median 0.03781 ms/step  26444.6 steps/s
+[step] N=  2048 kdk:ct_p16:256     median 0.00934 ms/step  107105.1 steps/s
+[step] N=  2048 kdk:cn_p32:128     median 0.00762 ms/step  131240.8 steps/s
+[step] N=  2048 kdk:cn_p16:128     median 0.00984 ms/step  101659.6 steps/s
+[step] N=  2048 kdk:cn_p8:64       median 0.01556 ms/step  64257.7 steps/s
+[step] N=  2048 kdk:cn_p32:256     median 0.00794 ms/step  126008.6 steps/s
+[step] N=  2048 kdk:nv:256         median 0.03889 ms/step  25713.0 steps/s
+[step] N=  2048 nvfused:64         median 0.09872 ms/step  10129.5 steps/s
+[step] N=  2048 nvfused:128        median 0.02776 ms/step  36021.4 steps/s
+[step] N=  2048 nvfused:256        median 0.03423 ms/step  29215.7 steps/s
+[step] N=  2048 nvfusedftz:256     median 0.03109 ms/step  32163.8 steps/s
+[step] N=  4096 kdk:e00:256        median 0.21252 ms/step  4705.4 steps/s
+[step] N=  4096 kdk:t_e04:128      median 0.05905 ms/step  16934.6 steps/s
+[step] N=  4096 kdk:t_e04:256      median 0.07070 ms/step  14145.1 steps/s
+[step] N=  4096 kdk:t_k8u16:256    median 0.07321 ms/step  13659.2 steps/s
+[step] N=  4096 kdk:ct_p16:256     median 0.02334 ms/step  42845.6 steps/s
+[step] N=  4096 kdk:cn_p32:128     median 0.02420 ms/step  41327.2 steps/s
+[step] N=  4096 kdk:cn_p16:128     median 0.02130 ms/step  46942.4 steps/s
+[step] N=  4096 kdk:cn_p8:64       median 0.02967 ms/step  33704.1 steps/s
+[step] N=  4096 kdk:cn_p32:256     median 0.02449 ms/step  40827.2 steps/s
+[step] N=  4096 kdk:nv:256         median 0.07534 ms/step  13273.3 steps/s
+[step] N=  4096 nvfused:64         median 0.19670 ms/step  5083.9 steps/s
+[step] N=  4096 nvfused:128        median 0.05470 ms/step  18280.5 steps/s
+[step] N=  4096 nvfused:256        median 0.06758 ms/step  14797.0 steps/s
+[step] N=  4096 nvfusedftz:256     median 0.06132 ms/step  16308.4 steps/s
+[step] N=  8192 kdk:e00:256        median 0.43428 ms/step  2302.7 steps/s
+[step] N=  8192 kdk:t_e04:128      median 0.11701 ms/step  8546.5 steps/s
+[step] N=  8192 kdk:t_e04:256      median 0.14074 ms/step  7105.2 steps/s
+[step] N=  8192 kdk:t_k8u16:256    median 0.14560 ms/step  6868.0 steps/s
+[step] N=  8192 kdk:ct_p16:256     median 0.08730 ms/step  11454.3 steps/s
+[step] N=  8192 kdk:cn_p32:128     median 0.07894 ms/step  12667.2 steps/s
+[step] N=  8192 kdk:cn_p16:128     median 0.09404 ms/step  10634.3 steps/s
+[step] N=  8192 kdk:cn_p8:64       median 0.07400 ms/step  13513.7 steps/s
+[step] N=  8192 kdk:cn_p32:256     median 0.07530 ms/step  13279.7 steps/s
+[step] N=  8192 kdk:nv:256         median 0.15001 ms/step  6666.3 steps/s
+[step] N=  8192 nvfused:64         median 0.39450 ms/step  2534.8 steps/s
+[step] N=  8192 nvfused:128        median 0.11033 ms/step  9063.3 steps/s
+[step] N=  8192 nvfused:256        median 0.13627 ms/step  7338.6 steps/s
+[step] N=  8192 nvfusedftz:256     median 0.12348 ms/step  8098.3 steps/s
+[step] N= 16384 kdk:e00:256        median 0.87962 ms/step  1136.9 steps/s
+[step] N= 16384 kdk:t_e04:128      median 0.30836 ms/step  3242.9 steps/s
+[step] N= 16384 kdk:t_e04:256      median 0.30002 ms/step  3333.1 steps/s
+[step] N= 16384 kdk:t_k8u16:256    median 0.30835 ms/step  3243.1 steps/s
+[step] N= 16384 kdk:ct_p16:256     median 0.29879 ms/step  3346.9 steps/s
+[step] N= 16384 kdk:cn_p32:128     median 0.29756 ms/step  3360.7 steps/s
+[step] N= 16384 kdk:cn_p16:128     median 0.30183 ms/step  3313.1 steps/s
+[step] N= 16384 kdk:cn_p8:64       median 0.37971 ms/step  2633.6 steps/s
+[step] N= 16384 kdk:cn_p32:256     median 0.28227 ms/step  3542.7 steps/s
+[step] N= 16384 kdk:nv:256         median 0.32041 ms/step  3121.0 steps/s
+[step] N= 16384 nvfused:64         median 0.84010 ms/step  1190.3 steps/s
+[step] N= 16384 nvfused:128        median 0.30598 ms/step  3268.2 steps/s
+[step] N= 16384 nvfused:256        median 0.29935 ms/step  3340.6 steps/s
+[step] N= 16384 nvfusedftz:256     median 0.27398 ms/step  3650.0 steps/s
+[step] N= 32768 kdk:e00:256        median 1.87470 ms/step  533.4 steps/s
+[step] N= 32768 kdk:t_e04:128      median 1.10855 ms/step  902.1 steps/s
+[step] N= 32768 kdk:t_e04:256      median 1.03995 ms/step  961.6 steps/s
+[step] N= 32768 kdk:t_k8u16:256    median 1.06070 ms/step  942.8 steps/s
+[step] N= 32768 kdk:ct_p16:256     median 1.15200 ms/step  868.1 steps/s
+[step] N= 32768 kdk:cn_p32:128     median 1.20346 ms/step  830.9 steps/s
+[step] N= 32768 kdk:cn_p16:128     median 1.13966 ms/step  877.5 steps/s
+[step] N= 32768 kdk:cn_p8:64       median 1.16695 ms/step  856.9 steps/s
+[step] N= 32768 kdk:cn_p32:256     median 1.14664 ms/step  872.1 steps/s
+[step] N= 32768 kdk:nv:256         median 1.15382 ms/step  866.7 steps/s
+[step] N= 32768 nvfused:64         median 1.85971 ms/step  537.7 steps/s
+[step] N= 32768 nvfused:128        median 1.19903 ms/step  834.0 steps/s
+[step] N= 32768 nvfused:256        median 1.12647 ms/step  887.7 steps/s
+[step] N= 32768 nvfusedftz:256     median 1.01523 ms/step  985.0 steps/s
+[step] N= 65536 kdk:e00:256        median 5.37215 ms/step  186.1 steps/s
+[step] N= 65536 kdk:t_e04:128      median 3.84290 ms/step  260.2 steps/s
+[step] N= 65536 kdk:t_e04:256      median 4.09589 ms/step  244.1 steps/s
+[step] N= 65536 kdk:t_k8u16:256    median 4.08979 ms/step  244.5 steps/s
+[step] N= 65536 kdk:ct_p16:256     median 4.51943 ms/step  221.3 steps/s
+[step] N= 65536 kdk:cn_p32:128     median 4.83478 ms/step  206.8 steps/s
+[step] N= 65536 kdk:cn_p16:128     median 4.67325 ms/step  214.0 steps/s
+[step] N= 65536 kdk:cn_p8:64       median 4.39608 ms/step  227.5 steps/s
+[step] N= 65536 kdk:cn_p32:256     median 4.62351 ms/step  216.3 steps/s
+[step] N= 65536 kdk:nv:256         median 4.51494 ms/step  221.5 steps/s
+[step] N= 65536 nvfused:64         median 5.76751 ms/step  173.4 steps/s
+[step] N= 65536 nvfused:128        median 4.20083 ms/step  238.0 steps/s
+[step] N= 65536 nvfused:256        median 4.46462 ms/step  224.0 steps/s
+[step] N= 65536 nvfusedftz:256     median 3.96158 ms/step  252.4 steps/s
+[step] N=100000 kdk:e00:256        median 12.38723 ms/step  80.7 steps/s
+[step] N=100000 kdk:t_e04:128      median 8.45929 ms/step  118.2 steps/s
+[step] N=100000 kdk:t_e04:256      median 8.30379 ms/step  120.4 steps/s
+[step] N=100000 kdk:t_k8u16:256    median 8.30610 ms/step  120.4 steps/s
+[step] N=100000 kdk:ct_p16:256     median 10.64323 ms/step  94.0 steps/s
+[step] N=100000 kdk:cn_p32:128     median 11.27186 ms/step  88.7 steps/s
+[step] N=100000 kdk:cn_p16:128     median 10.97334 ms/step  91.1 steps/s
+[step] N=100000 kdk:cn_p8:64       median 10.30098 ms/step  97.1 steps/s
+[step] N=100000 kdk:cn_p32:256     median 10.89196 ms/step  91.8 steps/s
+[step] N=100000 kdk:nv:256         median 9.13951 ms/step  109.4 steps/s
+[step] N=100000 nvfused:64         median 12.62774 ms/step  79.2 steps/s
+[step] N=100000 nvfused:128        median 9.30988 ms/step  107.4 steps/s
+[step] N=100000 nvfused:256        median 9.08442 ms/step  110.1 steps/s
+[step] N=100000 nvfusedftz:256     median 8.17515 ms/step  122.3 steps/s
+== repeat 1: unmodified NVIDIA benchmark
+== repeat 2: soak
+== repeat 2: force-only sweep
+[force] cube N=   256 t_k8u16_b256 median 0.0091 ms  7.2 G/s  relL2 8.643e-08
+[force] cube N=   256 ct_p16_b256  median 0.0059 ms  11.0 G/s  relL2 9.277e-08
+[force] cube N=   256 cn_p32_b128  median 0.0050 ms  13.2 G/s  relL2 8.834e-08
+[force] cube N=   256 cn_p16_b128  median 0.0061 ms  10.6 G/s  relL2 9.277e-08
+[force] cube N=   256 cn_p8_b64    median 0.0060 ms  10.9 G/s  relL2 8.643e-08
+[force] cube N=   256 cn_p32_b256  median 0.0053 ms  12.4 G/s  relL2 8.834e-08
+[force] cube N=   256 nv_b64       median 0.0169 ms  3.9 G/s  relL2 2.514e-07
+[force] cube N=   256 nv_b128      median 0.0081 ms  8.1 G/s  relL2 2.514e-07
+[force] cube N=   256 nv_b256      median 0.0090 ms  7.3 G/s  relL2 2.514e-07
+[force] cube N=   256 nv_ftz_b256  median 0.0081 ms  8.1 G/s  relL2 2.514e-07
+[force] cube N=   256 e00_b256     median 0.0122 ms  5.3 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04_b64    median 0.0082 ms  8.0 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04_b128   median 0.0080 ms  8.2 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04_b256   median 0.0086 ms  7.6 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04d_b256  median 0.0101 ms  6.5 G/s  relL2 2.514e-07
+[force] cube N=   512 t_k8u16_b256 median 0.0151 ms  17.4 G/s  relL2 9.422e-08
+[force] cube N=   512 ct_p16_b256  median 0.0076 ms  34.4 G/s  relL2 8.298e-08
+[force] cube N=   512 cn_p32_b128  median 0.0073 ms  35.8 G/s  relL2 7.649e-08
+[force] cube N=   512 cn_p16_b128  median 0.0078 ms  33.4 G/s  relL2 8.298e-08
+[force] cube N=   512 cn_p8_b64    median 0.0090 ms  29.2 G/s  relL2 9.422e-08
+[force] cube N=   512 cn_p32_b256  median 0.0071 ms  36.9 G/s  relL2 7.649e-08
+[force] cube N=   512 nv_b64       median 0.0303 ms  8.6 G/s  relL2 3.369e-07
+[force] cube N=   512 nv_b128      median 0.0136 ms  19.2 G/s  relL2 3.369e-07
+[force] cube N=   512 nv_b256      median 0.0152 ms  17.2 G/s  relL2 3.369e-07
+[force] cube N=   512 nv_ftz_b256  median 0.0132 ms  19.8 G/s  relL2 3.369e-07
+[force] cube N=   512 e00_b256     median 0.0274 ms  9.6 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04_b64    median 0.0138 ms  19.0 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04_b128   median 0.0132 ms  19.9 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04_b256   median 0.0141 ms  18.6 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04d_b256  median 0.0160 ms  16.3 G/s  relL2 3.369e-07
+[force] cube N=  1024 t_k8u16_b256 median 0.0210 ms  49.8 G/s  relL2 1.091e-07
+[force] cube N=  1024 ct_p16_b256  median 0.0073 ms  144.2 G/s  relL2 8.642e-08
+[force] cube N=  1024 cn_p32_b128  median 0.0061 ms  170.5 G/s  relL2 7.524e-08
+[force] cube N=  1024 cn_p16_b128  median 0.0072 ms  145.8 G/s  relL2 8.642e-08
+[force] cube N=  1024 cn_p8_b64    median 0.0095 ms  110.8 G/s  relL2 1.091e-07
+[force] cube N=  1024 cn_p32_b256  median 0.0065 ms  160.1 G/s  relL2 7.524e-08
+[force] cube N=  1024 nv_b64       median 0.0524 ms  20.0 G/s  relL2 4.590e-07
+[force] cube N=  1024 nv_b128      median 0.0189 ms  55.3 G/s  relL2 4.590e-07
+[force] cube N=  1024 nv_b256      median 0.0211 ms  49.6 G/s  relL2 4.590e-07
+[force] cube N=  1024 nv_ftz_b256  median 0.0190 ms  55.1 G/s  relL2 4.590e-07
+[force] cube N=  1024 e00_b256     median 0.0516 ms  20.3 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04_b64    median 0.0193 ms  54.2 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04_b128   median 0.0170 ms  61.8 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04_b256   median 0.0209 ms  50.2 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04d_b256  median 0.0237 ms  44.1 G/s  relL2 4.590e-07
+[force] cube N=  2048 t_k8u16_b256 median 0.0395 ms  106.2 G/s  relL2 1.239e-07
+[force] cube N=  2048 ct_p16_b256  median 0.0108 ms  388.2 G/s  relL2 8.811e-08
+[force] cube N=  2048 cn_p32_b128  median 0.0087 ms  479.9 G/s  relL2 7.285e-08
+[force] cube N=  2048 cn_p16_b128  median 0.0108 ms  388.7 G/s  relL2 8.811e-08
+[force] cube N=  2048 cn_p8_b64    median 0.0169 ms  248.4 G/s  relL2 1.239e-07
+[force] cube N=  2048 cn_p32_b256  median 0.0087 ms  480.8 G/s  relL2 7.285e-08
+[force] cube N=  2048 nv_b64       median 0.1008 ms  41.6 G/s  relL2 6.716e-07
+[force] cube N=  2048 nv_b128      median 0.0333 ms  125.7 G/s  relL2 6.716e-07
+[force] cube N=  2048 nv_b256      median 0.0395 ms  106.2 G/s  relL2 6.716e-07
+[force] cube N=  2048 nv_ftz_b256  median 0.0334 ms  125.5 G/s  relL2 6.716e-07
+[force] cube N=  2048 e00_b256     median 0.1048 ms  40.0 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04_b64    median 0.0353 ms  118.8 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04_b128   median 0.0313 ms  133.9 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04_b256   median 0.0374 ms  112.2 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04d_b256  median 0.0436 ms  96.2 G/s  relL2 6.716e-07
+[force] cube N=  4096 t_k8u16_b256 median 0.0763 ms  219.8 G/s  relL2 1.510e-07
+[force] cube N=  4096 ct_p16_b256  median 0.0254 ms  660.6 G/s  relL2 9.646e-08
+[force] cube N=  4096 cn_p32_b128  median 0.0282 ms  594.3 G/s  relL2 7.172e-08
+[force] cube N=  4096 cn_p16_b128  median 0.0224 ms  748.3 G/s  relL2 9.646e-08
+[force] cube N=  4096 cn_p8_b64    median 0.0325 ms  515.9 G/s  relL2 1.510e-07
+[force] cube N=  4096 cn_p32_b256  median 0.0273 ms  613.4 G/s  relL2 7.172e-08
+[force] cube N=  4096 nv_b64       median 0.2008 ms  83.5 G/s  relL2 9.361e-07
+[force] cube N=  4096 nv_b128      median 0.0656 ms  255.6 G/s  relL2 9.361e-07
+[force] cube N=  4096 nv_b256      median 0.0783 ms  214.1 G/s  relL2 9.361e-07
+[force] cube N=  4096 nv_ftz_b256  median 0.0661 ms  253.7 G/s  relL2 9.361e-07
+[force] cube N=  4096 e00_b256     median 0.2167 ms  77.4 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04_b64    median 0.0693 ms  241.9 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04_b128   median 0.0623 ms  269.4 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04_b256   median 0.0747 ms  224.6 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04d_b256  median 0.0872 ms  192.2 G/s  relL2 9.361e-07
+[force] cube N=  8192 t_k8u16_b256 median 0.1498 ms  447.8 G/s  relL2 1.898e-07
+[force] cube N=  8192 ct_p16_b256  median 0.0989 ms  678.4 G/s  relL2 1.114e-07
+[force] cube N=  8192 cn_p32_b128  median 0.0867 ms  773.6 G/s  relL2 7.500e-08
+[force] cube N=  8192 cn_p16_b128  median 0.0933 ms  719.0 G/s  relL2 1.114e-07
+[force] cube N=  8192 cn_p8_b64    median 0.0671 ms  1000.2 G/s  relL2 1.898e-07
+[force] cube N=  8192 cn_p32_b256  median 0.0699 ms  960.1 G/s  relL2 7.500e-08
+[force] cube N=  8192 nv_b64       median 0.4004 ms  167.6 G/s  relL2 1.312e-06
+[force] cube N=  8192 nv_b128      median 0.1263 ms  531.5 G/s  relL2 1.312e-06
+[force] cube N=  8192 nv_b256      median 0.1525 ms  440.0 G/s  relL2 1.312e-06
+[force] cube N=  8192 nv_ftz_b256  median 0.1292 ms  519.5 G/s  relL2 1.312e-06
+[force] cube N=  8192 e00_b256     median 0.4397 ms  152.6 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04_b64    median 0.1336 ms  502.2 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04_b128   median 0.1204 ms  557.1 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04_b256   median 0.1432 ms  468.7 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04d_b256  median 0.1715 ms  391.3 G/s  relL2 1.312e-06
+[force] cube N= 16384 t_k8u16_b256 median 0.2945 ms  911.4 G/s  relL2 2.498e-07
+[force] cube N= 16384 ct_p16_b256  median 0.2945 ms  911.3 G/s  relL2 1.377e-07
+[force] cube N= 16384 cn_p32_b128  median 0.2741 ms  979.2 G/s  relL2 8.584e-08
+[force] cube N= 16384 cn_p16_b128  median 0.2837 ms  946.1 G/s  relL2 1.377e-07
+[force] cube N= 16384 cn_p8_b64    median 0.3745 ms  716.7 G/s  relL2 2.498e-07
+[force] cube N= 16384 cn_p32_b256  median 0.2621 ms  1023.9 G/s  relL2 8.584e-08
+[force] cube N= 16384 nv_b64       median 0.8367 ms  320.8 G/s  relL2 1.876e-06
+[force] cube N= 16384 nv_b128      median 0.3211 ms  836.1 G/s  relL2 1.876e-06
+[force] cube N= 16384 nv_b256      median 0.3025 ms  887.3 G/s  relL2 1.876e-06
+[force] cube N= 16384 nv_ftz_b256  median 0.2561 ms  1048.1 G/s  relL2 1.876e-06
+[force] cube N= 16384 e00_b256     median 0.8816 ms  304.5 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04_b64    median 0.3276 ms  819.5 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04_b128   median 0.3008 ms  892.4 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04_b256   median 0.2843 ms  944.0 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04d_b256  median 0.3373 ms  795.8 G/s  relL2 1.876e-06
+[force] cube N= 32768 t_k8u16_b256 median 1.0375 ms  1034.9 G/s  relL2 3.408e-07
+[force] cube N= 32768 ct_p16_b256  median 1.0881 ms  986.8 G/s  relL2 1.812e-07
+[force] cube N= 32768 cn_p32_b128  median 1.1426 ms  939.7 G/s  relL2 1.036e-07
+[force] cube N= 32768 cn_p16_b128  median 1.0985 ms  977.4 G/s  relL2 1.812e-07
+[force] cube N= 32768 cn_p8_b64    median 1.1522 ms  931.9 G/s  relL2 3.408e-07
+[force] cube N= 32768 cn_p32_b256  median 1.0880 ms  986.9 G/s  relL2 1.036e-07
+[force] cube N= 32768 nv_b64       median 1.8686 ms  574.6 G/s  relL2 2.642e-06
+[force] cube N= 32768 nv_b128      median 1.2389 ms  866.7 G/s  relL2 2.642e-06
+[force] cube N= 32768 nv_b256      median 1.1337 ms  947.1 G/s  relL2 2.642e-06
+[force] cube N= 32768 nv_ftz_b256  median 0.9958 ms  1078.2 G/s  relL2 2.642e-06
+[force] cube N= 32768 e00_b256     median 1.8432 ms  582.5 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04_b64    median 1.1468 ms  936.3 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04_b128   median 1.1167 ms  961.5 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04_b256   median 1.0273 ms  1045.2 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04d_b256  median 1.2019 ms  893.3 G/s  relL2 2.642e-06
+[force] cube N= 65536 t_k8u16_b256 median 4.1233 ms  1041.6 G/s  relL2 4.742e-07
+[force] cube N= 65536 ct_p16_b256  median 4.3003 ms  998.8 G/s  relL2 2.439e-07
+[force] cube N= 65536 cn_p32_b128  median 4.5688 ms  940.1 G/s  relL2 1.317e-07
+[force] cube N= 65536 cn_p16_b128  median 4.4285 ms  969.8 G/s  relL2 2.439e-07
+[force] cube N= 65536 cn_p8_b64    median 4.2255 ms  1016.4 G/s  relL2 4.742e-07
+[force] cube N= 65536 cn_p32_b256  median 4.4052 ms  975.0 G/s  relL2 1.317e-07
+[force] cube N= 65536 nv_b64       median 5.7960 ms  741.0 G/s  relL2 3.713e-06
+[force] cube N= 65536 nv_b128      median 4.2209 ms  1017.5 G/s  relL2 3.713e-06
+[force] cube N= 65536 nv_b256      median 4.5408 ms  945.9 G/s  relL2 3.713e-06
+[force] cube N= 65536 nv_ftz_b256  median 4.0182 ms  1068.9 G/s  relL2 3.713e-06
+[force] cube N= 65536 e00_b256     median 5.3599 ms  801.3 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04_b64    median 3.9089 ms  1098.8 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04_b128   median 3.8065 ms  1128.3 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04_b256   median 4.1090 ms  1045.2 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04d_b256  median 4.8014 ms  894.5 G/s  relL2 3.713e-06
+[force] cube N=100000 t_k8u16_b256 median 8.1654 ms  1224.7 G/s  relL2 5.820e-07
+[force] cube N=100000 ct_p16_b256  median 10.3710 ms  964.2 G/s  relL2 2.969e-07
+[force] cube N=100000 cn_p32_b128  median 10.8554 ms  921.2 G/s  relL2 1.565e-07
+[force] cube N=100000 cn_p16_b128  median 10.5797 ms  945.2 G/s  relL2 2.969e-07
+[force] cube N=100000 cn_p8_b64    median 10.1733 ms  983.0 G/s  relL2 5.820e-07
+[force] cube N=100000 cn_p32_b256  median 10.7523 ms  930.0 G/s  relL2 1.565e-07
+[force] cube N=100000 nv_b64       median 13.0353 ms  767.1 G/s  relL2 4.586e-06
+[force] cube N=100000 nv_b128      median 9.3741 ms  1066.8 G/s  relL2 4.586e-06
+[force] cube N=100000 nv_b256      median 9.0428 ms  1105.8 G/s  relL2 4.586e-06
+[force] cube N=100000 nv_ftz_b256  median 8.0509 ms  1242.1 G/s  relL2 4.586e-06
+[force] cube N=100000 e00_b256     median 12.5600 ms  796.2 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04_b64    median 8.6400 ms  1157.4 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04_b128   median 8.4192 ms  1187.7 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04_b256   median 8.1728 ms  1223.6 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04d_b256  median 9.4344 ms  1059.9 G/s  relL2 4.586e-06
+== repeat 2: full-step sweep
+[step] N=   256 kdk:cn_p32:128     median 0.00733 ms/step  136475.9 steps/s
+[step] N=   256 kdk:cn_p16:128     median 0.00727 ms/step  137582.2 steps/s
+[step] N=   256 kdk:cn_p8:64       median 0.00754 ms/step  132619.1 steps/s
+[step] N=   256 kdk:cn_p32:256     median 0.00741 ms/step  134948.5 steps/s
+[step] N=   256 kdk:nv:256         median 0.00751 ms/step  133240.1 steps/s
+[step] N=   256 nvfused:64         median 0.01321 ms/step  75701.3 steps/s
+[step] N=   256 nvfused:128        median 0.00431 ms/step  231867.6 steps/s
+[step] N=   256 nvfused:256        median 0.00518 ms/step  193065.2 steps/s
+[step] N=   256 nvfusedftz:256     median 0.00478 ms/step  209123.0 steps/s
+[step] N=   256 kdk:e00:256        median 0.00996 ms/step  100362.0 steps/s
+[step] N=   256 kdk:t_e04:128      median 0.00719 ms/step  139120.9 steps/s
+[step] N=   256 kdk:t_e04:256      median 0.00700 ms/step  142845.0 steps/s
+[step] N=   256 kdk:t_k8u16:256    median 0.00736 ms/step  135916.8 steps/s
+[step] N=   256 kdk:ct_p16:256     median 0.00725 ms/step  137845.1 steps/s
+[step] N=   512 kdk:cn_p32:128     median 0.00714 ms/step  140043.0 steps/s
+[step] N=   512 kdk:cn_p16:128     median 0.00763 ms/step  131010.0 steps/s
+[step] N=   512 kdk:cn_p8:64       median 0.00824 ms/step  121344.0 steps/s
+[step] N=   512 kdk:cn_p32:256     median 0.00764 ms/step  130866.0 steps/s
+[step] N=   512 kdk:nv:256         median 0.01180 ms/step  84766.6 steps/s
+[step] N=   512 nvfused:64         median 0.02545 ms/step  39296.1 steps/s
+[step] N=   512 nvfused:128        median 0.00765 ms/step  130710.3 steps/s
+[step] N=   512 nvfused:256        median 0.00932 ms/step  107340.5 steps/s
+[step] N=   512 nvfusedftz:256     median 0.00851 ms/step  117448.6 steps/s
+[step] N=   512 kdk:e00:256        median 0.02353 ms/step  42491.8 steps/s
+[step] N=   512 kdk:t_e04:128      median 0.00972 ms/step  102870.8 steps/s
+[step] N=   512 kdk:t_e04:256      median 0.01112 ms/step  89959.3 steps/s
+[step] N=   512 kdk:t_k8u16:256    median 0.01145 ms/step  87336.6 steps/s
+[step] N=   512 kdk:ct_p16:256     median 0.00815 ms/step  122727.9 steps/s
+[step] N=  1024 kdk:cn_p32:128     median 0.00672 ms/step  148799.0 steps/s
+[step] N=  1024 kdk:cn_p16:128     median 0.00768 ms/step  130205.7 steps/s
+[step] N=  1024 kdk:cn_p8:64       median 0.00881 ms/step  113501.0 steps/s
+[step] N=  1024 kdk:cn_p32:256     median 0.00702 ms/step  142376.8 steps/s
+[step] N=  1024 kdk:nv:256         median 0.02089 ms/step  47860.4 steps/s
+[step] N=  1024 nvfused:64         median 0.04985 ms/step  20058.3 steps/s
+[step] N=  1024 nvfused:128        median 0.01434 ms/step  69717.6 steps/s
+[step] N=  1024 nvfused:256        median 0.01761 ms/step  56775.6 steps/s
+[step] N=  1024 nvfusedftz:256     median 0.01603 ms/step  62366.7 steps/s
+[step] N=  1024 kdk:e00:256        median 0.04995 ms/step  20021.0 steps/s
+[step] N=  1024 kdk:t_e04:128      median 0.01667 ms/step  60003.1 steps/s
+[step] N=  1024 kdk:t_e04:256      median 0.01960 ms/step  51029.0 steps/s
+[step] N=  1024 kdk:t_k8u16:256    median 0.02024 ms/step  49408.7 steps/s
+[step] N=  1024 kdk:ct_p16:256     median 0.00813 ms/step  123017.7 steps/s
+[step] N=  2048 kdk:cn_p32:128     median 0.00806 ms/step  124100.8 steps/s
+[step] N=  2048 kdk:cn_p16:128     median 0.00984 ms/step  101594.4 steps/s
+[step] N=  2048 kdk:cn_p8:64       median 0.01559 ms/step  64129.4 steps/s
+[step] N=  2048 kdk:cn_p32:256     median 0.00795 ms/step  125832.7 steps/s
+[step] N=  2048 kdk:nv:256         median 0.03904 ms/step  25614.1 steps/s
+[step] N=  2048 nvfused:64         median 0.09884 ms/step  10117.4 steps/s
+[step] N=  2048 nvfused:128        median 0.02777 ms/step  36009.5 steps/s
+[step] N=  2048 nvfused:256        median 0.03426 ms/step  29191.6 steps/s
+[step] N=  2048 nvfusedftz:256     median 0.03110 ms/step  32154.0 steps/s
+[step] N=  2048 kdk:e00:256        median 0.10298 ms/step  9710.7 steps/s
+[step] N=  2048 kdk:t_e04:128      median 0.03078 ms/step  32492.5 steps/s
+[step] N=  2048 kdk:t_e04:256      median 0.03657 ms/step  27342.4 steps/s
+[step] N=  2048 kdk:t_k8u16:256    median 0.03784 ms/step  26428.9 steps/s
+[step] N=  2048 kdk:ct_p16:256     median 0.00935 ms/step  106901.0 steps/s
+[step] N=  4096 kdk:cn_p32:128     median 0.02429 ms/step  41168.3 steps/s
+[step] N=  4096 kdk:cn_p16:128     median 0.02139 ms/step  46753.2 steps/s
+[step] N=  4096 kdk:cn_p8:64       median 0.02973 ms/step  33641.2 steps/s
+[step] N=  4096 kdk:cn_p32:256     median 0.02451 ms/step  40806.7 steps/s
+[step] N=  4096 kdk:nv:256         median 0.07565 ms/step  13218.7 steps/s
+[step] N=  4096 nvfused:64         median 0.19757 ms/step  5061.6 steps/s
+[step] N=  4096 nvfused:128        median 0.05495 ms/step  18198.1 steps/s
+[step] N=  4096 nvfused:256        median 0.06790 ms/step  14727.0 steps/s
+[step] N=  4096 nvfusedftz:256     median 0.06159 ms/step  16236.8 steps/s
+[step] N=  4096 kdk:e00:256        median 0.21278 ms/step  4699.6 steps/s
+[step] N=  4096 kdk:t_e04:128      median 0.05927 ms/step  16871.1 steps/s
+[step] N=  4096 kdk:t_e04:256      median 0.07101 ms/step  14082.0 steps/s
+[step] N=  4096 kdk:t_k8u16:256    median 0.07353 ms/step  13599.6 steps/s
+[step] N=  4096 kdk:ct_p16:256     median 0.02341 ms/step  42712.5 steps/s
+[step] N=  8192 kdk:cn_p32:128     median 0.07918 ms/step  12628.7 steps/s
+[step] N=  8192 kdk:cn_p16:128     median 0.09413 ms/step  10623.5 steps/s
+[step] N=  8192 kdk:cn_p8:64       median 0.07412 ms/step  13491.6 steps/s
+[step] N=  8192 kdk:cn_p32:256     median 0.07551 ms/step  13243.6 steps/s
+[step] N=  8192 kdk:nv:256         median 0.15026 ms/step  6654.9 steps/s
+[step] N=  8192 nvfused:64         median 0.39468 ms/step  2533.7 steps/s
+[step] N=  8192 nvfused:128        median 0.11053 ms/step  9047.5 steps/s
+[step] N=  8192 nvfused:256        median 0.13697 ms/step  7301.1 steps/s
+[step] N=  8192 nvfusedftz:256     median 0.12415 ms/step  8054.7 steps/s
+[step] N=  8192 kdk:e00:256        median 0.43435 ms/step  2302.3 steps/s
+[step] N=  8192 kdk:t_e04:128      median 0.11730 ms/step  8525.4 steps/s
+[step] N=  8192 kdk:t_e04:256      median 0.14152 ms/step  7066.3 steps/s
+[step] N=  8192 kdk:t_k8u16:256    median 0.14490 ms/step  6901.1 steps/s
+[step] N=  8192 kdk:ct_p16:256     median 0.08752 ms/step  11425.3 steps/s
+[step] N= 16384 kdk:cn_p32:128     median 0.29857 ms/step  3349.3 steps/s
+[step] N= 16384 kdk:cn_p16:128     median 0.30268 ms/step  3303.8 steps/s
+[step] N= 16384 kdk:cn_p8:64       median 0.37985 ms/step  2632.6 steps/s
+[step] N= 16384 kdk:cn_p32:256     median 0.28301 ms/step  3533.4 steps/s
+[step] N= 16384 kdk:nv:256         median 0.32056 ms/step  3119.6 steps/s
+[step] N= 16384 nvfused:64         median 0.84202 ms/step  1187.6 steps/s
+[step] N= 16384 nvfused:128        median 0.30627 ms/step  3265.1 steps/s
+[step] N= 16384 nvfused:256        median 0.29957 ms/step  3338.1 steps/s
+[step] N= 16384 nvfusedftz:256     median 0.27437 ms/step  3644.7 steps/s
+[step] N= 16384 kdk:e00:256        median 0.87830 ms/step  1138.6 steps/s
+[step] N= 16384 kdk:t_e04:128      median 0.30853 ms/step  3241.1 steps/s
+[step] N= 16384 kdk:t_e04:256      median 0.30065 ms/step  3326.1 steps/s
+[step] N= 16384 kdk:t_k8u16:256    median 0.30900 ms/step  3236.2 steps/s
+[step] N= 16384 kdk:ct_p16:256     median 0.29978 ms/step  3335.8 steps/s
+[step] N= 32768 kdk:cn_p32:128     median 1.20138 ms/step  832.4 steps/s
+[step] N= 32768 kdk:cn_p16:128     median 1.13879 ms/step  878.1 steps/s
+[step] N= 32768 kdk:cn_p8:64       median 1.16678 ms/step  857.1 steps/s
+[step] N= 32768 kdk:cn_p32:256     median 1.14732 ms/step  871.6 steps/s
+[step] N= 32768 kdk:nv:256         median 1.15459 ms/step  866.1 steps/s
+[step] N= 32768 nvfused:64         median 1.85988 ms/step  537.7 steps/s
+[step] N= 32768 nvfused:128        median 1.19974 ms/step  833.5 steps/s
+[step] N= 32768 nvfused:256        median 1.12723 ms/step  887.1 steps/s
+[step] N= 32768 nvfusedftz:256     median 1.01604 ms/step  984.2 steps/s
+[step] N= 32768 kdk:e00:256        median 1.87662 ms/step  532.9 steps/s
+[step] N= 32768 kdk:t_e04:128      median 1.10872 ms/step  901.9 steps/s
+[step] N= 32768 kdk:t_e04:256      median 1.04017 ms/step  961.4 steps/s
+[step] N= 32768 kdk:t_k8u16:256    median 1.06237 ms/step  941.3 steps/s
+[step] N= 32768 kdk:ct_p16:256     median 1.15272 ms/step  867.5 steps/s
+[step] N= 65536 kdk:cn_p32:128     median 4.82089 ms/step  207.4 steps/s
+[step] N= 65536 kdk:cn_p16:128     median 4.65884 ms/step  214.6 steps/s
+[step] N= 65536 kdk:cn_p8:64       median 4.38534 ms/step  228.0 steps/s
+[step] N= 65536 kdk:cn_p32:256     median 4.61211 ms/step  216.8 steps/s
+[step] N= 65536 kdk:nv:256         median 4.51036 ms/step  221.7 steps/s
+[step] N= 65536 nvfused:64         median 5.76520 ms/step  173.5 steps/s
+[step] N= 65536 nvfused:128        median 4.19890 ms/step  238.2 steps/s
+[step] N= 65536 nvfused:256        median 4.46446 ms/step  224.0 steps/s
+[step] N= 65536 nvfusedftz:256     median 3.96072 ms/step  252.5 steps/s
+[step] N= 65536 kdk:e00:256        median 5.36781 ms/step  186.3 steps/s
+[step] N= 65536 kdk:t_e04:128      median 3.84326 ms/step  260.2 steps/s
+[step] N= 65536 kdk:t_e04:256      median 4.09620 ms/step  244.1 steps/s
+[step] N= 65536 kdk:t_k8u16:256    median 4.08900 ms/step  244.6 steps/s
+[step] N= 65536 kdk:ct_p16:256     median 4.51837 ms/step  221.3 steps/s
+[step] N=100000 kdk:cn_p32:128     median 11.27631 ms/step  88.7 steps/s
+[step] N=100000 kdk:cn_p16:128     median 10.98619 ms/step  91.0 steps/s
+[step] N=100000 kdk:cn_p8:64       median 10.30612 ms/step  97.0 steps/s
+[step] N=100000 kdk:cn_p32:256     median 10.91574 ms/step  91.6 steps/s
+[step] N=100000 kdk:nv:256         median 9.13669 ms/step  109.4 steps/s
+[step] N=100000 nvfused:64         median 12.62830 ms/step  79.2 steps/s
+[step] N=100000 nvfused:128        median 9.31046 ms/step  107.4 steps/s
+[step] N=100000 nvfused:256        median 9.08273 ms/step  110.1 steps/s
+[step] N=100000 nvfusedftz:256     median 8.17270 ms/step  122.4 steps/s
+[step] N=100000 kdk:e00:256        median 12.39895 ms/step  80.7 steps/s
+[step] N=100000 kdk:t_e04:128      median 8.45658 ms/step  118.3 steps/s
+[step] N=100000 kdk:t_e04:256      median 8.30927 ms/step  120.3 steps/s
+[step] N=100000 kdk:t_k8u16:256    median 8.30907 ms/step  120.4 steps/s
+[step] N=100000 kdk:ct_p16:256     median 10.64517 ms/step  93.9 steps/s
+== repeat 2: unmodified NVIDIA benchmark
+== repeat 3: soak
+== repeat 3: force-only sweep
+[force] cube N=   256 cn_p32_b256  median 0.0043 ms  15.2 G/s  relL2 8.834e-08
+[force] cube N=   256 nv_b64       median 0.0161 ms  4.1 G/s  relL2 2.514e-07
+[force] cube N=   256 nv_b128      median 0.0073 ms  8.9 G/s  relL2 2.514e-07
+[force] cube N=   256 nv_b256      median 0.0085 ms  7.7 G/s  relL2 2.514e-07
+[force] cube N=   256 nv_ftz_b256  median 0.0077 ms  8.5 G/s  relL2 2.514e-07
+[force] cube N=   256 e00_b256     median 0.0113 ms  5.8 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04_b64    median 0.0074 ms  8.8 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04_b128   median 0.0075 ms  8.7 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04_b256   median 0.0077 ms  8.4 G/s  relL2 2.514e-07
+[force] cube N=   256 t_e04d_b256  median 0.0093 ms  7.0 G/s  relL2 2.514e-07
+[force] cube N=   256 t_k8u16_b256 median 0.0085 ms  7.7 G/s  relL2 8.643e-08
+[force] cube N=   256 ct_p16_b256  median 0.0045 ms  14.5 G/s  relL2 9.277e-08
+[force] cube N=   256 cn_p32_b128  median 0.0044 ms  14.9 G/s  relL2 8.834e-08
+[force] cube N=   256 cn_p16_b128  median 0.0047 ms  13.8 G/s  relL2 9.277e-08
+[force] cube N=   256 cn_p8_b64    median 0.0049 ms  13.4 G/s  relL2 8.643e-08
+[force] cube N=   512 cn_p32_b256  median 0.0047 ms  55.6 G/s  relL2 7.649e-08
+[force] cube N=   512 nv_b64       median 0.0290 ms  9.0 G/s  relL2 3.369e-07
+[force] cube N=   512 nv_b128      median 0.0116 ms  22.6 G/s  relL2 3.369e-07
+[force] cube N=   512 nv_b256      median 0.0134 ms  19.5 G/s  relL2 3.369e-07
+[force] cube N=   512 nv_ftz_b256  median 0.0116 ms  22.6 G/s  relL2 3.369e-07
+[force] cube N=   512 e00_b256     median 0.0251 ms  10.4 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04_b64    median 0.0113 ms  23.1 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04_b128   median 0.0113 ms  23.1 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04_b256   median 0.0128 ms  20.5 G/s  relL2 3.369e-07
+[force] cube N=   512 t_e04d_b256  median 0.0139 ms  18.9 G/s  relL2 3.369e-07
+[force] cube N=   512 t_k8u16_b256 median 0.0128 ms  20.5 G/s  relL2 9.422e-08
+[force] cube N=   512 ct_p16_b256  median 0.0050 ms  52.6 G/s  relL2 8.298e-08
+[force] cube N=   512 cn_p32_b128  median 0.0054 ms  48.4 G/s  relL2 7.649e-08
+[force] cube N=   512 cn_p16_b128  median 0.0053 ms  49.6 G/s  relL2 8.298e-08
+[force] cube N=   512 cn_p8_b64    median 0.0076 ms  34.6 G/s  relL2 9.422e-08
+[force] cube N=  1024 cn_p32_b256  median 0.0080 ms  131.5 G/s  relL2 7.524e-08
+[force] cube N=  1024 nv_b64       median 0.0546 ms  19.2 G/s  relL2 4.590e-07
+[force] cube N=  1024 nv_b128      median 0.0211 ms  49.8 G/s  relL2 4.590e-07
+[force] cube N=  1024 nv_b256      median 0.0241 ms  43.4 G/s  relL2 4.590e-07
+[force] cube N=  1024 nv_ftz_b256  median 0.0213 ms  49.2 G/s  relL2 4.590e-07
+[force] cube N=  1024 e00_b256     median 0.0539 ms  19.4 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04_b64    median 0.0217 ms  48.3 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04_b128   median 0.0199 ms  52.6 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04_b256   median 0.0231 ms  45.3 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_e04d_b256  median 0.0259 ms  40.5 G/s  relL2 4.590e-07
+[force] cube N=  1024 t_k8u16_b256 median 0.0235 ms  44.5 G/s  relL2 1.091e-07
+[force] cube N=  1024 ct_p16_b256  median 0.0089 ms  117.8 G/s  relL2 8.642e-08
+[force] cube N=  1024 cn_p32_b128  median 0.0086 ms  121.9 G/s  relL2 7.524e-08
+[force] cube N=  1024 cn_p16_b128  median 0.0089 ms  118.2 G/s  relL2 8.642e-08
+[force] cube N=  1024 cn_p8_b64    median 0.0118 ms  89.0 G/s  relL2 1.091e-07
+[force] cube N=  2048 cn_p32_b256  median 0.0109 ms  383.1 G/s  relL2 7.285e-08
+[force] cube N=  2048 nv_b64       median 0.1034 ms  40.6 G/s  relL2 6.716e-07
+[force] cube N=  2048 nv_b128      median 0.0357 ms  117.3 G/s  relL2 6.716e-07
+[force] cube N=  2048 nv_b256      median 0.0419 ms  100.0 G/s  relL2 6.716e-07
+[force] cube N=  2048 nv_ftz_b256  median 0.0362 ms  115.9 G/s  relL2 6.716e-07
+[force] cube N=  2048 e00_b256     median 0.1071 ms  39.1 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04_b64    median 0.0375 ms  111.7 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04_b128   median 0.0339 ms  123.8 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04_b256   median 0.0398 ms  105.4 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_e04d_b256  median 0.0468 ms  89.5 G/s  relL2 6.716e-07
+[force] cube N=  2048 t_k8u16_b256 median 0.0419 ms  100.0 G/s  relL2 1.239e-07
+[force] cube N=  2048 ct_p16_b256  median 0.0131 ms  319.5 G/s  relL2 8.811e-08
+[force] cube N=  2048 cn_p32_b128  median 0.0110 ms  380.8 G/s  relL2 7.285e-08
+[force] cube N=  2048 cn_p16_b128  median 0.0131 ms  320.3 G/s  relL2 8.811e-08
+[force] cube N=  2048 cn_p8_b64    median 0.0190 ms  221.1 G/s  relL2 1.239e-07
+[force] cube N=  4096 cn_p32_b256  median 0.0271 ms  619.9 G/s  relL2 7.172e-08
+[force] cube N=  4096 nv_b64       median 0.2016 ms  83.2 G/s  relL2 9.361e-07
+[force] cube N=  4096 nv_b128      median 0.0648 ms  259.0 G/s  relL2 9.361e-07
+[force] cube N=  4096 nv_b256      median 0.0778 ms  215.6 G/s  relL2 9.361e-07
+[force] cube N=  4096 nv_ftz_b256  median 0.0667 ms  251.4 G/s  relL2 9.361e-07
+[force] cube N=  4096 e00_b256     median 0.2170 ms  77.3 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04_b64    median 0.0678 ms  247.4 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04_b128   median 0.0616 ms  272.4 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04_b256   median 0.0730 ms  229.8 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_e04d_b256  median 0.0870 ms  192.8 G/s  relL2 9.361e-07
+[force] cube N=  4096 t_k8u16_b256 median 0.0764 ms  219.6 G/s  relL2 1.510e-07
+[force] cube N=  4096 ct_p16_b256  median 0.0253 ms  662.2 G/s  relL2 9.646e-08
+[force] cube N=  4096 cn_p32_b128  median 0.0280 ms  600.1 G/s  relL2 7.172e-08
+[force] cube N=  4096 cn_p16_b128  median 0.0229 ms  731.6 G/s  relL2 9.646e-08
+[force] cube N=  4096 cn_p8_b64    median 0.0323 ms  519.0 G/s  relL2 1.510e-07
+[force] cube N=  8192 cn_p32_b256  median 0.0675 ms  994.7 G/s  relL2 7.500e-08
+[force] cube N=  8192 nv_b64       median 0.3977 ms  168.7 G/s  relL2 1.312e-06
+[force] cube N=  8192 nv_b128      median 0.1234 ms  543.9 G/s  relL2 1.312e-06
+[force] cube N=  8192 nv_b256      median 0.1500 ms  447.5 G/s  relL2 1.312e-06
+[force] cube N=  8192 nv_ftz_b256  median 0.1244 ms  539.3 G/s  relL2 1.312e-06
+[force] cube N=  8192 e00_b256     median 0.4362 ms  153.8 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04_b64    median 0.1305 ms  514.2 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04_b128   median 0.1172 ms  572.4 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04_b256   median 0.1398 ms  479.8 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_e04d_b256  median 0.1669 ms  402.0 G/s  relL2 1.312e-06
+[force] cube N=  8192 t_k8u16_b256 median 0.1458 ms  460.1 G/s  relL2 1.898e-07
+[force] cube N=  8192 ct_p16_b256  median 0.0948 ms  707.9 G/s  relL2 1.114e-07
+[force] cube N=  8192 cn_p32_b128  median 0.0824 ms  814.3 G/s  relL2 7.500e-08
+[force] cube N=  8192 cn_p16_b128  median 0.0888 ms  755.4 G/s  relL2 1.114e-07
+[force] cube N=  8192 cn_p8_b64    median 0.0647 ms  1037.6 G/s  relL2 1.898e-07
+[force] cube N= 16384 cn_p32_b256  median 0.2657 ms  1010.2 G/s  relL2 8.584e-08
+[force] cube N= 16384 nv_b64       median 0.8427 ms  318.5 G/s  relL2 1.876e-06
+[force] cube N= 16384 nv_b128      median 0.3220 ms  833.6 G/s  relL2 1.876e-06
+[force] cube N= 16384 nv_b256      median 0.3045 ms  881.4 G/s  relL2 1.876e-06
+[force] cube N= 16384 nv_ftz_b256  median 0.2579 ms  1040.8 G/s  relL2 1.876e-06
+[force] cube N= 16384 e00_b256     median 0.8854 ms  303.2 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04_b64    median 0.3286 ms  816.9 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04_b128   median 0.3037 ms  883.8 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04_b256   median 0.2858 ms  939.3 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_e04d_b256  median 0.3396 ms  790.4 G/s  relL2 1.876e-06
+[force] cube N= 16384 t_k8u16_b256 median 0.2954 ms  908.6 G/s  relL2 2.498e-07
+[force] cube N= 16384 ct_p16_b256  median 0.3244 ms  827.5 G/s  relL2 1.377e-07
+[force] cube N= 16384 cn_p32_b128  median 0.2787 ms  963.0 G/s  relL2 8.584e-08
+[force] cube N= 16384 cn_p16_b128  median 0.2835 ms  946.8 G/s  relL2 1.377e-07
+[force] cube N= 16384 cn_p8_b64    median 0.3781 ms  709.8 G/s  relL2 2.498e-07
+[force] cube N= 32768 cn_p32_b256  median 1.0874 ms  987.4 G/s  relL2 1.036e-07
+[force] cube N= 32768 nv_b64       median 1.8694 ms  574.4 G/s  relL2 2.642e-06
+[force] cube N= 32768 nv_b128      median 1.2411 ms  865.1 G/s  relL2 2.642e-06
+[force] cube N= 32768 nv_b256      median 1.1361 ms  945.1 G/s  relL2 2.642e-06
+[force] cube N= 32768 nv_ftz_b256  median 0.9971 ms  1076.9 G/s  relL2 2.642e-06
+[force] cube N= 32768 e00_b256     median 1.8472 ms  581.3 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04_b64    median 1.1464 ms  936.6 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04_b128   median 1.1175 ms  960.9 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04_b256   median 1.0285 ms  1043.9 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_e04d_b256  median 1.2031 ms  892.5 G/s  relL2 2.642e-06
+[force] cube N= 32768 t_k8u16_b256 median 1.0372 ms  1035.2 G/s  relL2 3.408e-07
+[force] cube N= 32768 ct_p16_b256  median 1.0880 ms  986.9 G/s  relL2 1.812e-07
+[force] cube N= 32768 cn_p32_b128  median 1.1455 ms  937.4 G/s  relL2 1.036e-07
+[force] cube N= 32768 cn_p16_b128  median 1.0956 ms  980.0 G/s  relL2 1.812e-07
+[force] cube N= 32768 cn_p8_b64    median 1.1549 ms  929.7 G/s  relL2 3.408e-07
+[force] cube N= 65536 cn_p32_b256  median 4.3946 ms  977.3 G/s  relL2 1.317e-07
+[force] cube N= 65536 nv_b64       median 5.7948 ms  741.2 G/s  relL2 3.713e-06
+[force] cube N= 65536 nv_b128      median 4.2248 ms  1016.6 G/s  relL2 3.713e-06
+[force] cube N= 65536 nv_b256      median 4.5390 ms  946.2 G/s  relL2 3.713e-06
+[force] cube N= 65536 nv_ftz_b256  median 4.0222 ms  1067.8 G/s  relL2 3.713e-06
+[force] cube N= 65536 e00_b256     median 5.3552 ms  802.0 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04_b64    median 3.9134 ms  1097.5 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04_b128   median 3.8145 ms  1126.0 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04_b256   median 4.1165 ms  1043.3 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_e04d_b256  median 4.8058 ms  893.7 G/s  relL2 3.713e-06
+[force] cube N= 65536 t_k8u16_b256 median 4.1205 ms  1042.3 G/s  relL2 4.742e-07
+[force] cube N= 65536 ct_p16_b256  median 4.2997 ms  998.9 G/s  relL2 2.439e-07
+[force] cube N= 65536 cn_p32_b128  median 4.5652 ms  940.8 G/s  relL2 1.317e-07
+[force] cube N= 65536 cn_p16_b128  median 4.4340 ms  968.6 G/s  relL2 2.439e-07
+[force] cube N= 65536 cn_p8_b64    median 4.2253 ms  1016.5 G/s  relL2 4.742e-07
+[force] cube N=100000 cn_p32_b256  median 10.7134 ms  933.4 G/s  relL2 1.565e-07
+[force] cube N=100000 nv_b64       median 12.9978 ms  769.4 G/s  relL2 4.586e-06
+[force] cube N=100000 nv_b128      median 9.3891 ms  1065.1 G/s  relL2 4.586e-06
+[force] cube N=100000 nv_b256      median 9.0349 ms  1106.8 G/s  relL2 4.586e-06
+[force] cube N=100000 nv_ftz_b256  median 8.0461 ms  1242.8 G/s  relL2 4.586e-06
+[force] cube N=100000 e00_b256     median 12.5684 ms  795.6 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04_b64    median 8.6408 ms  1157.3 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04_b128   median 8.4356 ms  1185.4 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04_b256   median 8.1787 ms  1222.7 G/s  relL2 4.586e-06
+[force] cube N=100000 t_e04d_b256  median 9.4324 ms  1060.2 G/s  relL2 4.586e-06
+[force] cube N=100000 t_k8u16_b256 median 8.1603 ms  1225.4 G/s  relL2 5.820e-07
+[force] cube N=100000 ct_p16_b256  median 10.3646 ms  964.8 G/s  relL2 2.969e-07
+[force] cube N=100000 cn_p32_b128  median 10.8329 ms  923.1 G/s  relL2 1.565e-07
+[force] cube N=100000 cn_p16_b128  median 10.5499 ms  947.9 G/s  relL2 2.969e-07
+[force] cube N=100000 cn_p8_b64    median 10.1229 ms  987.9 G/s  relL2 5.820e-07
+== repeat 3: full-step sweep
+[step] N=   256 nvfused:64         median 0.01321 ms/step  75683.7 steps/s
+[step] N=   256 nvfused:128        median 0.00431 ms/step  231945.0 steps/s
+[step] N=   256 nvfused:256        median 0.00517 ms/step  193455.3 steps/s
+[step] N=   256 nvfusedftz:256     median 0.00478 ms/step  209185.7 steps/s
+[step] N=   256 kdk:e00:256        median 0.00997 ms/step  100345.5 steps/s
+[step] N=   256 kdk:t_e04:128      median 0.00951 ms/step  105178.1 steps/s
+[step] N=   256 kdk:t_e04:256      median 0.00800 ms/step  124986.2 steps/s
+[step] N=   256 kdk:t_k8u16:256    median 0.00887 ms/step  112732.9 steps/s
+[step] N=   256 kdk:ct_p16:256     median 0.00867 ms/step  115375.9 steps/s
+[step] N=   256 kdk:cn_p32:128     median 0.00885 ms/step  112993.2 steps/s
+[step] N=   256 kdk:cn_p16:128     median 0.00711 ms/step  140730.4 steps/s
+[step] N=   256 kdk:cn_p8:64       median 0.00898 ms/step  111312.6 steps/s
+[step] N=   256 kdk:cn_p32:256     median 0.00872 ms/step  114720.6 steps/s
+[step] N=   256 kdk:nv:256         median 0.00726 ms/step  137796.3 steps/s
+[step] N=   512 nvfused:64         median 0.02537 ms/step  39416.3 steps/s
+[step] N=   512 nvfused:128        median 0.00764 ms/step  130856.8 steps/s
+[step] N=   512 nvfused:256        median 0.00933 ms/step  107133.3 steps/s
+[step] N=   512 nvfusedftz:256     median 0.00855 ms/step  116911.6 steps/s
+[step] N=   512 kdk:e00:256        median 0.02343 ms/step  42680.1 steps/s
+[step] N=   512 kdk:t_e04:128      median 0.00967 ms/step  103385.9 steps/s
+[step] N=   512 kdk:t_e04:256      median 0.01111 ms/step  89990.8 steps/s
+[step] N=   512 kdk:t_k8u16:256    median 0.01150 ms/step  86938.5 steps/s
+[step] N=   512 kdk:ct_p16:256     median 0.00842 ms/step  118756.7 steps/s
+[step] N=   512 kdk:cn_p32:128     median 0.00768 ms/step  130231.2 steps/s
+[step] N=   512 kdk:cn_p16:128     median 0.00814 ms/step  122891.8 steps/s
+[step] N=   512 kdk:cn_p8:64       median 0.00850 ms/step  117694.3 steps/s
+[step] N=   512 kdk:cn_p32:256     median 0.00752 ms/step  133047.6 steps/s
+[step] N=   512 kdk:nv:256         median 0.01176 ms/step  85008.7 steps/s
+[step] N=  1024 nvfused:64         median 0.04987 ms/step  20050.6 steps/s
+[step] N=  1024 nvfused:128        median 0.01436 ms/step  69660.9 steps/s
+[step] N=  1024 nvfused:256        median 0.01762 ms/step  56767.0 steps/s
+[step] N=  1024 nvfusedftz:256     median 0.01603 ms/step  62377.8 steps/s
+[step] N=  1024 kdk:e00:256        median 0.04999 ms/step  20004.1 steps/s
+[step] N=  1024 kdk:t_e04:128      median 0.01667 ms/step  60005.3 steps/s
+[step] N=  1024 kdk:t_e04:256      median 0.01959 ms/step  51035.4 steps/s
+[step] N=  1024 kdk:t_k8u16:256    median 0.02024 ms/step  49405.7 steps/s
+[step] N=  1024 kdk:ct_p16:256     median 0.00883 ms/step  113240.1 steps/s
+[step] N=  1024 kdk:cn_p32:128     median 0.00791 ms/step  126466.3 steps/s
+[step] N=  1024 kdk:cn_p16:128     median 0.00877 ms/step  114022.7 steps/s
+[step] N=  1024 kdk:cn_p8:64       median 0.00934 ms/step  107044.0 steps/s
+[step] N=  1024 kdk:cn_p32:256     median 0.00786 ms/step  127164.5 steps/s
+[step] N=  1024 kdk:nv:256         median 0.02089 ms/step  47875.4 steps/s
+[step] N=  2048 nvfused:64         median 0.09884 ms/step  10117.3 steps/s
+[step] N=  2048 nvfused:128        median 0.02777 ms/step  36011.3 steps/s
+[step] N=  2048 nvfused:256        median 0.03425 ms/step  29198.5 steps/s
+[step] N=  2048 nvfusedftz:256     median 0.03109 ms/step  32164.2 steps/s
+[step] N=  2048 kdk:e00:256        median 0.10301 ms/step  9707.5 steps/s
+[step] N=  2048 kdk:t_e04:128      median 0.03077 ms/step  32495.3 steps/s
+[step] N=  2048 kdk:t_e04:256      median 0.03658 ms/step  27340.6 steps/s
+[step] N=  2048 kdk:t_k8u16:256    median 0.03783 ms/step  26434.0 steps/s
+[step] N=  2048 kdk:ct_p16:256     median 0.00936 ms/step  106889.3 steps/s
+[step] N=  2048 kdk:cn_p32:128     median 0.00860 ms/step  116304.5 steps/s
+[step] N=  2048 kdk:cn_p16:128     median 0.00978 ms/step  102202.2 steps/s
+[step] N=  2048 kdk:cn_p8:64       median 0.01560 ms/step  64119.3 steps/s
+[step] N=  2048 kdk:cn_p32:256     median 0.00931 ms/step  107382.1 steps/s
+[step] N=  2048 kdk:nv:256         median 0.03906 ms/step  25603.6 steps/s
+[step] N=  4096 nvfused:64         median 0.19748 ms/step  5063.8 steps/s
+[step] N=  4096 nvfused:128        median 0.05492 ms/step  18207.4 steps/s
+[step] N=  4096 nvfused:256        median 0.06788 ms/step  14732.0 steps/s
+[step] N=  4096 nvfusedftz:256     median 0.06158 ms/step  16238.3 steps/s
+[step] N=  4096 kdk:e00:256        median 0.21278 ms/step  4699.6 steps/s
+[step] N=  4096 kdk:t_e04:128      median 0.05915 ms/step  16905.0 steps/s
+[step] N=  4096 kdk:t_e04:256      median 0.07100 ms/step  14083.5 steps/s
+[step] N=  4096 kdk:t_k8u16:256    median 0.07353 ms/step  13599.9 steps/s
+[step] N=  4096 kdk:ct_p16:256     median 0.02342 ms/step  42697.6 steps/s
+[step] N=  4096 kdk:cn_p32:128     median 0.02426 ms/step  41214.9 steps/s
+[step] N=  4096 kdk:cn_p16:128     median 0.02138 ms/step  46767.1 steps/s
+[step] N=  4096 kdk:cn_p8:64       median 0.02981 ms/step  33549.2 steps/s
+[step] N=  4096 kdk:cn_p32:256     median 0.02458 ms/step  40675.5 steps/s
+[step] N=  4096 kdk:nv:256         median 0.07561 ms/step  13226.4 steps/s
+[step] N=  8192 nvfused:64         median 0.39453 ms/step  2534.6 steps/s
+[step] N=  8192 nvfused:128        median 0.11066 ms/step  9036.8 steps/s
+[step] N=  8192 nvfused:256        median 0.13692 ms/step  7303.8 steps/s
+[step] N=  8192 nvfusedftz:256     median 0.12414 ms/step  8055.7 steps/s
+[step] N=  8192 kdk:e00:256        median 0.43433 ms/step  2302.4 steps/s
+[step] N=  8192 kdk:t_e04:128      median 0.11734 ms/step  8522.1 steps/s
+[step] N=  8192 kdk:t_e04:256      median 0.14097 ms/step  7093.7 steps/s
+[step] N=  8192 kdk:t_k8u16:256    median 0.14585 ms/step  6856.3 steps/s
+[step] N=  8192 kdk:ct_p16:256     median 0.08752 ms/step  11425.6 steps/s
+[step] N=  8192 kdk:cn_p32:128     median 0.07914 ms/step  12636.1 steps/s
+[step] N=  8192 kdk:cn_p16:128     median 0.09408 ms/step  10629.1 steps/s
+[step] N=  8192 kdk:cn_p8:64       median 0.07415 ms/step  13485.7 steps/s
+[step] N=  8192 kdk:cn_p32:256     median 0.07554 ms/step  13238.0 steps/s
+[step] N=  8192 kdk:nv:256         median 0.15067 ms/step  6637.1 steps/s
+[step] N= 16384 nvfused:64         median 0.83980 ms/step  1190.8 steps/s
+[step] N= 16384 nvfused:128        median 0.30647 ms/step  3263.0 steps/s
+[step] N= 16384 nvfused:256        median 0.29938 ms/step  3340.2 steps/s
+[step] N= 16384 nvfusedftz:256     median 0.27414 ms/step  3647.8 steps/s
+[step] N= 16384 kdk:e00:256        median 0.87917 ms/step  1137.4 steps/s
+[step] N= 16384 kdk:t_e04:128      median 0.30831 ms/step  3243.5 steps/s
+[step] N= 16384 kdk:t_e04:256      median 0.30053 ms/step  3327.5 steps/s
+[step] N= 16384 kdk:t_k8u16:256    median 0.30878 ms/step  3238.5 steps/s
+[step] N= 16384 kdk:ct_p16:256     median 0.29943 ms/step  3339.6 steps/s
+[step] N= 16384 kdk:cn_p32:128     median 0.29834 ms/step  3351.8 steps/s
+[step] N= 16384 kdk:cn_p16:128     median 0.30230 ms/step  3308.0 steps/s
+[step] N= 16384 kdk:cn_p8:64       median 0.38005 ms/step  2631.2 steps/s
+[step] N= 16384 kdk:cn_p32:256     median 0.28296 ms/step  3534.1 steps/s
+[step] N= 16384 kdk:nv:256         median 0.32092 ms/step  3116.1 steps/s
+[step] N= 32768 nvfused:64         median 1.85995 ms/step  537.6 steps/s
+[step] N= 32768 nvfused:128        median 1.20017 ms/step  833.2 steps/s
+[step] N= 32768 nvfused:256        median 1.12582 ms/step  888.2 steps/s
+[step] N= 32768 nvfusedftz:256     median 1.01437 ms/step  985.8 steps/s
+[step] N= 32768 kdk:e00:256        median 1.87551 ms/step  533.2 steps/s
+[step] N= 32768 kdk:t_e04:128      median 1.10836 ms/step  902.2 steps/s
+[step] N= 32768 kdk:t_e04:256      median 1.03974 ms/step  961.8 steps/s
+[step] N= 32768 kdk:t_k8u16:256    median 1.06258 ms/step  941.1 steps/s
+[step] N= 32768 kdk:ct_p16:256     median 1.15282 ms/step  867.4 steps/s
+[step] N= 32768 kdk:cn_p32:128     median 1.20215 ms/step  831.8 steps/s
+[step] N= 32768 kdk:cn_p16:128     median 1.13833 ms/step  878.5 steps/s
+[step] N= 32768 kdk:cn_p8:64       median 1.16820 ms/step  856.0 steps/s
+[step] N= 32768 kdk:cn_p32:256     median 1.14771 ms/step  871.3 steps/s
+[step] N= 32768 kdk:nv:256         median 1.15504 ms/step  865.8 steps/s
+[step] N= 65536 nvfused:64         median 5.76586 ms/step  173.4 steps/s
+[step] N= 65536 nvfused:128        median 4.20002 ms/step  238.1 steps/s
+[step] N= 65536 nvfused:256        median 4.46182 ms/step  224.1 steps/s
+[step] N= 65536 nvfusedftz:256     median 3.95967 ms/step  252.5 steps/s
+[step] N= 65536 kdk:e00:256        median 5.36568 ms/step  186.4 steps/s
+[step] N= 65536 kdk:t_e04:128      median 3.84062 ms/step  260.4 steps/s
+[step] N= 65536 kdk:t_e04:256      median 4.09470 ms/step  244.2 steps/s
+[step] N= 65536 kdk:t_k8u16:256    median 4.08800 ms/step  244.6 steps/s
+[step] N= 65536 kdk:ct_p16:256     median 4.51577 ms/step  221.4 steps/s
+[step] N= 65536 kdk:cn_p32:128     median 4.83046 ms/step  207.0 steps/s
+[step] N= 65536 kdk:cn_p16:128     median 4.66302 ms/step  214.5 steps/s
+[step] N= 65536 kdk:cn_p8:64       median 4.38582 ms/step  228.0 steps/s
+[step] N= 65536 kdk:cn_p32:256     median 4.61539 ms/step  216.7 steps/s
+[step] N= 65536 kdk:nv:256         median 4.51249 ms/step  221.6 steps/s
+[step] N=100000 nvfused:64         median 12.63229 ms/step  79.2 steps/s
+[step] N=100000 nvfused:128        median 9.31310 ms/step  107.4 steps/s
+[step] N=100000 nvfused:256        median 9.07935 ms/step  110.1 steps/s
+[step] N=100000 nvfusedftz:256     median 8.17608 ms/step  122.3 steps/s
+[step] N=100000 kdk:e00:256        median 12.39537 ms/step  80.7 steps/s
+[step] N=100000 kdk:t_e04:128      median 8.45745 ms/step  118.2 steps/s
+[step] N=100000 kdk:t_e04:256      median 8.30610 ms/step  120.4 steps/s
+[step] N=100000 kdk:t_k8u16:256    median 8.31168 ms/step  120.3 steps/s
+[step] N=100000 kdk:ct_p16:256     median 10.64481 ms/step  93.9 steps/s
+[step] N=100000 kdk:cn_p32:128     median 11.27555 ms/step  88.7 steps/s
+[step] N=100000 kdk:cn_p16:128     median 10.97774 ms/step  91.1 steps/s
+[step] N=100000 kdk:cn_p8:64       median 10.30623 ms/step  97.0 steps/s
+[step] N=100000 kdk:cn_p32:256     median 10.90109 ms/step  91.7 steps/s
+[step] N=100000 kdk:nv:256         median 9.14130 ms/step  109.4 steps/s
+== repeat 3: unmodified NVIDIA benchmark
+== integrator comparison, N = 16384, seeds 1-3
+[evolve] plummer n=16384 seed=1 kdk:t_e04:256 dt=0.01 done
+[evolve] plummer n=16384 seed=1 kdk:nv:256 dt=0.01 done
+[evolve] plummer n=16384 seed=1 nvfused:256 dt=0.01 done
+[evolve] plummer n=16384 seed=1 kdk:t_e04:256 dt=0.005 done
+[evolve] plummer n=16384 seed=1 kdk:nv:256 dt=0.005 done
+[evolve] plummer n=16384 seed=1 nvfused:256 dt=0.005 done
+[evolve] plummer n=16384 seed=1 kdk:t_e04:256 dt=0.0025 done
+[evolve] plummer n=16384 seed=1 kdk:nv:256 dt=0.0025 done
+[evolve] plummer n=16384 seed=1 nvfused:256 dt=0.0025 done
+[evolve] collapse n=16384 seed=1 kdk:t_e04:256 dt=0.002 done
+[evolve] collapse n=16384 seed=1 kdk:nv:256 dt=0.002 done
+[evolve] collapse n=16384 seed=1 nvfused:256 dt=0.002 done
+[evolve] collapse n=16384 seed=1 kdk:t_e04:256 dt=0.001 done
+[evolve] collapse n=16384 seed=1 kdk:nv:256 dt=0.001 done
+[evolve] collapse n=16384 seed=1 nvfused:256 dt=0.001 done
+[evolve] collapse n=16384 seed=1 kdk:t_e04:256 dt=0.0005 done
+[evolve] collapse n=16384 seed=1 kdk:nv:256 dt=0.0005 done
+[evolve] collapse n=16384 seed=1 nvfused:256 dt=0.0005 done
+[evolve] plummer n=16384 seed=2 kdk:t_e04:256 dt=0.01 done
+[evolve] plummer n=16384 seed=2 kdk:nv:256 dt=0.01 done
+[evolve] plummer n=16384 seed=2 nvfused:256 dt=0.01 done
+[evolve] plummer n=16384 seed=2 kdk:t_e04:256 dt=0.005 done
+[evolve] plummer n=16384 seed=2 kdk:nv:256 dt=0.005 done
+[evolve] plummer n=16384 seed=2 nvfused:256 dt=0.005 done
+[evolve] plummer n=16384 seed=2 kdk:t_e04:256 dt=0.0025 done
+[evolve] plummer n=16384 seed=2 kdk:nv:256 dt=0.0025 done
+[evolve] plummer n=16384 seed=2 nvfused:256 dt=0.0025 done
+[evolve] collapse n=16384 seed=2 kdk:t_e04:256 dt=0.002 done
+[evolve] collapse n=16384 seed=2 kdk:nv:256 dt=0.002 done
+[evolve] collapse n=16384 seed=2 nvfused:256 dt=0.002 done
+[evolve] collapse n=16384 seed=2 kdk:t_e04:256 dt=0.001 done
+[evolve] collapse n=16384 seed=2 kdk:nv:256 dt=0.001 done
+[evolve] collapse n=16384 seed=2 nvfused:256 dt=0.001 done
+[evolve] collapse n=16384 seed=2 kdk:t_e04:256 dt=0.0005 done
+[evolve] collapse n=16384 seed=2 kdk:nv:256 dt=0.0005 done
+[evolve] collapse n=16384 seed=2 nvfused:256 dt=0.0005 done
+[evolve] plummer n=16384 seed=3 kdk:t_e04:256 dt=0.01 done
+[evolve] plummer n=16384 seed=3 kdk:nv:256 dt=0.01 done
+[evolve] plummer n=16384 seed=3 nvfused:256 dt=0.01 done
+[evolve] plummer n=16384 seed=3 kdk:t_e04:256 dt=0.005 done
+[evolve] plummer n=16384 seed=3 kdk:nv:256 dt=0.005 done
+[evolve] plummer n=16384 seed=3 nvfused:256 dt=0.005 done
+[evolve] plummer n=16384 seed=3 kdk:t_e04:256 dt=0.0025 done
+[evolve] plummer n=16384 seed=3 kdk:nv:256 dt=0.0025 done
+[evolve] plummer n=16384 seed=3 nvfused:256 dt=0.0025 done
+[evolve] collapse n=16384 seed=3 kdk:t_e04:256 dt=0.002 done
+[evolve] collapse n=16384 seed=3 kdk:nv:256 dt=0.002 done
+[evolve] collapse n=16384 seed=3 nvfused:256 dt=0.002 done
+[evolve] collapse n=16384 seed=3 kdk:t_e04:256 dt=0.001 done
+[evolve] collapse n=16384 seed=3 kdk:nv:256 dt=0.001 done
+[evolve] collapse n=16384 seed=3 nvfused:256 dt=0.001 done
+[evolve] collapse n=16384 seed=3 kdk:t_e04:256 dt=0.0005 done
+[evolve] collapse n=16384 seed=3 kdk:nv:256 dt=0.0005 done
+[evolve] collapse n=16384 seed=3 nvfused:256 dt=0.0005 done
+== momentum source at N = 100000: E07 binary (unchanged), FP64 state
+[sweep] plummer n=100000 seed=1 e04/f64 dt=0.005 steps=2000 t_steps=16.0547s diag=57.6379s
+[sweep] plummer n=100000 seed=1 k8/f64 dt=0.005 steps=2000 t_steps=16.0265s diag=57.6726s
+[sweep] plummer n=100000 seed=1 p32/f64 dt=0.005 steps=2000 t_steps=20.9611s diag=57.8101s
+[sweep] collapse n=100000 seed=1 e04/f64 dt=0.002 steps=2000 t_steps=16.0577s diag=57.6523s
+[sweep] collapse n=100000 seed=1 k8/f64 dt=0.002 steps=2000 t_steps=16.0421s diag=57.634s
+[sweep] collapse n=100000 seed=1 p32/f64 dt=0.002 steps=2000 t_steps=21.0012s diag=57.8315s
+== collapse: bound/unbound split and core recoil
+[ejecta] n=100000 seed=1 dt=0.001 t=1.00 unbound 0.0000 Q_b 1.283 Q_all 1.283 |Xb| 0.0000
+[ejecta] n=100000 seed=1 dt=0.001 t=1.50 unbound 0.2760 Q_b 0.690 Q_all 1.671 |Xb| 0.0297
+[ejecta] n=100000 seed=1 dt=0.001 t=2.00 unbound 0.2763 Q_b 0.694 Q_all 1.663 |Xb| 0.0615
+[ejecta] n=100000 seed=1 dt=0.001 t=2.50 unbound 0.2763 Q_b 0.753 Q_all 1.676 |Xb| 0.0925
+[ejecta] n=100000 seed=1 dt=0.001 t=3.00 unbound 0.2763 Q_b 0.761 Q_all 1.677 |Xb| 0.1230
+[ejecta] n=100000 seed=1 dt=0.001 t=3.50 unbound 0.2763 Q_b 0.745 Q_all 1.672 |Xb| 0.1533
+[ejecta] n=100000 seed=1 dt=0.001 t=4.00 unbound 0.2763 Q_b 0.764 Q_all 1.677 |Xb| 0.1835
+[ejecta] n=100000 seed=2 dt=0.001 t=1.00 unbound 0.0000 Q_b 1.281 Q_all 1.281 |Xb| 0.0000
+[ejecta] n=100000 seed=2 dt=0.001 t=1.50 unbound 0.2690 Q_b 0.841 Q_all 1.688 |Xb| 0.0980
+[ejecta] n=100000 seed=2 dt=0.001 t=2.00 unbound 0.2675 Q_b 0.800 Q_all 1.669 |Xb| 0.2013
+[ejecta] n=100000 seed=2 dt=0.001 t=2.50 unbound 0.2670 Q_b 0.762 Q_all 1.656 |Xb| 0.3020
+[ejecta] n=100000 seed=2 dt=0.001 t=3.00 unbound 0.2665 Q_b 0.783 Q_all 1.660 |Xb| 0.4015
+[ejecta] n=100000 seed=2 dt=0.001 t=3.50 unbound 0.2665 Q_b 0.777 Q_all 1.658 |Xb| 0.5015
+[ejecta] n=100000 seed=2 dt=0.001 t=4.00 unbound 0.2662 Q_b 0.713 Q_all 1.640 |Xb| 0.6011
+[ejecta] n=100000 seed=3 dt=0.001 t=1.00 unbound 0.0000 Q_b 1.284 Q_all 1.284 |Xb| 0.0000
+[ejecta] n=100000 seed=3 dt=0.001 t=1.50 unbound 0.2717 Q_b 0.845 Q_all 1.690 |Xb| 0.1109
+[ejecta] n=100000 seed=3 dt=0.001 t=2.00 unbound 0.2721 Q_b 0.787 Q_all 1.667 |Xb| 0.2361
+[ejecta] n=100000 seed=3 dt=0.001 t=2.50 unbound 0.2723 Q_b 0.764 Q_all 1.658 |Xb| 0.3584
+[ejecta] n=100000 seed=3 dt=0.001 t=3.00 unbound 0.2724 Q_b 0.756 Q_all 1.655 |Xb| 0.4796
+[ejecta] n=100000 seed=3 dt=0.001 t=3.50 unbound 0.2725 Q_b 0.748 Q_all 1.652 |Xb| 0.6002
+[ejecta] n=100000 seed=3 dt=0.001 t=4.00 unbound 0.2725 Q_b 0.778 Q_all 1.660 |Xb| 0.7207
+[ejecta] n=100000 seed=1 dt=0.002 t=1.00 unbound 0.0000 Q_b 1.283 Q_all 1.283 |Xb| 0.0000
+[ejecta] n=100000 seed=1 dt=0.002 t=1.50 unbound 0.2760 Q_b 0.689 Q_all 1.669 |Xb| 0.0295
+[ejecta] n=100000 seed=1 dt=0.002 t=2.00 unbound 0.2762 Q_b 0.697 Q_all 1.663 |Xb| 0.0613
+[ejecta] n=100000 seed=1 dt=0.002 t=2.50 unbound 0.2763 Q_b 0.757 Q_all 1.676 |Xb| 0.0922
+[ejecta] n=100000 seed=1 dt=0.002 t=3.00 unbound 0.2763 Q_b 0.763 Q_all 1.676 |Xb| 0.1226
+[ejecta] n=100000 seed=1 dt=0.002 t=3.50 unbound 0.2763 Q_b 0.739 Q_all 1.669 |Xb| 0.1529
+[ejecta] n=100000 seed=1 dt=0.002 t=4.00 unbound 0.2763 Q_b 0.768 Q_all 1.676 |Xb| 0.1830
+[ejecta] n=16384 seed=1 dt=0.001 t=1.00 unbound 0.0000 Q_b 1.283 Q_all 1.283 |Xb| 0.0000
+[ejecta] n=16384 seed=1 dt=0.001 t=1.50 unbound 0.2054 Q_b 0.803 Q_all 1.572 |Xb| 0.0329
+[ejecta] n=16384 seed=1 dt=0.001 t=2.00 unbound 0.2056 Q_b 0.885 Q_all 1.589 |Xb| 0.0715
+[ejecta] n=16384 seed=1 dt=0.001 t=2.50 unbound 0.2056 Q_b 0.906 Q_all 1.594 |Xb| 0.1094
+[ejecta] n=16384 seed=1 dt=0.001 t=3.00 unbound 0.2056 Q_b 0.863 Q_all 1.577 |Xb| 0.1470
+[ejecta] n=16384 seed=1 dt=0.001 t=3.50 unbound 0.2056 Q_b 0.860 Q_all 1.574 |Xb| 0.1845
+[ejecta] n=16384 seed=1 dt=0.001 t=4.00 unbound 0.2056 Q_b 0.850 Q_all 1.570 |Xb| 0.2219
+[ejecta] n=16384 seed=2 dt=0.001 t=1.00 unbound 0.0000 Q_b 1.309 Q_all 1.309 |Xb| 0.0000
+[ejecta] n=16384 seed=2 dt=0.001 t=1.50 unbound 0.2635 Q_b 0.776 Q_all 1.575 |Xb| 0.1111
+[ejecta] n=16384 seed=2 dt=0.001 t=2.00 unbound 0.2639 Q_b 0.822 Q_all 1.575 |Xb| 0.2330
+[ejecta] n=16384 seed=2 dt=0.001 t=2.50 unbound 0.2641 Q_b 0.850 Q_all 1.580 |Xb| 0.3506
+[ejecta] n=16384 seed=2 dt=0.001 t=3.00 unbound 0.2642 Q_b 0.846 Q_all 1.577 |Xb| 0.4665
+[ejecta] n=16384 seed=2 dt=0.001 t=3.50 unbound 0.2643 Q_b 0.828 Q_all 1.569 |Xb| 0.5815
+[ejecta] n=16384 seed=2 dt=0.001 t=4.00 unbound 0.2642 Q_b 0.834 Q_all 1.570 |Xb| 0.6954
+[ejecta] n=16384 seed=3 dt=0.001 t=1.00 unbound 0.0000 Q_b 1.290 Q_all 1.290 |Xb| 0.0000
+[ejecta] n=16384 seed=3 dt=0.001 t=1.50 unbound 0.2650 Q_b 0.881 Q_all 1.637 |Xb| 0.1281
+[ejecta] n=16384 seed=3 dt=0.001 t=2.00 unbound 0.2648 Q_b 0.817 Q_all 1.605 |Xb| 0.2735
+[ejecta] n=16384 seed=3 dt=0.001 t=2.50 unbound 0.2648 Q_b 0.872 Q_all 1.620 |Xb| 0.4155
+[ejecta] n=16384 seed=3 dt=0.001 t=3.00 unbound 0.2648 Q_b 0.770 Q_all 1.584 |Xb| 0.5562
+[ejecta] n=16384 seed=3 dt=0.001 t=3.50 unbound 0.2649 Q_b 0.863 Q_all 1.614 |Xb| 0.6963
+[ejecta] n=16384 seed=3 dt=0.001 t=4.00 unbound 0.2650 Q_b 0.831 Q_all 1.603 |Xb| 0.8360
+== compute-sanitizer (E08 harness, small sizes)
+memcheck force N=1000: exit 0
+racecheck force N=1000: exit 0
+synccheck force N=1000: exit 0
+initcheck force N=1000: exit 0
+memcheck step N=1000: exit 0
+done

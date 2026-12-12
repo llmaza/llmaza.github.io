@@ -1,0 +1,4 @@
+collapse frames: 201
+collapse vmax (glow counts per pixel): 159.60496095569027
+plummer frames: 101
+done

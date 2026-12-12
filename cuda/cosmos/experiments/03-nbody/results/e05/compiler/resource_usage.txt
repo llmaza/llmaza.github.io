@@ -1,0 +1,90 @@
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = build/e05_main.o build/e05_kernels.o 
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e05_acc.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = src/e05_acc.cu
+ptxasOptions =  --generate-line-info 
+
+Fatbin elf code:
+================
+arch = sm_120
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = src/e05_kernels.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _ZN3e059naive_accILi16ELi16EEEvPK6float4PS1_if:
+  REG:80 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059naive_accILi4ELi16EEEvPK6float4PS1_if:
+  REG:48 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059naive_accILi1ELi16EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi8ELi8EEEvPK6float4PS1_if:
+  REG:48 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi4ELi4EEEvPK6float4PS1_if:
+  REG:38 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi2ELi2EEEvPK6float4PS1_if:
+  REG:28 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi16ELi16EEEvPK6float4PS1_if:
+  REG:72 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi8ELi16EEEvPK6float4PS1_if:
+  REG:56 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi4ELi16EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi2ELi16EEEvPK6float4PS1_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi1ELi16EEEvPK6float4PS1_if:
+  REG:39 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi1ELi8EEEvPK6float4PS1_if:
+  REG:39 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi1ELi4EEEvPK6float4PS1_if:
+  REG:38 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi1ELi2EEEvPK6float4PS1_if:
+  REG:28 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN3e059tiled_accILi1ELi1EEEvPK6float4PS1_if:
+  REG:19 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN8e05_base21gravity_tiled_nocheckEPK6float4PS0_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN8e05_base21gravity_naive_nocheckEPK6float4PS0_if:
+  REG:40 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:920 TEXTURE:0 SURFACE:0 SAMPLER:0
+
+Fatbin ptx code:
+================
+arch = sm_120
+code version = [8,7]
+host = linux
+compile_size = 64bit
+compressed
+identifier = src/e05_kernels.cu
+ptxasOptions = -v  --generate-line-info 

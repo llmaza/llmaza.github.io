@@ -1,0 +1,12 @@
+OMP_NUM_THREADS=13 OMP_PROC_BIND=close OMP_PLACES=cores
+1360000 100000
+force kernels: e00,e04,e04d,k8,p32 (+ f64 GPU FP64 control); block size 256; eps = 0.02 (float eps^2 in FP32 kernels)
+A twobody: states f32,f64; dt = T/32..T/2048; 100 orbits; diag every T/16; CPU FP64 reference
+B figure8: states f32,f64; dt = T/125..T/2000; 10 periods; diag every T/20; CPU FP64 reference
+B plummer N=1024 seed 1: states f32,f64; dt = 0.005; t = 4; diag every 0.05; CPU FP64 reference
+decomposition N=16384 seeds 1,2,3: f32 state {e04,e04d,k8,p32}, f64 state {e04,k8,p32,f64};
+  plummer dt 0.02,0.01,0.005,0.0025 t=10 diag 0.2; collapse dt 0.004,0.002,0.001,0.0005 t=4 diag 0.1
+demonstration N=100000 seed 1, f32 state, e00,e04,e04d,k8,p32: plummer dt 0.01,0.005 t=10 diag 0.25; collapse dt 0.002,0.001 t=4 diag 0.1
+snapshots: e04 collapse dt 0.001 every 0.02; e04 plummer dt 0.005 every 0.1
+perf: plummer seed 1, N = 1024 (5000 steps), 16384 (2000), 100000 (300), dt 0.005, e00,e04,e04d,k8,p32 rotated per repeat;
+  3 repeats, each after a 10s soak; phase timing over min(steps,300) steps with events between launches

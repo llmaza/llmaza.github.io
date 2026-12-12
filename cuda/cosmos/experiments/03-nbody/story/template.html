@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Generated from story/template.html by benchmarks/story_build.py. Edit the template, not index.html. -->
+<title>100,000 Bodies: a gravity simulation on the GPU · Azamat Ryskulbekov</title>
+<meta name="description" content="What I learned making a 100,000-particle gravity simulation fast on one GPU: a 24× baseline, the optimization that made it slower, the one line that hid a 1.33× speedup, a compiler flag, and an honest comparison with NVIDIA's own sample.">
+<link rel="canonical" href="https://llmaza.github.io/cuda/cosmos/experiments/03-nbody/story/">
+<meta property="og:title" content="100,000 Bodies: a gravity simulation on the GPU">
+<meta property="og:description" content="Every point feels the pull of every other. Ten billion interactions per step, measured honestly on one GPU.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://llmaza.github.io/cuda/cosmos/experiments/03-nbody/assets/story/collapse_t01.20_dark.png">
+<meta name="theme-color" content="#F4EFE4">
+<link rel="icon" href="../../../../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F4EFE4; --paper-2: #ECE5D6; --ink: #161412; --ink-2: #3B3631; --muted: #6E675D;
+  --red: #C8281C; --grey: #8F877B; --rule: #161412; --hair: #D6CDBB;
+  --night: #0C0B0A; --star: #F6F1E6;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Charter, "Iowan Old Style", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --col: 680px; --wide: 1040px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #15130F; --paper-2: #1E1B16; --ink: #F1EBDD; --ink-2: #D2CABA; --muted: #A39A8B;
+          --red: #F0574A; --grey: #8A8275; --rule: #F1EBDD; --hair: #39342B; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 21px/1.6 var(--serif); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--red); }
+.skip { position: absolute; left: -9999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--paper); padding: .4rem .7rem; z-index: 9; }
+
+/* top bar, Medium-like */
+.bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hair); }
+.bar-in { max-width: var(--wide); margin: 0 auto; padding: .7rem 1.25rem; display: flex; align-items: center; gap: 1rem; font: 600 .78rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase; }
+.bar-in a { text-decoration: none; }
+.bar-in .sp { flex: 1; }
+.bar-in .crumb { color: var(--muted); font-weight: 500; letter-spacing: .06em; }
+.progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0; background: var(--red); }
+
+/* masthead, poster-like */
+.mast { max-width: var(--wide); margin: 0 auto; padding: 2.4rem 1.25rem 0; }
+.mast-top { display: flex; align-items: center; gap: 1rem; font: 800 1.05rem/1 var(--display); letter-spacing: -.01em; text-transform: uppercase; }
+.mast-top .line { flex: 1; height: 2px; background: var(--rule); }
+.mast-top .tag { background: var(--red); color: #fff; padding: .35rem .55rem; font-size: .85rem; letter-spacing: .02em; }
+h1 { font: 900 clamp(3.4rem, 13vw, 9.4rem)/.86 var(--display); letter-spacing: -.045em; margin: 1.4rem 0 .5rem; }
+.dek { font: 700 clamp(1.5rem, 3.6vw, 2.55rem)/1.12 var(--display); letter-spacing: -.02em; margin: 0; max-width: 22ch; }
+.redbar { width: 120px; height: 9px; background: var(--red); margin: 1.4rem 0 0; }
+
+.byline { max-width: var(--wide); margin: 2.2rem auto 0; padding: 0 1.25rem; display: flex; gap: .9rem; align-items: center; font: 500 .95rem/1.4 var(--display); }
+.av { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font: 800 .95rem var(--display); letter-spacing: .02em; flex: none; }
+.byline .who { font-weight: 700; }
+.byline .meta { color: var(--muted); }
+
+/* poster figure */
+.poster { max-width: var(--wide); margin: 2.4rem auto 0; padding: 0 1.25rem; display: grid; gap: 12px; }
+.panel { position: relative; border: 2px solid var(--rule); overflow: hidden; background: #F4EFE4; }
+.panel img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.panel.dark { background: #0C0B0A; }
+.panel .lbl { position: absolute; left: 14px; top: 14px; background: #F4EFE4; color: #161412; border: 2px solid #161412; padding: .3rem .6rem; font: 700 clamp(.78rem, 1.6vw, 1rem)/1.2 var(--display); display: flex; gap: .5rem; align-items: baseline; }
+.panel .lbl b { color: #C8281C; font-weight: 900; }
+.panel .t { position: absolute; right: 12px; bottom: 10px; font: 500 .72rem var(--mono); color: #6E675D; }
+.panel.dark .t { color: #A39A8B; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sq { aspect-ratio: 1 / 1; }
+.wide { aspect-ratio: 2000 / 860; }
+.arrows { position: absolute; inset: 0; pointer-events: none; }
+.arrows > path { fill: none; stroke: #C8281C; stroke-width: .7; stroke-dasharray: .1 1.6; stroke-linecap: round; }
+.poster-foot { max-width: var(--wide); margin: 1rem auto 0; padding: 0 1.25rem; }
+.poster-foot .shout { font: 900 clamp(1.35rem, 3.3vw, 2.3rem)/1.1 var(--display); color: var(--red); letter-spacing: -.02em; margin: 0; }
+.poster-foot .cap { font: 400 .85rem/1.5 var(--display); color: var(--muted); margin: .5rem 0 0; max-width: 70ch; }
+
+/* article body */
+article { max-width: var(--col); margin: 0 auto; padding: 1rem 1.25rem 0; }
+article > p, article li { color: var(--ink-2); }
+article p { margin: 1.35em 0 0; }
+.lead::first-letter { float: left; font: 900 4.6em/.8 var(--display); margin: .06em .08em 0 0; color: var(--red); }
+h2 { font: 800 clamp(1.7rem, 4vw, 2.25rem)/1.12 var(--display); letter-spacing: -.02em; margin: 3.6rem 0 0; color: var(--ink); }
+h2 .n { display: block; font: 900 .95rem/1 var(--display); color: var(--red); letter-spacing: .08em; margin-bottom: .7rem; }
+h2 .n::after { content: ""; display: inline-block; width: 40px; height: 3px; background: var(--red); vertical-align: middle; margin-left: .6rem; }
+h3 { font: 700 1.25rem/1.25 var(--display); margin: 2.2rem 0 0; }
+strong { color: var(--ink); font-weight: 600; }
+code { font: 500 .8em var(--mono); background: var(--paper-2); padding: .08em .32em; border-radius: 4px; }
+.pull { margin: 2.6rem 0; padding: 0 0 0 1.2rem; border-left: 6px solid var(--red); font: 800 clamp(1.45rem, 3.4vw, 1.95rem)/1.18 var(--display); letter-spacing: -.015em; color: var(--ink); }
+.eq { font: 400 1.1rem/1.6 var(--serif); font-style: italic; text-align: center; margin: 1.6rem 0 0; padding: 1rem; background: var(--paper-2); border-radius: 6px; overflow-x: auto; }
+pre { margin: 1.6rem 0 0; background: #161412; color: #EDE6D6; border-radius: 6px; padding: 1.1rem 1.2rem; overflow-x: auto; font: 400 .78rem/1.65 var(--mono); }
+pre .hl { background: rgba(200,40,28,.35); outline: 1px solid #F0574A; border-radius: 3px; }
+pre .c { color: #9C9385; }
+ul.clean { padding-left: 1.1em; } ul.clean li { margin: .5em 0; }
+
+/* stat tiles */
+.stats { max-width: calc(var(--wide) - 2.5rem); margin: 2.6rem auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); }
+.stat { padding: 1.1rem 1rem 1.2rem; border-left: 1px solid var(--hair); }
+.stat:first-child { border-left: 0; padding-left: 0; }
+.stat b { display: block; font: 900 clamp(1.7rem, 3.6vw, 2.6rem)/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stat b.red { color: var(--red); }
+.stat span { display: block; margin-top: .45rem; font: 500 .82rem/1.35 var(--display); color: var(--muted); }
+
+/* figures */
+figure { margin: 2.2rem 0 0; }
+figure.chartfig { margin-left: -1.25rem; margin-right: -1.25rem; padding: 1.2rem 1.25rem 1rem; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--hair); }
+.fig-h { font: 800 1.08rem/1.25 var(--display); margin: 0 0 .2rem; }
+.fig-s { font: 400 .86rem/1.4 var(--display); color: var(--muted); margin: 0 0 .7rem; }
+figcaption { font: 400 .84rem/1.5 var(--display); color: var(--muted); margin-top: .7rem; }
+figcaption a { color: var(--muted); }
+.chart { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font-family: var(--display); }
+.chart .ax { font-size: 12px; fill: var(--muted); }
+.chart .ax.small, .chart .small { font-size: 11px; }
+.chart .ax-t { font-size: 12px; fill: var(--muted); font-weight: 600; }
+.chart .bl { font-weight: 700; fill: var(--ink); font-size: 13.5px; }
+.chart .code { font-family: var(--mono); font-size: 11.5px; }
+.chart .dl { font-size: 13px; font-weight: 700; fill: var(--ink); }
+.chart .val { font-size: 15px; font-weight: 800; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.chart .big { font-size: 28px; font-weight: 900; }
+.chart .red { fill: var(--red); }
+.chart .grid { stroke: var(--hair); stroke-width: 1; }
+.chart .grid.base { stroke: var(--ink); stroke-width: 1.5; }
+.chart .ln { fill: none; stroke-width: 2; }
+.ln.thick { stroke-width: 8; }
+.ln.dash { stroke-dasharray: 6 5; }
+.c-ink.ln { stroke: var(--ink); } .c-red.ln { stroke: var(--red); } .c-grey.ln { stroke: var(--grey); }
+.chart .pt { stroke: var(--paper); stroke-width: 2; }
+.chart .pt.c-ink, .chart .bar.c-ink { fill: var(--ink); }
+.chart .pt.c-red, .chart .bar.c-red { fill: var(--red); }
+.chart .pt.c-grey, .chart .bar.c-grey { fill: var(--grey); }
+.chart .brace { stroke: var(--red); stroke-width: 2; }
+.chart .hit { fill: transparent; cursor: crosshair; }
+.chart .hit:hover + * {}
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .6rem; font: 500 .82rem/1.3 var(--display); color: var(--ink-2); }
+.lg { display: inline-flex; align-items: center; gap: .45rem; }
+.lg svg .ln { stroke-width: 2.5; }
+.lg svg .ln.thick { stroke-width: 8; }
+#tip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: var(--paper); font: 500 .8rem/1.45 var(--display); padding: .45rem .65rem; border-radius: 4px; max-width: 260px; opacity: 0; transition: opacity .08s; }
+#tip b { font-weight: 800; }
+
+.imgfig { margin-left: -1.25rem; margin-right: -1.25rem; }
+.imgfig .row2 { gap: 8px; }
+.imgfig .panel { border-width: 0; }
+.imgfig figcaption { padding: 0 1.25rem; }
+video { width: 100%; display: block; background: #000; }
+
+table.dt { width: 100%; border-collapse: collapse; font: 400 .88rem/1.4 var(--display); margin-top: .6rem; font-variant-numeric: tabular-nums; }
+.dt th { text-align: right; font-weight: 700; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--rule); padding: .5rem .4rem; }
+.dt td { text-align: right; padding: .5rem .4rem; border-bottom: 1px solid var(--hair); color: var(--ink-2); }
+.dt th:first-child, .dt td:first-child { text-align: left; }
+.dt b { color: var(--red); }
+details { margin-top: .8rem; font: 500 .86rem var(--display); }
+details summary { cursor: pointer; color: var(--muted); }
+
+.box { margin: 2.4rem 0 0; padding: 1.3rem 1.4rem; border: 2px solid var(--rule); background: var(--paper-2); }
+.box h3 { margin: 0 0 .3rem; font: 900 .9rem var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.box p, .box li { font-size: 1.02rem; }
+.box p:first-of-type { margin-top: .4rem; }
+.box ul { margin: .4rem 0 0; padding-left: 1.1em; }
+
+ol.lessons { counter-reset: l; list-style: none; padding: 0; margin: 1.6rem 0 0; }
+ol.lessons li { counter-increment: l; position: relative; padding: 0 0 0 3.4rem; margin: 1.5rem 0 0; }
+ol.lessons li::before { content: counter(l, decimal-leading-zero); position: absolute; left: 0; top: -.1rem; font: 900 1.6rem/1 var(--display); color: var(--red); }
+ol.lessons li strong { display: block; font: 800 1.12rem/1.3 var(--display); margin-bottom: .2rem; }
+
+.endnote { max-width: var(--wide); margin: 4rem auto 0; padding: 0 1.25rem 3rem; }
+.endnote .rule { border-top: 2px solid var(--rule); display: flex; justify-content: space-between; padding-top: .7rem; font: 800 .85rem var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 1.4rem; }
+.links a { display: block; border: 2px solid var(--rule); padding: .9rem 1rem; text-decoration: none; font: 700 1rem/1.25 var(--display); }
+.links a span { display: block; font: 400 .82rem/1.4 var(--display); color: var(--muted); margin-top: .3rem; }
+.links a:hover { background: var(--ink); color: var(--paper); }
+.links a:hover span { color: var(--paper); }
+
+@media (max-width: 760px) {
+  body { font-size: 19px; }
+  .stats { grid-template-columns: repeat(2, 1fr); margin-left: 1.25rem; margin-right: 1.25rem; }
+  .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--hair); }
+  .bar-in .crumb { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .progress { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+
+<div class="bar"><div class="bar-in">
+  <a href="../../../../../">Azamat Ryskulbekov</a>
+  <span class="crumb">/ <a href="../../../../">CUDA</a> / <a href="../../../">Cosmos</a> / Experiment 03</span>
+  <span class="sp"></span>
+  <a href="../">Lab notes →</a>
+</div><div class="progress" id="progress"></div></div>
+
+<header class="mast">
+  <div class="mast-top"><span>CUDA &amp; Cosmos</span><span class="line"></span><span class="tag">Exp. 03</span></div>
+  <h1>100,000 Bodies</h1>
+  <p class="dek">A gravity simulation on the GPU, and what it taught me about speed</p>
+  <div class="redbar"></div>
+</header>
+
+<div class="byline">
+  <div class="av" aria-hidden="true">AR</div>
+  <div><div class="who">Azamat Ryskulbekov</div><div class="meta">[[READ]] min read · Dec 12, 2026 · one NVIDIA RTX PRO 4500 Blackwell</div></div>
+</div>
+
+<section class="poster" aria-label="The cold collapse, rendered from simulation snapshots">
+  <div class="panel wide" style="aspect-ratio: 2 / 1">
+    <div class="row2" style="height:100%; gap:0">
+      <img src="../assets/story/collapse_t00.00.png" alt="Simulation snapshot at t = 0: a uniform ball of 100,000 particles at rest." width="1000" height="1000" style="object-fit:cover">
+      <img src="../assets/story/collapse_t00.60.png" alt="Simulation snapshot at t = 0.6: the ball has shrunk as every particle falls inward." width="1000" height="1000" style="object-fit:cover">
+    </div>
+    <svg class="arrows" viewBox="0 0 200 100" aria-hidden="true">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C8281C" stroke="none"/></marker></defs>
+      <path d="M 18 14 Q 26 20 32 30" marker-end="url(#ah)"/><path d="M 82 86 Q 74 80 68 70" marker-end="url(#ah)"/>
+      <path d="M 120 18 Q 128 24 133 32" marker-end="url(#ah)"/><path d="M 180 82 Q 172 76 167 68" marker-end="url(#ah)"/>
+    </svg>
+    <span class="lbl"><b>01</b>A cold ball of 100,000 particles lets go.</span>
+    <span class="t">t = 0 → 0.6</span>
+  </div>
+  <div class="row2">
+    <div class="panel dark sq"><img src="../assets/story/collapse_t01.00_dark.png" alt="Snapshot at t = 1.0: the ball is compressed to a fraction of its size." width="1000" height="1000"><span class="t">t = 1.0 · zoomed in</span></div>
+    <div class="panel dark sq"><img src="../assets/story/collapse_t01.20_dark.png" alt="Snapshot at t = 1.2: a dense core has formed and streams of particles are crossing it." width="1000" height="1000"><span class="lbl"><b>02</b>Gravity pulls everything into the core.</span><span class="t">t = 1.2 · zoomed in</span></div>
+  </div>
+  <div class="panel wide">
+    <img src="../assets/story/collapse_t04.00.png" alt="Snapshot at t = 4.0: a compact core surrounded by a wide spray of escaping particles." width="2000" height="860">
+    <span class="lbl"><b>03</b>It bounces, and throws about a quarter of its mass into space.</span>
+    <span class="t">t = 4.0</span>
+  </div>
+</section>
+<div class="poster-foot">
+  <p class="shout">Every point feels the pull of every other.</p>
+  <p class="cap">These are not illustrations. Each image is a histogram of the 100,000 simulated particle positions, projected onto a plane, straight from the GPU run&rsquo;s snapshots. The red arrows are the only thing drawn by hand.</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>10<sup style="font-size:.5em">10</sup></b><span>gravitational interactions in every time step</span></div>
+  <div class="stat"><b class="red">24×</b><span>first GPU kernel vs a 13-thread CPU</span></div>
+  <div class="stat"><b>1,244</b><span>billion interactions per second, best kernel</span></div>
+  <div class="stat"><b>121</b><span>full simulation steps per second at N = 100,000</span></div>
+</div>
+
+<article id="story">
+
+<p class="lead">Ten billion. That is how many gravitational pulls a computer has to work out to move 100,000 particles forward by one tick of time. Every particle pulls on every other one, so the work grows with the square of the number of particles. Double the particles and you quadruple the work.</p>
+
+<p>That makes the N-body problem a perfect teacher. The physics fits on one line, the arithmetic is simple, and yet making it fast on a GPU runs straight into everything that matters about GPUs: memory, parallelism, compilers, floating-point rounding and power limits. I spent four days on it, ran nine measured stages (E00 to E08) and logged every attempt, including the ones that failed. This is what I found.</p>
+
+<p>One rule shaped all of it: <strong>a fast number is worthless until you know it is right.</strong> Every GPU result here is checked against a slow, careful double-precision (FP64) version that runs on the CPU, and every number on this page comes from a raw file you can open.</p>
+
+<h2><span class="n">01</span>The problem in one line</h2>
+
+<p>Each particle accelerates toward every other particle, more strongly the closer it is:</p>
+
+<div class="eq">a<sub>i</sub> = Σ<sub>j≠i</sub> m<sub>j</sub> (r<sub>j</sub> − r<sub>i</sub>) / ( |r<sub>j</sub> − r<sub>i</sub>|² + ε² )<sup>3/2</sup></div>
+
+<p>The small ε is called <em>softening</em>. Without it, two particles that pass very close would feel a near-infinite pull and fly apart. With it, the force stays finite. Keep that ε in mind: it turns out to matter twice later in the story.</p>
+
+<p>Move every particle a little, recompute all the forces, and repeat. That loop is the whole simulation. The hard part is that the force step is ten billion of those little calculations at N = 100,000, and it has to run thousands of times.</p>
+
+<h2><span class="n">02</span>The first attempt: 24× faster, and not where you'd expect</h2>
+
+<p>The simplest GPU version gives each particle its own thread. Each thread walks through all 100,000 other particles and adds up their pulls. No cleverness at all. For comparison, I wrote a CPU version that uses all 13 CPU threads my container was allowed, plus SIMD vector instructions, which is a fair fight rather than a strawman single-thread loop.</p>
+
+<figure class="chartfig">
+  <p class="fig-h">The naive GPU kernel pulls away once there is enough work</p>
+  <p class="fig-s">Force calculations per second, higher is better. Hover a point for the exact value.</p>
+  {{CHART_BASELINE}}
+  <figcaption>Stage E00. GPU: median of 30 timed launches after 5 warm-ups, FP32, block size 256. CPU: FP32, OpenMP + SIMD, 13 threads. <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e00/summary.md">Raw data</a></figcaption>
+</figure>
+
+<p>At 100,000 particles the GPU is <strong>24× faster</strong>. But look at the left side of the chart: with 1,024 particles the GPU is no faster than the CPU at all. One thread per particle means only 1,024 threads, and this GPU has 82 multiprocessors that each want many hundreds. Most of the chip sits idle. Remember that too; it comes back in chapter 06.</p>
+
+<p>There was a second surprise. The CPU answer was about <strong>8× more accurate</strong> than the GPU answer, even though both used 32-bit floats. The CPU&rsquo;s vector instructions split the sum into eight lanes, so each partial sum stays smaller and loses less to rounding. The GPU added everything into one long running total. That is the seed of chapter 05.</p>
+
+<h2><span class="n">03</span>The optimization that made it slower</h2>
+
+<p>Every GPU tutorial on N-body says the same thing: don&rsquo;t make each thread read every particle from slow global memory. Instead, let a block of threads load a <em>tile</em> of particles into fast on-chip shared memory once, and have all of them reuse it. I implemented exactly that.</p>
+
+<p>It was slower. At every size I tested, the tiled kernel lost to the naive one, by up to 36%. A replicate run reproduced every ratio.</p>
+
+<p>The tempting conclusion is &ldquo;tiling doesn&rsquo;t help on this GPU.&rdquo; Instead I looked for what else differed, and found this line, copied from the naive kernel into the tiled one:</p>
+
+<pre><code><span class="c">// skip the particle's pull on itself</span>
+for (int j = 0; j &lt; tile_size; ++j) {
+    <span class="hl">if (i == j) continue;</span>
+    float dx = tile[j].x - me.x;
+    ...
+}</code></pre>
+
+<p>Here is where softening matters the first time. With ε in the formula, a particle&rsquo;s pull on itself is exactly zero: the distance is zero, so the numerator is zero. The check is unnecessary. So I ran a controlled experiment, four kernels in a 2×2 grid, with and without tiles and with and without the check. All four give bit-for-bit identical forces.</p>
+
+<figure class="chartfig">
+  <p class="fig-h">Delete one line, then flip one flag</p>
+  <p class="fig-s">Billions of interactions per second at N = 100,000. Hover a bar for the time per force evaluation.</p>
+  {{CHART_LADDER}}
+  <figcaption>{{LADDER_NOTE}} Ranges and all sizes: <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e02/summary.md">E02</a>, <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e04/summary.md">E04</a>.</figcaption>
+</figure>
+
+<p>Without the check, tiling is <strong>1.33× faster</strong> at 100,000 particles and up to 3.1× faster at 8,192. The naive kernel barely notices the check, so the culprit had to be how the check interacts with tiling.</p>
+
+<p>The compiled machine code (SASS) showed why. In the naive kernel the compiler had quietly split the loop around <code>i</code>, so its hot loop never tested <code>i == j</code>; it issued four loads together and overlapped the arithmetic of four interactions. Inside a tile it couldn&rsquo;t do that. It wrapped each of the four unrolled interactions in its own branch and ran them one after another: 23.75 instructions per interaction instead of 19.25.</p>
+
+<blockquote class="pull">The optimization worked all along. One harmless-looking line was hiding it.</blockquote>
+
+<h2><span class="n">04</span>A one-flag speedup, and where it would be wrong</h2>
+
+<p>Softening matters the second time here. On the GPU, the fast reciprocal square root carries a small guard for &ldquo;subnormal&rdquo; inputs, numbers so tiny they need special handling. With softening, the squared distance can never be smaller than ε² = 0.0004, which is about 10<sup>34</sup> times larger than the smallest normal float. The guard is dead code.</p>
+
+<p>The compiler flag <code>-ftz=true</code> (&ldquo;flush to zero&rdquo;) removes it. Nothing else changes: no fast-math, same source code. Instructions per interaction drop from 19.25 to 16.25. The result is the fastest force kernel in the whole experiment: <strong>1,244 billion interactions per second</strong>, and the forces stay bit-for-bit identical across all 2.8 million compared values.</p>
+
+<p>Why not the full 16% that the instruction count promises? At large N the board hits its 200-watt power limit, and the faster kernel runs at a 3.8% lower clock for the same power. Per clock cycle the gain is about 1.20×; on the wall clock it is 1.16×.</p>
+
+<div class="box">
+  <h3>When not to do this</h3>
+  <p>Flush-to-zero affects every 32-bit float operation, not just the square root. In this experiment&rsquo;s dimensionless units it is safe. But I built test cases to see where it breaks: two unit masses 10<sup>13</sup> apart get a force of exactly zero instead of 10<sup>−26</sup>. In real physical units, the far field of a simulation could silently vanish. A compiler flag is part of the physics.</p>
+</div>
+
+<h2><span class="n">05</span>Eight times more accurate for 1.5% more time</h2>
+
+<p>Back to the accuracy surprise from chapter 02. Each GPU thread adds up 100,000 tiny pulls into one running total. As the total grows, each new pull gets rounded at the scale of the total, and small pulls lose digits. The fix is old and simple: keep K separate partial sums and add them at the end.</p>
+
+<figure class="chartfig">
+  <p class="fig-h">The error falls almost exactly as 1/K</p>
+  <p class="fig-s">Force error against the FP64 reference at N = 100,000, and the extra time each K costs.</p>
+  {{CHART_ACCURACY}}
+  <figcaption>Stage E05, tiled FTZ kernel, block 256, uniform cloud. Time costs are ranges over block sizes at N = 100,000. <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e05/summary.md">Raw data</a></figcaption>
+</figure>
+
+<p>The most striking test case was two star clusters far apart. With one running sum, the thousands of tiny pulls from the distant cluster each fall below the rounding step of the big total and are simply lost, giving 37× the usual error. With eight partial sums, that error drops 44-fold.</p>
+
+<p>What I expected but didn&rsquo;t get was speed. In theory K independent sums give the hardware more independent work to overlap. In practice, the compiler&rsquo;s loop unrolling already supplied plenty, and more accumulators never made a single configuration faster. That turned out to be useful: accuracy you can buy for 1.5% is accuracy you should usually take.</p>
+
+<h2><span class="n">06</span>When the GPU is too big for the problem</h2>
+
+<p>Chapter 02 left a gap: at small N the GPU sits mostly idle. 1,024 particles with one thread each fill only 4 blocks on a chip with 82 multiprocessors. So in stage E06 I gave each particle a team of up to 32 threads. Each thread sums every 32nd source particle, and a few warp-shuffle instructions combine the partial sums at the end.</p>
+
+<figure class="chartfig">
+  <p class="fig-h">More threads per particle win big, but only while the GPU is starving</p>
+  <p class="fig-s">Best team-per-particle kernel vs the best one-thread-per-particle kernel, at each N.</p>
+  {{CHART_COOP}}
+  <figcaption>Stage E06, best configuration over block sizes and team sizes P = 2–32; median of three interleaved repeats. <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e06/summary.md">Raw data</a></figcaption>
+</figure>
+
+<p>At 1,024 to 4,096 particles the team kernels are <strong>2.7–3.3× faster</strong>. At 2,048 particles, power draw rose from 77 W to the 200 W cap: the chip was finally doing work. From about 16,384 particles up, one thread per particle already fills the GPU, and the extra coordination only costs. There is a bonus, too: 32 threads per particle means 32 partial sums, so the force error falls 29-fold for free.</p>
+
+<h2><span class="n">07</span>Running the universe</h2>
+
+<p>Fast forces are only half a simulation. In stage E07 the whole thing runs on the GPU: positions and velocities never leave it except for snapshots. Time advances with the <em>leapfrog</em> scheme (kick, drift, kick), which is known for tracking energy well over long runs. At 100,000 particles it does <strong>121 full steps per second</strong>, with 99.9% of each step spent in the force calculation.</p>
+
+<p>The first test is a <em>Plummer sphere</em>, a textbook star cluster that should sit still in equilibrium forever. It did: after 10 time units its mass radii moved by less than 1%.</p>
+
+<figure class="imgfig">
+  <div class="row2">
+    <div class="panel dark sq"><img src="../assets/story/plummer_t00.00_dark.png" alt="Plummer star cluster of 100,000 particles at t = 0." width="1000" height="1000" loading="lazy"><span class="t">t = 0</span></div>
+    <div class="panel dark sq"><img src="../assets/story/plummer_t10.00_dark.png" alt="The same cluster at t = 10, visually unchanged." width="1000" height="1000" loading="lazy"><span class="t">t = 10</span></div>
+  </div>
+  <figcaption>Simulation data: a Plummer cluster, N = 100,000, before and after 2,000 steps. Nothing should change, and nothing does (virial ratio 0.993–1.001).</figcaption>
+</figure>
+
+<p>The second test is the dramatic one at the top of this page: a cold, motionless ball let go all at once. It follows the exact free-fall solution within 0.7% until the shells cross, is most compressed at about 1.1 free-fall times, then bounces and flings out 21–28% of its mass. That figure agrees with published cold-collapse studies.</p>
+
+<figure class="imgfig">
+  <video controls preload="none" playsinline poster="../assets/e07_collapse_poster.png">
+    <source src="../assets/e07_collapse_100k.mp4" type="video/mp4">
+  </video>
+  <figcaption>Simulation data: the full cold collapse, N = 100,000, rendered from 201 snapshots (colour shows projected density).</figcaption>
+</figure>
+
+<p>Then I asked the question this whole detour into accuracy was for: does a more accurate force give a better simulation?</p>
+
+<figure class="chartfig">
+  <p class="fig-h">Force accuracy fixes momentum, not energy</p>
+  <p class="fig-s">Conservation errors in the N = 100,000 cold collapse (time step 0.001) for three force kernels. Shorter is better.</p>
+  {{CHART_CONSERVATION}}
+  <figcaption>Stage E07. Energy: maximum relative energy error over the run. Momentum: drift of total momentum, normalized. <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e07/summary.md">Raw data</a></figcaption>
+</figure>
+
+<p>Energy didn&rsquo;t care. It is set almost entirely by the size of the time step: halve the step and the energy error falls about four-fold, whatever the force kernel. Momentum is the opposite. With perfectly equal and opposite pair forces it would be conserved exactly, so its drift is a direct read-out of force rounding. There, the accurate kernels are 10× and 100× better.</p>
+
+<blockquote class="pull">For energy, choose your time step. For momentum, choose how you add.</blockquote>
+
+<h2><span class="n">08</span>Against NVIDIA&rsquo;s own code</h2>
+
+<p>It is easy to look fast when you only compare against yourself. So the last stage compared everything with NVIDIA&rsquo;s official CUDA Samples N-body code, built unmodified, then copied verbatim into my test harness so both ran on the same particles, softening and timing.</p>
+
+<figure class="chartfig">
+  <p class="fig-h">At large N the difference is one compiler flag</p>
+  <p class="fig-s">Force-only throughput, best block size for each code.</p>
+  {{CHART_NVIDIA}}
+  <details><summary>Show as a table</summary>{{TABLE_NVIDIA}}</details>
+  <figcaption>Stage E08, median of three interleaved repeats. NVIDIA CUDA Samples nbody, BSD 3-Clause licence. <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/results/e08/summary.md">Raw data</a></figcaption>
+</figure>
+
+<p>At first my kernel looked about 10% faster than NVIDIA&rsquo;s at large N. The compiled code explained it: NVIDIA&rsquo;s build keeps the subnormal guard that flush-to-zero removes. <strong>Compiled with the same flag, NVIDIA&rsquo;s kernel is 2–3% faster than mine.</strong> NVIDIA documented this flag&rsquo;s effect on N-body back in 2013. I didn&rsquo;t beat their design; I matched it and set a flag they don&rsquo;t set by default.</p>
+
+<p>At small N the team-per-particle kernels are 1.7–3.8× faster than NVIDIA&rsquo;s sample. That idea isn&rsquo;t new either: <em>GPU Gems 3</em> described splitting each particle across several threads in 2007, and mine is a warp-shuffle variant of it. And for a whole time step at 256 particles, NVIDIA&rsquo;s single fused kernel is 1.7× faster than my three-launch step, because at that size kernel launches, not forces, set the time.</p>
+
+<h2><span class="n">09</span>What I&rsquo;d tell myself four days ago</h2>
+
+<ol class="lessons">
+  <li><strong>A negative result is a clue, not a verdict.</strong> &ldquo;Tiling is slower&rdquo; was true and misleading. The real answer was one line away.</li>
+  <li><strong>Read what the compiler actually produced.</strong> Both the hidden branch and the flush-to-zero gain were invisible in the source code and obvious in the machine code.</li>
+  <li><strong>Precision is a design choice, not a constant.</strong> How you add numbers changed the error 8–29× at almost no cost. Which error matters depends on the physics: energy and momentum responded to different things.</li>
+  <li><strong>Write predictions down before running anything.</strong> I logged a dozen predictions that failed, including that I&rsquo;d be on par with NVIDIA at large N. The failures taught more than the hits.</li>
+  <li><strong>Compare against the strongest baseline you can find,</strong> under the same conditions, and report it when it wins.</li>
+</ol>
+
+<div class="box">
+  <h3>Limits of this work</h3>
+  <ul>
+    <li><strong>One GPU, one machine:</strong> an RTX PRO 4500 Blackwell (sm_120) in a rented cloud container, power-capped at 200 W. Other GPUs will behave differently.</li>
+    <li><strong>No hardware counters.</strong> The host restricts GPU performance counters to administrators, and I didn&rsquo;t bypass that. The explanation that the kernels are limited by memory latency is supported by microbenchmarks and compiled code, but it is still a hypothesis.</li>
+    <li><strong>Direct summation only.</strong> Real astrophysics codes use tree or multipole methods to avoid the N² cost. This experiment is about making the N² kernel fast and correct, not about the best algorithm.</li>
+    <li><strong>Toy initial conditions</strong> in dimensionless units, with 32-bit forces. Flush-to-zero would not be safe in physical units.</li>
+    <li><strong>Reproducibility:</strong> a clean rebuild reproduced every recorded state hash and all 201 snapshot files bit for bit, and every table and plot byte for byte. Speed reproduced within 0.4% at 14 of 15 points.</li>
+  </ul>
+</div>
+
+</article>
+
+<footer class="endnote">
+  <div class="rule"><span>Azamat Ryskulbekov</span><span>03</span></div>
+  <div class="links">
+    <a href="../">Full lab notes<span>Every stage, protocol, table and failed prediction</span></a>
+    <a href="https://github.com/llmaza/llmaza.github.io/blob/main/cuda/cosmos/experiments/03-nbody/EXPERIMENT.md">Research notebook<span>EXPERIMENT.md, written before and during each run</span></a>
+    <a href="https://github.com/llmaza/llmaza.github.io/tree/main/cuda/cosmos/experiments/03-nbody/results">Raw results<span>Benchmarks, telemetry, compiler output, summaries</span></a>
+    <a href="https://github.com/llmaza/llmaza.github.io/tree/main/cuda/cosmos/experiments/03-nbody/src">Source code<span>CUDA kernels, FP64 reference and tests</span></a>
+  </div>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+<script>
+(() => {
+  const tip = document.getElementById('tip');
+  document.addEventListener('pointerover', e => {
+    const t = e.target.closest('[data-tip]'); if (!t) return;
+    const [h, ...rest] = t.dataset.tip.split(' | ');
+    tip.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = h; tip.appendChild(b);
+    rest.forEach(r => { tip.appendChild(document.createElement('br')); tip.appendChild(document.createTextNode(r)); });
+    tip.style.opacity = 1;
+  });
+  document.addEventListener('pointermove', e => {
+    if (!e.target.closest('[data-tip]')) { tip.style.opacity = 0; return; }
+    const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px'; tip.style.top = (e.clientY + 16) + 'px';
+  });
+  const bar = document.getElementById('progress');
+  const upd = () => { const h = document.documentElement; bar.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; };
+  addEventListener('scroll', upd, { passive: true }); upd();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+naive64   N=  1024 kernel median 0.0541 ms p05 0.0538 p95 0.0572  e2e 0.0651 ms  19.36 Ginter/s  regs=40 smem=0 occ=1.00
+naive128  N=  1024 kernel median 0.0540 ms p05 0.0536 p95 0.0573  e2e 0.0653 ms  19.38 Ginter/s  regs=40 smem=0 occ=1.00
+naive256  N=  1024 kernel median 0.0521 ms p05 0.0519 p95 0.0539  e2e 0.0650 ms  20.11 Ginter/s  regs=40 smem=0 occ=1.00
+tiled64   N=  1024 kernel median 0.0609 ms p05 0.0600 p95 0.0642  e2e 0.0705 ms  17.20 Ginter/s  regs=25 smem=1024 occ=1.00
+tiled128  N=  1024 kernel median 0.0594 ms p05 0.0581 p95 0.0602  e2e 0.0689 ms  17.62 Ginter/s  regs=25 smem=2048 occ=1.00
+tiled256  N=  1024 kernel median 0.0602 ms p05 0.0599 p95 0.0611  e2e 0.0688 ms  17.41 Ginter/s  regs=25 smem=4096 occ=1.00
+Collecting data...
+Generating '/tmp/nsys-report-fa46.qdstrm'
+[1/1] [0%                          ] e01_n1024.nsys-rep[1/1] [0%                          ] e01_n1024.nsys-rep[1/1] [===========51%              ] e01_n1024.nsys-rep[1/1] [========================100%] e01_n1024.nsys-rep[1/1] [========================100%] e01_n1024.nsys-rep
+Generated:
+	/workspace/cosmos-exp03/results/e01/nsys/e01_n1024.nsys-rep

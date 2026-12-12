@@ -1,0 +1,41 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main3k64I6float4EEvP7double4PKT_id' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main3k64I6float4EEvP7double4PKT_id
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers
+ptxas info    : Compile time = 3.972 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main3k64I7double4EEvPS1_PKT_id' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main3k64I7double4EEvPS1_PKT_id
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 20 registers, used 0 barriers
+ptxas info    : Compile time = 1.698 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main4kd64I6float4EEvP7double4S3_PKT_PS1_idd' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main4kd64I6float4EEvP7double4S3_PKT_PS1_idd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers
+ptxas info    : Compile time = 2.305 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main4kd64I7double4EEvPS1_S2_PKT_P6float4idd' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main4kd64I7double4EEvPS1_S2_PKT_P6float4idd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, used 0 barriers
+ptxas info    : Compile time = 1.818 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main3k32EP6float4PKS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main3k32EP6float4PKS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers
+ptxas info    : Compile time = 1.652 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main4kd32EP6float4S1_PKS0_iff' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main4kd32EP6float4S1_PKS0_iff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers
+ptxas info    : Compile time = 1.754 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main6to_f64EPK6float4P7double4i' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main6to_f64EPK6float4P7double4i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers
+ptxas info    : Compile time = 1.198 ms
+ptxas info    : Compiling entry function '_ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main9force_f64EPK7double4PS0_id' for 'sm_120'
+ptxas info    : Function properties for _ZN39_GLOBAL__N__697f3a14_10_e07_sim_cu_main9force_f64EPK7double4PS0_id
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 46 registers, used 1 barriers, 8192 bytes smem
+ptxas info    : Compile time = 26.933 ms

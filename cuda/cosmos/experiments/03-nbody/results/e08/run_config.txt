@@ -1,0 +1,6 @@
+OMP_NUM_THREADS=13
+force configs=e00:256,t_e04:64,t_e04:128,t_e04:256,t_e04d:256,t_k8u16:256,ct_p16:256,cn_p32:128,cn_p16:128,cn_p8:64,cn_p32:256,nv:64,nv:128,nv:256,nv_ftz:256
+step configs=kdk:e00:256,kdk:t_e04:128,kdk:t_e04:256,kdk:t_k8u16:256,kdk:ct_p16:256,kdk:cn_p32:128,kdk:cn_p16:128,kdk:cn_p8:64,kdk:cn_p32:256,kdk:nv:256,nvfused:64,nvfused:128,nvfused:256,nvfusedftz:256
+force: cube seed 42, warmup 5 reps 30 interleaved+rotated per N; plummer seed 1 accuracy only
+step: plummer seed 1, dt 0.005, 5 rounds per repeat, steps per round clamp(4e11/N^2, 20, 5000)
+repeats=3 each after a 10s soak; config order rotated by 5 per repeat

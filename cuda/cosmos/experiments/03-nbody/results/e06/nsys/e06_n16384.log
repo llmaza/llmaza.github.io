@@ -1,0 +1,53 @@
+cn_p1_b64   N= 16384 kernel median 0.8028 ms p05 0.7952 p95 0.8195  e2e 0.8257 ms  334.35 Ginter/s  regs=40 smem=0 occ=1.00
+cn_p1_b128  N= 16384 kernel median 0.8093 ms p05 0.8033 p95 0.8205  e2e 0.8381 ms  331.66 Ginter/s  regs=40 smem=0 occ=1.00
+cn_p1_b256  N= 16384 kernel median 0.8104 ms p05 0.8025 p95 0.8356  e2e 0.8374 ms  331.20 Ginter/s  regs=40 smem=0 occ=1.00
+cn_p2_b64   N= 16384 kernel median 0.4273 ms p05 0.4207 p95 0.4651  e2e 0.4554 ms  628.11 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p2_b128  N= 16384 kernel median 0.4281 ms p05 0.4239 p95 0.4494  e2e 0.4558 ms  626.98 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p2_b256  N= 16384 kernel median 0.4247 ms p05 0.4188 p95 0.4340  e2e 0.4541 ms  632.04 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p4_b64   N= 16384 kernel median 0.2684 ms p05 0.2616 p95 0.3013  e2e 0.2974 ms  1000.13 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p4_b128  N= 16384 kernel median 0.2766 ms p05 0.2700 p95 0.3290  e2e 0.3031 ms  970.51 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p4_b256  N= 16384 kernel median 0.3005 ms p05 0.2942 p95 0.3251  e2e 0.3277 ms  893.16 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p8_b64   N= 16384 kernel median 0.3815 ms p05 0.3763 p95 0.4189  e2e 0.4060 ms  703.61 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p8_b128  N= 16384 kernel median 0.3778 ms p05 0.3664 p95 0.4016  e2e 0.4030 ms  710.43 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p8_b256  N= 16384 kernel median 0.3883 ms p05 0.3798 p95 0.3999  e2e 0.4154 ms  691.23 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p16_b64  N= 16384 kernel median 0.2899 ms p05 0.2829 p95 0.2994  e2e 0.3153 ms  926.04 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p16_b128 N= 16384 kernel median 0.2877 ms p05 0.2794 p95 0.2933  e2e 0.3151 ms  933.10 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p16_b256 N= 16384 kernel median 0.2975 ms p05 0.2925 p95 0.3078  e2e 0.3247 ms  902.33 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p32_b64  N= 16384 kernel median 0.2774 ms p05 0.2698 p95 0.3088  e2e 0.2996 ms  967.49 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p32_b128 N= 16384 kernel median 0.2672 ms p05 0.2616 p95 0.2734  e2e 0.2978 ms  1004.44 Ginter/s  regs=36 smem=0 occ=1.00
+cn_p32_b256 N= 16384 kernel median 0.2628 ms p05 0.2580 p95 0.2699  e2e 0.2935 ms  1021.57 Ginter/s  regs=36 smem=0 occ=1.00
+ct_p1_b64   N= 16384 kernel median 0.3515 ms p05 0.3442 p95 0.3545  e2e 0.3688 ms  763.56 Ginter/s  regs=38 smem=1024 occ=1.00
+ct_p1_b128  N= 16384 kernel median 0.3094 ms p05 0.3024 p95 0.3341  e2e 0.3349 ms  867.57 Ginter/s  regs=38 smem=2048 occ=1.00
+ct_p1_b256  N= 16384 kernel median 0.2898 ms p05 0.2832 p95 0.2950  e2e 0.3164 ms  926.09 Ginter/s  regs=38 smem=4096 occ=1.00
+ct_p2_b64   N= 16384 kernel median 0.3143 ms p05 0.3042 p95 0.3284  e2e 0.3370 ms  854.10 Ginter/s  regs=40 smem=1024 occ=1.00
+ct_p2_b128  N= 16384 kernel median 0.3050 ms p05 0.2973 p95 0.3111  e2e 0.3315 ms  879.99 Ginter/s  regs=40 smem=2048 occ=1.00
+ct_p2_b256  N= 16384 kernel median 0.2864 ms p05 0.2792 p95 0.2981  e2e 0.3110 ms  937.11 Ginter/s  regs=40 smem=4096 occ=1.00
+ct_p4_b64   N= 16384 kernel median 0.3153 ms p05 0.3052 p95 0.3207  e2e 0.3387 ms  851.24 Ginter/s  regs=40 smem=1024 occ=1.00
+ct_p4_b128  N= 16384 kernel median 0.2896 ms p05 0.2829 p95 0.3059  e2e 0.3153 ms  926.76 Ginter/s  regs=40 smem=2048 occ=1.00
+ct_p4_b256  N= 16384 kernel median 0.3000 ms p05 0.2926 p95 0.3222  e2e 0.3253 ms  894.68 Ginter/s  regs=40 smem=4096 occ=1.00
+ct_p8_b64   N= 16384 kernel median 0.3869 ms p05 0.3806 p95 0.4036  e2e 0.4108 ms  693.75 Ginter/s  regs=40 smem=1024 occ=1.00
+ct_p8_b128  N= 16384 kernel median 0.3230 ms p05 0.3183 p95 0.3295  e2e 0.3488 ms  830.92 Ginter/s  regs=40 smem=2048 occ=1.00
+ct_p8_b256  N= 16384 kernel median 0.2865 ms p05 0.2793 p95 0.2947  e2e 0.3081 ms  936.75 Ginter/s  regs=40 smem=4096 occ=1.00
+ct_p16_b64  N= 16384 kernel median 0.3997 ms p05 0.3934 p95 0.4066  e2e 0.4253 ms  671.48 Ginter/s  regs=40 smem=1024 occ=1.00
+ct_p16_b128 N= 16384 kernel median 0.3067 ms p05 0.3035 p95 0.3174  e2e 0.3411 ms  875.26 Ginter/s  regs=40 smem=2048 occ=1.00
+ct_p16_b256 N= 16384 kernel median 0.2767 ms p05 0.2736 p95 0.2807  e2e 0.3081 ms  970.23 Ginter/s  regs=40 smem=4096 occ=1.00
+ct_p32_b64  N= 16384 kernel median 0.5956 ms p05 0.5871 p95 0.6061  e2e 0.6222 ms  450.67 Ginter/s  regs=40 smem=1024 occ=1.00
+ct_p32_b128 N= 16384 kernel median 0.3800 ms p05 0.3746 p95 0.3898  e2e 0.4056 ms  706.37 Ginter/s  regs=40 smem=2048 occ=1.00
+ct_p32_b256 N= 16384 kernel median 0.3109 ms p05 0.3064 p95 0.3205  e2e 0.3349 ms  863.24 Ginter/s  regs=40 smem=4096 occ=1.00
+t_e04_b64   N= 16384 kernel median 0.3398 ms p05 0.3350 p95 0.3488  e2e 0.3585 ms  789.84 Ginter/s  regs=40 smem=1024 occ=1.00
+t_e04_b128  N= 16384 kernel median 0.3040 ms p05 0.3010 p95 0.3247  e2e 0.3325 ms  882.96 Ginter/s  regs=40 smem=2048 occ=1.00
+t_e04_b256  N= 16384 kernel median 0.2881 ms p05 0.2833 p95 0.3002  e2e 0.3180 ms  931.75 Ginter/s  regs=40 smem=4096 occ=1.00
+n_e04_b64   N= 16384 kernel median 0.8288 ms p05 0.8229 p95 0.8380  e2e 0.8529 ms  323.85 Ginter/s  regs=40 smem=0 occ=1.00
+n_e04_b128  N= 16384 kernel median 0.8398 ms p05 0.8330 p95 0.8558  e2e 0.8664 ms  319.61 Ginter/s  regs=40 smem=0 occ=1.00
+n_e04_b256  N= 16384 kernel median 0.8414 ms p05 0.8345 p95 0.8740  e2e 0.8640 ms  319.00 Ginter/s  regs=40 smem=0 occ=1.00
+t_k8u16_b64 N= 16384 kernel median 0.3829 ms p05 0.3692 p95 0.3993  e2e 0.3980 ms  701.08 Ginter/s  regs=56 smem=1024 occ=0.75
+t_k8u16_b128 N= 16384 kernel median 0.3293 ms p05 0.3211 p95 0.3382  e2e 0.3532 ms  815.21 Ginter/s  regs=56 smem=2048 occ=0.75
+t_k8u16_b256 N= 16384 kernel median 0.2983 ms p05 0.2926 p95 0.3088  e2e 0.3240 ms  899.82 Ginter/s  regs=56 smem=4096 occ=0.67
+t_k2u16_b256 N= 16384 kernel median 0.2848 ms p05 0.2780 p95 0.3044  e2e 0.3118 ms  942.32 Ginter/s  regs=40 smem=4096 occ=1.00
+t_k4u16_b256 N= 16384 kernel median 0.3170 ms p05 0.3132 p95 0.3349  e2e 0.3454 ms  846.77 Ginter/s  regs=40 smem=4096 occ=1.00
+t_k16u16_b256 N= 16384 kernel median 0.3626 ms p05 0.3578 p95 0.3727  e2e 0.3847 ms  740.31 Ginter/s  regs=72 smem=4096 occ=0.50
+Collecting data...
+Generating '/tmp/nsys-report-6530.qdstrm'
+[1/1] [0%                          ] e06_n16384.nsys-rep[1/1] [0%                          ] e06_n16384.nsys-rep[1/1] [===========50%              ] e06_n16384.nsys-rep[1/1] [========================100%] e06_n16384.nsys-rep[1/1] [========================100%] e06_n16384.nsys-rep
+Generated:
+	/workspace/cosmos-exp03/results/e06/nsys/e06_n16384.nsys-rep

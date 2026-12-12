@@ -1,0 +1,4 @@
+========= COMPUTE-SANITIZER
+random   ws=     16384 nodes=      128  last-op median 2437.2 cycles/load
+random   ws=   1048576 nodes=     8192  last-op median 2706.8 cycles/load
+========= ERROR SUMMARY: 0 errors

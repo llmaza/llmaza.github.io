@@ -1,0 +1,3 @@
+kernels: nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler -O3 -march=native -fopenmp -ftz=true -Xptxas -v -c src/e05_kernels.cu
+harness: nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler -O3 -march=native -fopenmp -c src/e05_acc.cu
+link:    nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler -O3 -march=native -fopenmp *.o -o build/e05_acc -lgomp

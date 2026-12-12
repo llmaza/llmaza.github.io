@@ -1,0 +1,6 @@
+========= COMPUTE-SANITIZER
+stream N=  1024 step= 16B after_flush  pass1 2852.5  pass2 2458.7 cycles/load (median)
+stream N=  1024 step= 16B back_to_back pass1 2604.6  pass2 2458.7 cycles/load (median)
+stream N=  1024 step=128B after_flush  pass1 3306.4  pass2 2458.6 cycles/load (median)
+stream N=  1024 step=128B back_to_back pass1 2782.1  pass2 2458.6 cycles/load (median)
+========= ERROR SUMMARY: 0 errors

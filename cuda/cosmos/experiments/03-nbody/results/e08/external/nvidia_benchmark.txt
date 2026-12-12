@@ -1,0 +1,282 @@
+## tag=rep1 n=256 iterations=20000 args=-blockSize=256
+256 bodies, total time for 20000 iterations: 103.743 ms
+= 12.634 billion interactions per second
+= 252.685 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=256 iterations=20000 args=-blockSize=128
+256 bodies, total time for 20000 iterations: 86.401 ms
+= 15.170 billion interactions per second
+= 303.404 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=512 iterations=20000 args=-blockSize=256
+512 bodies, total time for 20000 iterations: 186.976 ms
+= 28.040 billion interactions per second
+= 560.808 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=512 iterations=20000 args=-blockSize=128
+512 bodies, total time for 20000 iterations: 153.504 ms
+= 34.155 billion interactions per second
+= 683.092 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=1024 iterations=20000 args=-blockSize=256
+1024 bodies, total time for 20000 iterations: 354.084 ms
+= 59.228 billion interactions per second
+= 1184.551 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=1024 iterations=20000 args=-blockSize=128
+1024 bodies, total time for 20000 iterations: 288.299 ms
+= 72.742 billion interactions per second
+= 1454.845 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=2048 iterations=20000 args=-blockSize=256
+2048 bodies, total time for 20000 iterations: 687.933 ms
+= 121.939 billion interactions per second
+= 2438.785 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=2048 iterations=20000 args=-blockSize=128
+2048 bodies, total time for 20000 iterations: 558.065 ms
+= 150.316 billion interactions per second
+= 3006.321 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=4096 iterations=20000 args=-blockSize=256
+4096 bodies, total time for 20000 iterations: 1358.039 ms
+= 247.080 billion interactions per second
+= 4941.600 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=4096 iterations=20000 args=-blockSize=128
+4096 bodies, total time for 20000 iterations: 1099.164 ms
+= 305.272 billion interactions per second
+= 6105.448 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=8192 iterations=5960 args=-blockSize=256
+8192 bodies, total time for 5960 iterations: 810.364 ms
+= 493.567 billion interactions per second
+= 9871.339 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=8192 iterations=5960 args=-blockSize=128
+8192 bodies, total time for 5960 iterations: 660.018 ms
+= 605.997 billion interactions per second
+= 12119.934 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=16384 iterations=1490 args=-blockSize=256
+16384 bodies, total time for 1490 iterations: 436.383 ms
+= 916.555 billion interactions per second
+= 18331.102 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=16384 iterations=1490 args=-blockSize=128
+16384 bodies, total time for 1490 iterations: 454.524 ms
+= 879.973 billion interactions per second
+= 17599.463 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=32768 iterations=373 args=-blockSize=256
+32768 bodies, total time for 373 iterations: 412.623 ms
+= 970.634 billion interactions per second
+= 19412.678 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=32768 iterations=373 args=-blockSize=128
+32768 bodies, total time for 373 iterations: 443.222 ms
+= 903.623 billion interactions per second
+= 18072.464 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=65536 iterations=93 args=-blockSize=256
+65536 bodies, total time for 93 iterations: 406.973 ms
+= 981.469 billion interactions per second
+= 19629.387 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=65536 iterations=93 args=-blockSize=128
+65536 bodies, total time for 93 iterations: 383.110 ms
+= 1042.603 billion interactions per second
+= 20852.069 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=100000 iterations=40 args=-blockSize=256
+Rounding up to the nearest multiple: 100096.
+100096 bodies, total time for 40 iterations: 351.711 ms
+= 1139.481 billion interactions per second
+= 22789.623 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=100000 iterations=40 args=-blockSize=128
+Rounding up to the nearest multiple: 100096.
+100096 bodies, total time for 40 iterations: 362.222 ms
+= 1106.418 billion interactions per second
+= 22128.355 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep1 n=1024 iterations=10 args=-fp64
+1024 bodies, total time for 10 iterations: 9.465 ms
+= 1.108 billion interactions per second
+= 33.236 double-precision GFLOP/s at 30 flops per interaction
+## tag=rep1 n=4096 iterations=10 args=-fp64
+4096 bodies, total time for 10 iterations: 37.806 ms
+= 4.438 billion interactions per second
+= 133.131 double-precision GFLOP/s at 30 flops per interaction
+## tag=rep1 n=16384 iterations=10 args=-fp64
+16384 bodies, total time for 10 iterations: 151.171 ms
+= 17.757 billion interactions per second
+= 532.712 double-precision GFLOP/s at 30 flops per interaction
+## tag=rep2 n=256 iterations=20000 args=-blockSize=256
+256 bodies, total time for 20000 iterations: 103.740 ms
+= 12.635 billion interactions per second
+= 252.693 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=256 iterations=20000 args=-blockSize=128
+256 bodies, total time for 20000 iterations: 86.395 ms
+= 15.171 billion interactions per second
+= 303.424 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=512 iterations=20000 args=-blockSize=256
+512 bodies, total time for 20000 iterations: 186.942 ms
+= 28.045 billion interactions per second
+= 560.909 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=512 iterations=20000 args=-blockSize=128
+512 bodies, total time for 20000 iterations: 153.499 ms
+= 34.156 billion interactions per second
+= 683.114 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=1024 iterations=20000 args=-blockSize=256
+1024 bodies, total time for 20000 iterations: 354.043 ms
+= 59.234 billion interactions per second
+= 1184.688 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=1024 iterations=20000 args=-blockSize=128
+1024 bodies, total time for 20000 iterations: 288.323 ms
+= 72.736 billion interactions per second
+= 1454.726 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=2048 iterations=20000 args=-blockSize=256
+2048 bodies, total time for 20000 iterations: 687.956 ms
+= 121.935 billion interactions per second
+= 2438.705 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=2048 iterations=20000 args=-blockSize=128
+2048 bodies, total time for 20000 iterations: 558.051 ms
+= 150.320 billion interactions per second
+= 3006.393 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=4096 iterations=20000 args=-blockSize=256
+4096 bodies, total time for 20000 iterations: 1357.988 ms
+= 247.089 billion interactions per second
+= 4941.787 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=4096 iterations=20000 args=-blockSize=128
+4096 bodies, total time for 20000 iterations: 1099.203 ms
+= 305.262 billion interactions per second
+= 6105.232 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=8192 iterations=5960 args=-blockSize=256
+8192 bodies, total time for 5960 iterations: 812.149 ms
+= 492.482 billion interactions per second
+= 9849.645 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=8192 iterations=5960 args=-blockSize=128
+8192 bodies, total time for 5960 iterations: 659.893 ms
+= 606.111 billion interactions per second
+= 12122.228 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=16384 iterations=1490 args=-blockSize=256
+16384 bodies, total time for 1490 iterations: 436.360 ms
+= 916.602 billion interactions per second
+= 18332.049 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=16384 iterations=1490 args=-blockSize=128
+16384 bodies, total time for 1490 iterations: 454.354 ms
+= 880.302 billion interactions per second
+= 17606.048 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=32768 iterations=373 args=-blockSize=256
+32768 bodies, total time for 373 iterations: 412.416 ms
+= 971.121 billion interactions per second
+= 19422.414 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=32768 iterations=373 args=-blockSize=128
+32768 bodies, total time for 373 iterations: 443.218 ms
+= 903.632 billion interactions per second
+= 18072.631 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=65536 iterations=93 args=-blockSize=256
+65536 bodies, total time for 93 iterations: 406.953 ms
+= 981.519 billion interactions per second
+= 19630.374 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=65536 iterations=93 args=-blockSize=128
+65536 bodies, total time for 93 iterations: 382.580 ms
+= 1044.049 billion interactions per second
+= 20880.980 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=100000 iterations=40 args=-blockSize=256
+Rounding up to the nearest multiple: 100096.
+100096 bodies, total time for 40 iterations: 351.578 ms
+= 1139.913 billion interactions per second
+= 22798.252 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=100000 iterations=40 args=-blockSize=128
+Rounding up to the nearest multiple: 100096.
+100096 bodies, total time for 40 iterations: 361.890 ms
+= 1107.432 billion interactions per second
+= 22148.641 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep2 n=1024 iterations=10 args=-fp64
+1024 bodies, total time for 10 iterations: 9.465 ms
+= 1.108 billion interactions per second
+= 33.236 double-precision GFLOP/s at 30 flops per interaction
+## tag=rep2 n=4096 iterations=10 args=-fp64
+4096 bodies, total time for 10 iterations: 37.798 ms
+= 4.439 billion interactions per second
+= 133.160 double-precision GFLOP/s at 30 flops per interaction
+## tag=rep2 n=16384 iterations=10 args=-fp64
+16384 bodies, total time for 10 iterations: 151.144 ms
+= 17.760 billion interactions per second
+= 532.806 double-precision GFLOP/s at 30 flops per interaction
+## tag=rep3 n=256 iterations=20000 args=-blockSize=256
+256 bodies, total time for 20000 iterations: 103.736 ms
+= 12.635 billion interactions per second
+= 252.704 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=256 iterations=20000 args=-blockSize=128
+256 bodies, total time for 20000 iterations: 86.394 ms
+= 15.171 billion interactions per second
+= 303.430 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=512 iterations=20000 args=-blockSize=256
+512 bodies, total time for 20000 iterations: 186.971 ms
+= 28.041 billion interactions per second
+= 560.823 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=512 iterations=20000 args=-blockSize=128
+512 bodies, total time for 20000 iterations: 153.499 ms
+= 34.156 billion interactions per second
+= 683.117 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=1024 iterations=20000 args=-blockSize=256
+1024 bodies, total time for 20000 iterations: 353.998 ms
+= 59.242 billion interactions per second
+= 1184.839 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=1024 iterations=20000 args=-blockSize=128
+1024 bodies, total time for 20000 iterations: 288.286 ms
+= 72.746 billion interactions per second
+= 1454.911 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=2048 iterations=20000 args=-blockSize=256
+2048 bodies, total time for 20000 iterations: 687.880 ms
+= 121.949 billion interactions per second
+= 2438.974 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=2048 iterations=20000 args=-blockSize=128
+2048 bodies, total time for 20000 iterations: 558.017 ms
+= 150.329 billion interactions per second
+= 3006.580 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=4096 iterations=20000 args=-blockSize=256
+4096 bodies, total time for 20000 iterations: 1357.914 ms
+= 247.103 billion interactions per second
+= 4942.055 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=4096 iterations=20000 args=-blockSize=128
+4096 bodies, total time for 20000 iterations: 1099.211 ms
+= 305.259 billion interactions per second
+= 6105.187 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=8192 iterations=5960 args=-blockSize=256
+8192 bodies, total time for 5960 iterations: 812.145 ms
+= 492.485 billion interactions per second
+= 9849.694 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=8192 iterations=5960 args=-blockSize=128
+8192 bodies, total time for 5960 iterations: 660.023 ms
+= 605.992 billion interactions per second
+= 12119.839 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=16384 iterations=1490 args=-blockSize=256
+16384 bodies, total time for 1490 iterations: 436.437 ms
+= 916.441 billion interactions per second
+= 18328.823 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=16384 iterations=1490 args=-blockSize=128
+16384 bodies, total time for 1490 iterations: 454.389 ms
+= 880.235 billion interactions per second
+= 17604.698 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=32768 iterations=373 args=-blockSize=256
+32768 bodies, total time for 373 iterations: 412.465 ms
+= 971.005 billion interactions per second
+= 19420.099 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=32768 iterations=373 args=-blockSize=128
+32768 bodies, total time for 373 iterations: 443.007 ms
+= 904.062 billion interactions per second
+= 18081.236 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=65536 iterations=93 args=-blockSize=256
+65536 bodies, total time for 93 iterations: 406.773 ms
+= 981.954 billion interactions per second
+= 19639.072 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=65536 iterations=93 args=-blockSize=128
+65536 bodies, total time for 93 iterations: 382.520 ms
+= 1044.211 billion interactions per second
+= 20884.221 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=100000 iterations=40 args=-blockSize=256
+Rounding up to the nearest multiple: 100096.
+100096 bodies, total time for 40 iterations: 351.646 ms
+= 1139.694 billion interactions per second
+= 22793.871 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=100000 iterations=40 args=-blockSize=128
+Rounding up to the nearest multiple: 100096.
+100096 bodies, total time for 40 iterations: 362.021 ms
+= 1107.031 billion interactions per second
+= 22140.622 single-precision GFLOP/s at 20 flops per interaction
+## tag=rep3 n=1024 iterations=10 args=-fp64
+1024 bodies, total time for 10 iterations: 9.464 ms
+= 1.108 billion interactions per second
+= 33.240 double-precision GFLOP/s at 30 flops per interaction
+## tag=rep3 n=4096 iterations=10 args=-fp64
+4096 bodies, total time for 10 iterations: 37.798 ms
+= 4.439 billion interactions per second
+= 133.160 double-precision GFLOP/s at 30 flops per interaction
+## tag=rep3 n=16384 iterations=10 args=-fp64
+16384 bodies, total time for 10 iterations: 151.146 ms
+= 17.760 billion interactions per second
+= 532.799 double-precision GFLOP/s at 30 flops per interaction

@@ -1,0 +1,6 @@
+e00:     nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler -O3 -march=native -fopenmp -Ibuild -Xptxas -v -c src/e07_e00k.cu
+e05:     nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler -O3 -march=native -fopenmp -ftz=true -Xptxas -v -c src/e05_kernels.cu
+e04d:    nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler -O3 -march=native -fopenmp -Xptxas -v -c src/e04_kernels_default.cu
+e06:     nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler -O3 -march=native -fopenmp -ftz=true -Xptxas -v -c src/e06_kernels.cu
+harness: nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler -O3 -march=native -fopenmp -Xptxas -v -c src/e07_sim.cu
+link:    nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler -O3 -march=native -fopenmp *.o -o build/e07_sim -lgomp

@@ -1,0 +1,1 @@
+nvcc -O3 -std=c++17 -lineinfo -gencode arch=compute_120,code=[sm_120,compute_120] -Xcompiler -O3 -march=native -fopenmp -Xptxas -v src/e02_selfcheck.cu -o build/e02_selfcheck -lgomp

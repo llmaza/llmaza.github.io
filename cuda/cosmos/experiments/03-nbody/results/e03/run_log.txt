@@ -1,0 +1,297 @@
+== rep 1: control 19:59:29
+control done
+== rep 1: shared
+lds32_1thread_random                 median 28.00 cycles/load
+lds32_warp_broadcast_random          median 28.00 cycles/load
+lds32_warp_distinct_conflictfree     median 28.00 cycles/load
+lds128_warp_broadcast_seq_tile256    median 33.88 cycles/load
+lds128_1thread_seq_tile256           median 31.88 cycles/load
+== rep 1: random sweep, default + nc, 1 thread 19:59:29
+random   ws=      4096 nodes=       32  last-op median 38.0 cycles/load
+random   ws=      8192 nodes=       64  last-op median 38.0 cycles/load
+random   ws=     16384 nodes=      128  last-op median 38.0 cycles/load
+random   ws=     24576 nodes=      192  last-op median 38.0 cycles/load
+random   ws=     32768 nodes=      256  last-op median 38.0 cycles/load
+random   ws=     49152 nodes=      384  last-op median 38.0 cycles/load
+random   ws=     65536 nodes=      512  last-op median 38.0 cycles/load
+random   ws=     98304 nodes=      768  last-op median 142.1 cycles/load
+random   ws=    131072 nodes=     1024  last-op median 282.2 cycles/load
+random   ws=    196608 nodes=     1536  last-op median 350.3 cycles/load
+random   ws=    262144 nodes=     2048  last-op median 350.1 cycles/load
+random   ws=    393216 nodes=     3072  last-op median 350.2 cycles/load
+random   ws=    524288 nodes=     4096  last-op median 350.2 cycles/load
+random   ws=    786432 nodes=     6144  last-op median 350.2 cycles/load
+random   ws=   1048576 nodes=     8192  last-op median 350.2 cycles/load
+random   ws=   2097152 nodes=    16384  last-op median 350.2 cycles/load
+random   ws=   4194304 nodes=    32768  last-op median 350.1 cycles/load
+random   ws=   8388608 nodes=    65536  last-op median 350.1 cycles/load
+random   ws=  16777216 nodes=   131072  last-op median 350.1 cycles/load
+random   ws=  25165824 nodes=   196608  last-op median 350.2 cycles/load
+random   ws=  33554432 nodes=   262144  last-op median 350.2 cycles/load
+random   ws=  41943040 nodes=   327680  last-op median 350.3 cycles/load
+random   ws=  50331648 nodes=   393216  last-op median 350.2 cycles/load
+random   ws=  58720256 nodes=   458752  last-op median 350.7 cycles/load
+random   ws=  67108864 nodes=   524288  last-op median 457.3 cycles/load
+random   ws=  83886080 nodes=   655360  last-op median 844.2 cycles/load
+random   ws= 100663296 nodes=   786432  last-op median 844.1 cycles/load
+random   ws= 134217728 nodes=  1048576  last-op median 844.2 cycles/load
+random   ws= 268435456 nodes=  2097152  last-op median 844.4 cycles/load
+random   ws= 536870912 nodes=  4194304  last-op median 849.5 cycles/load
+== rep 1: random sweep, warp broadcast (32 lanes, same address)
+random   ws=     16384 nodes=      128  last-op median 40.0 cycles/load
+random   ws=    262144 nodes=     2048  last-op median 352.2 cycles/load
+random   ws=   4194304 nodes=    32768  last-op median 352.2 cycles/load
+random   ws=  33554432 nodes=   262144  last-op median 352.2 cycles/load
+random   ws= 268435456 nodes=  2097152  last-op median 844.8 cycles/load
+== rep 1: seq / page64k / page2m 19:59:42
+seq      ws=     16384 nodes=      128  last-op median 38.0 cycles/load
+seq      ws=    131072 nodes=     1024  last-op median 350.5 cycles/load
+seq      ws=   1048576 nodes=     8192  last-op median 350.2 cycles/load
+seq      ws=   8388608 nodes=    65536  last-op median 350.2 cycles/load
+seq      ws=  33554432 nodes=   262144  last-op median 350.2 cycles/load
+seq      ws= 134217728 nodes=  1048576  last-op median 845.6 cycles/load
+seq      ws= 536870912 nodes=  4194304  last-op median 846.0 cycles/load
+page64k  ws=   1048576 nodes=       16  last-op median 38.0 cycles/load
+page64k  ws=   4194304 nodes=       64  last-op median 38.0 cycles/load
+page64k  ws=  16777216 nodes=      256  last-op median 57.1 cycles/load
+page64k  ws=  67108864 nodes=     1024  last-op median 282.1 cycles/load
+page64k  ws= 134217728 nodes=     2048  last-op median 350.4 cycles/load
+page64k  ws= 268435456 nodes=     4096  last-op median 350.2 cycles/load
+page64k  ws= 536870912 nodes=     8192  last-op median 355.4 cycles/load
+page2m   ws=   4194304 nodes=        2  last-op median 38.0 cycles/load
+page2m   ws=  16777216 nodes=        8  last-op median 38.0 cycles/load
+page2m   ws=  67108864 nodes=       32  last-op median 38.0 cycles/load
+page2m   ws= 134217728 nodes=       64  last-op median 38.0 cycles/load
+page2m   ws= 268435456 nodes=      128  last-op median 38.0 cycles/load
+page2m   ws= 536870912 nodes=      256  last-op median 38.0 cycles/load
+== rep 1: cache operators 19:59:45
+random   ws=     16384 nodes=      128  last-op median 347.8 cycles/load
+random   ws=    262144 nodes=     2048  last-op median 347.9 cycles/load
+random   ws=   4194304 nodes=    32768  last-op median 347.9 cycles/load
+random   ws=  33554432 nodes=   262144  last-op median 347.8 cycles/load
+random   ws= 268435456 nodes=  2097152  last-op median 840.3 cycles/load
+== rep 1: ILP 19:59:48
+ilp global ws=16384 done
+ilp global ws=4194304 done
+ilp global ws=268435456 done
+ilp shared done
+== rep 1: TLP 19:59:49
+tlp global ws=16384 done
+tlp global ws=8388608 done
+tlp global ws=268435456 done
+tlp shared done
+== rep 1: N-body-like stream 19:59:50
+stream N=  1024 step= 16B after_flush  pass1 453.5  pass2 51.5 cycles/load (median)
+stream N=  1024 step= 16B back_to_back pass1 207.8  pass2 51.5 cycles/load (median)
+stream N=  1024 step=128B after_flush  pass1 858.1  pass2 51.6 cycles/load (median)
+stream N=  1024 step=128B back_to_back pass1 363.7  pass2 51.6 cycles/load (median)
+stream N=  8192 step= 16B after_flush  pass1 455.3  pass2 207.7 cycles/load (median)
+stream N=  8192 step= 16B back_to_back pass1 207.9  pass2 207.7 cycles/load (median)
+stream N=  8192 step=128B after_flush  pass1 855.9  pass2 364.2 cycles/load (median)
+stream N=  8192 step=128B back_to_back pass1 364.7  pass2 364.4 cycles/load (median)
+stream N= 16384 step= 16B after_flush  pass1 454.9  pass2 207.6 cycles/load (median)
+stream N= 16384 step= 16B back_to_back pass1 207.7  pass2 207.6 cycles/load (median)
+stream N= 16384 step=128B after_flush  pass1 855.5  pass2 363.8 cycles/load (median)
+stream N= 16384 step=128B back_to_back pass1 363.6  pass2 363.8 cycles/load (median)
+stream N=100000 step= 16B after_flush  pass1 455.2  pass2 207.6 cycles/load (median)
+stream N=100000 step= 16B back_to_back pass1 207.6  pass2 207.6 cycles/load (median)
+stream N=100000 step=128B after_flush  pass1 856.0  pass2 363.8 cycles/load (median)
+stream N=100000 step=128B back_to_back pass1 363.8  pass2 363.7 cycles/load (median)
+== rep 2: control 19:59:50
+control done
+== rep 2: shared
+lds32_1thread_random                 median 28.00 cycles/load
+lds32_warp_broadcast_random          median 28.00 cycles/load
+lds32_warp_distinct_conflictfree     median 28.00 cycles/load
+lds128_warp_broadcast_seq_tile256    median 33.88 cycles/load
+lds128_1thread_seq_tile256           median 31.88 cycles/load
+== rep 2: random sweep, default + nc, 1 thread 19:59:51
+random   ws=      4096 nodes=       32  last-op median 38.0 cycles/load
+random   ws=      8192 nodes=       64  last-op median 38.0 cycles/load
+random   ws=     16384 nodes=      128  last-op median 38.0 cycles/load
+random   ws=     24576 nodes=      192  last-op median 38.0 cycles/load
+random   ws=     32768 nodes=      256  last-op median 38.0 cycles/load
+random   ws=     49152 nodes=      384  last-op median 38.0 cycles/load
+random   ws=     65536 nodes=      512  last-op median 38.0 cycles/load
+random   ws=     98304 nodes=      768  last-op median 142.2 cycles/load
+random   ws=    131072 nodes=     1024  last-op median 281.8 cycles/load
+random   ws=    196608 nodes=     1536  last-op median 349.7 cycles/load
+random   ws=    262144 nodes=     2048  last-op median 349.5 cycles/load
+random   ws=    393216 nodes=     3072  last-op median 349.6 cycles/load
+random   ws=    524288 nodes=     4096  last-op median 349.6 cycles/load
+random   ws=    786432 nodes=     6144  last-op median 349.6 cycles/load
+random   ws=   1048576 nodes=     8192  last-op median 349.5 cycles/load
+random   ws=   2097152 nodes=    16384  last-op median 349.4 cycles/load
+random   ws=   4194304 nodes=    32768  last-op median 349.5 cycles/load
+random   ws=   8388608 nodes=    65536  last-op median 349.5 cycles/load
+random   ws=  16777216 nodes=   131072  last-op median 349.6 cycles/load
+random   ws=  25165824 nodes=   196608  last-op median 349.5 cycles/load
+random   ws=  33554432 nodes=   262144  last-op median 349.5 cycles/load
+random   ws=  41943040 nodes=   327680  last-op median 349.6 cycles/load
+random   ws=  50331648 nodes=   393216  last-op median 349.4 cycles/load
+random   ws=  58720256 nodes=   458752  last-op median 349.9 cycles/load
+random   ws=  67108864 nodes=   524288  last-op median 417.1 cycles/load
+random   ws=  83886080 nodes=   655360  last-op median 839.8 cycles/load
+random   ws= 100663296 nodes=   786432  last-op median 840.0 cycles/load
+random   ws= 134217728 nodes=  1048576  last-op median 839.9 cycles/load
+random   ws= 268435456 nodes=  2097152  last-op median 840.3 cycles/load
+random   ws= 536870912 nodes=  4194304  last-op median 846.0 cycles/load
+== rep 2: random sweep, warp broadcast (32 lanes, same address)
+random   ws=     16384 nodes=      128  last-op median 40.0 cycles/load
+random   ws=    262144 nodes=     2048  last-op median 351.8 cycles/load
+random   ws=   4194304 nodes=    32768  last-op median 351.8 cycles/load
+random   ws=  33554432 nodes=   262144  last-op median 351.8 cycles/load
+random   ws= 268435456 nodes=  2097152  last-op median 842.4 cycles/load
+== rep 2: seq / page64k / page2m 20:00:04
+seq      ws=     16384 nodes=      128  last-op median 38.0 cycles/load
+seq      ws=    131072 nodes=     1024  last-op median 350.1 cycles/load
+seq      ws=   1048576 nodes=     8192  last-op median 349.8 cycles/load
+seq      ws=   8388608 nodes=    65536  last-op median 349.9 cycles/load
+seq      ws=  33554432 nodes=   262144  last-op median 349.8 cycles/load
+seq      ws= 134217728 nodes=  1048576  last-op median 840.5 cycles/load
+seq      ws= 536870912 nodes=  4194304  last-op median 840.8 cycles/load
+page64k  ws=   1048576 nodes=       16  last-op median 38.0 cycles/load
+page64k  ws=   4194304 nodes=       64  last-op median 38.0 cycles/load
+page64k  ws=  16777216 nodes=      256  last-op median 57.0 cycles/load
+page64k  ws=  67108864 nodes=     1024  last-op median 281.8 cycles/load
+page64k  ws= 134217728 nodes=     2048  last-op median 349.9 cycles/load
+page64k  ws= 268435456 nodes=     4096  last-op median 349.8 cycles/load
+page64k  ws= 536870912 nodes=     8192  last-op median 354.8 cycles/load
+page2m   ws=   4194304 nodes=        2  last-op median 38.0 cycles/load
+page2m   ws=  16777216 nodes=        8  last-op median 38.0 cycles/load
+page2m   ws=  67108864 nodes=       32  last-op median 38.0 cycles/load
+page2m   ws= 134217728 nodes=       64  last-op median 38.0 cycles/load
+page2m   ws= 268435456 nodes=      128  last-op median 38.0 cycles/load
+page2m   ws= 536870912 nodes=      256  last-op median 44.1 cycles/load
+== rep 2: cache operators 20:00:07
+random   ws=     16384 nodes=      128  last-op median 347.4 cycles/load
+random   ws=    262144 nodes=     2048  last-op median 347.5 cycles/load
+random   ws=   4194304 nodes=    32768  last-op median 347.5 cycles/load
+random   ws=  33554432 nodes=   262144  last-op median 347.5 cycles/load
+random   ws= 268435456 nodes=  2097152  last-op median 838.6 cycles/load
+== rep 2: ILP 20:00:10
+ilp global ws=16384 done
+ilp global ws=4194304 done
+ilp global ws=268435456 done
+ilp shared done
+== rep 2: TLP 20:00:11
+tlp global ws=16384 done
+tlp global ws=8388608 done
+tlp global ws=268435456 done
+tlp shared done
+== rep 2: N-body-like stream 20:00:12
+stream N=  1024 step= 16B after_flush  pass1 453.5  pass2 51.5 cycles/load (median)
+stream N=  1024 step= 16B back_to_back pass1 207.5  pass2 51.5 cycles/load (median)
+stream N=  1024 step=128B after_flush  pass1 852.4  pass2 51.6 cycles/load (median)
+stream N=  1024 step=128B back_to_back pass1 363.2  pass2 51.6 cycles/load (median)
+stream N=  8192 step= 16B after_flush  pass1 453.7  pass2 207.6 cycles/load (median)
+stream N=  8192 step= 16B back_to_back pass1 207.7  pass2 207.6 cycles/load (median)
+stream N=  8192 step=128B after_flush  pass1 854.8  pass2 363.7 cycles/load (median)
+stream N=  8192 step=128B back_to_back pass1 364.3  pass2 363.9 cycles/load (median)
+stream N= 16384 step= 16B after_flush  pass1 453.6  pass2 207.5 cycles/load (median)
+stream N= 16384 step= 16B back_to_back pass1 207.5  pass2 207.4 cycles/load (median)
+stream N= 16384 step=128B after_flush  pass1 854.0  pass2 363.4 cycles/load (median)
+stream N= 16384 step=128B back_to_back pass1 363.4  pass2 363.4 cycles/load (median)
+stream N=100000 step= 16B after_flush  pass1 453.8  pass2 207.4 cycles/load (median)
+stream N=100000 step= 16B back_to_back pass1 207.4  pass2 207.4 cycles/load (median)
+stream N=100000 step=128B after_flush  pass1 853.8  pass2 363.4 cycles/load (median)
+stream N=100000 step=128B back_to_back pass1 363.4  pass2 363.4 cycles/load (median)
+== rep 3: control 20:00:12
+control done
+== rep 3: shared
+lds32_1thread_random                 median 28.00 cycles/load
+lds32_warp_broadcast_random          median 28.00 cycles/load
+lds32_warp_distinct_conflictfree     median 28.00 cycles/load
+lds128_warp_broadcast_seq_tile256    median 33.88 cycles/load
+lds128_1thread_seq_tile256           median 31.88 cycles/load
+== rep 3: random sweep, default + nc, 1 thread 20:00:13
+random   ws=      4096 nodes=       32  last-op median 38.0 cycles/load
+random   ws=      8192 nodes=       64  last-op median 38.0 cycles/load
+random   ws=     16384 nodes=      128  last-op median 38.0 cycles/load
+random   ws=     24576 nodes=      192  last-op median 38.0 cycles/load
+random   ws=     32768 nodes=      256  last-op median 38.0 cycles/load
+random   ws=     49152 nodes=      384  last-op median 38.0 cycles/load
+random   ws=     65536 nodes=      512  last-op median 38.0 cycles/load
+random   ws=     98304 nodes=      768  last-op median 138.2 cycles/load
+random   ws=    131072 nodes=     1024  last-op median 278.0 cycles/load
+random   ws=    196608 nodes=     1536  last-op median 350.0 cycles/load
+random   ws=    262144 nodes=     2048  last-op median 349.8 cycles/load
+random   ws=    393216 nodes=     3072  last-op median 349.9 cycles/load
+random   ws=    524288 nodes=     4096  last-op median 349.9 cycles/load
+random   ws=    786432 nodes=     6144  last-op median 349.9 cycles/load
+random   ws=   1048576 nodes=     8192  last-op median 349.9 cycles/load
+random   ws=   2097152 nodes=    16384  last-op median 349.9 cycles/load
+random   ws=   4194304 nodes=    32768  last-op median 349.9 cycles/load
+random   ws=   8388608 nodes=    65536  last-op median 349.8 cycles/load
+random   ws=  16777216 nodes=   131072  last-op median 349.8 cycles/load
+random   ws=  25165824 nodes=   196608  last-op median 349.8 cycles/load
+random   ws=  33554432 nodes=   262144  last-op median 349.8 cycles/load
+random   ws=  41943040 nodes=   327680  last-op median 349.8 cycles/load
+random   ws=  50331648 nodes=   393216  last-op median 349.9 cycles/load
+random   ws=  58720256 nodes=   458752  last-op median 349.8 cycles/load
+random   ws=  67108864 nodes=   524288  last-op median 416.6 cycles/load
+random   ws=  83886080 nodes=   655360  last-op median 840.9 cycles/load
+random   ws= 100663296 nodes=   786432  last-op median 840.9 cycles/load
+random   ws= 134217728 nodes=  1048576  last-op median 840.7 cycles/load
+random   ws= 268435456 nodes=  2097152  last-op median 840.8 cycles/load
+random   ws= 536870912 nodes=  4194304  last-op median 846.6 cycles/load
+== rep 3: random sweep, warp broadcast (32 lanes, same address)
+random   ws=     16384 nodes=      128  last-op median 40.0 cycles/load
+random   ws=    262144 nodes=     2048  last-op median 351.9 cycles/load
+random   ws=   4194304 nodes=    32768  last-op median 351.9 cycles/load
+random   ws=  33554432 nodes=   262144  last-op median 351.9 cycles/load
+random   ws= 268435456 nodes=  2097152  last-op median 843.8 cycles/load
+== rep 3: seq / page64k / page2m 20:00:26
+seq      ws=     16384 nodes=      128  last-op median 38.0 cycles/load
+seq      ws=    131072 nodes=     1024  last-op median 350.1 cycles/load
+seq      ws=   1048576 nodes=     8192  last-op median 349.8 cycles/load
+seq      ws=   8388608 nodes=    65536  last-op median 349.8 cycles/load
+seq      ws=  33554432 nodes=   262144  last-op median 349.9 cycles/load
+seq      ws= 134217728 nodes=  1048576  last-op median 840.9 cycles/load
+seq      ws= 536870912 nodes=  4194304  last-op median 840.5 cycles/load
+page64k  ws=   1048576 nodes=       16  last-op median 38.0 cycles/load
+page64k  ws=   4194304 nodes=       64  last-op median 38.0 cycles/load
+page64k  ws=  16777216 nodes=      256  last-op median 57.0 cycles/load
+page64k  ws=  67108864 nodes=     1024  last-op median 282.0 cycles/load
+page64k  ws= 134217728 nodes=     2048  last-op median 350.0 cycles/load
+page64k  ws= 268435456 nodes=     4096  last-op median 349.8 cycles/load
+page64k  ws= 536870912 nodes=     8192  last-op median 355.0 cycles/load
+page2m   ws=   4194304 nodes=        2  last-op median 38.0 cycles/load
+page2m   ws=  16777216 nodes=        8  last-op median 38.0 cycles/load
+page2m   ws=  67108864 nodes=       32  last-op median 38.0 cycles/load
+page2m   ws= 134217728 nodes=       64  last-op median 38.0 cycles/load
+page2m   ws= 268435456 nodes=      128  last-op median 38.0 cycles/load
+page2m   ws= 536870912 nodes=      256  last-op median 38.0 cycles/load
+== rep 3: cache operators 20:00:29
+random   ws=     16384 nodes=      128  last-op median 347.4 cycles/load
+random   ws=    262144 nodes=     2048  last-op median 347.5 cycles/load
+random   ws=   4194304 nodes=    32768  last-op median 347.5 cycles/load
+random   ws=  33554432 nodes=   262144  last-op median 347.5 cycles/load
+random   ws= 268435456 nodes=  2097152  last-op median 839.0 cycles/load
+== rep 3: ILP 20:00:32
+ilp global ws=16384 done
+ilp global ws=4194304 done
+ilp global ws=268435456 done
+ilp shared done
+== rep 3: TLP 20:00:33
+tlp global ws=16384 done
+tlp global ws=8388608 done
+tlp global ws=268435456 done
+tlp shared done
+== rep 3: N-body-like stream 20:00:33
+stream N=  1024 step= 16B after_flush  pass1 451.5  pass2 51.5 cycles/load (median)
+stream N=  1024 step= 16B back_to_back pass1 207.5  pass2 51.5 cycles/load (median)
+stream N=  1024 step=128B after_flush  pass1 851.1  pass2 51.6 cycles/load (median)
+stream N=  1024 step=128B back_to_back pass1 363.4  pass2 51.6 cycles/load (median)
+stream N=  8192 step= 16B after_flush  pass1 453.5  pass2 207.6 cycles/load (median)
+stream N=  8192 step= 16B back_to_back pass1 207.7  pass2 207.6 cycles/load (median)
+stream N=  8192 step=128B after_flush  pass1 853.4  pass2 363.8 cycles/load (median)
+stream N=  8192 step=128B back_to_back pass1 364.3  pass2 363.9 cycles/load (median)
+stream N= 16384 step= 16B after_flush  pass1 453.5  pass2 207.4 cycles/load (median)
+stream N= 16384 step= 16B back_to_back pass1 207.5  pass2 207.4 cycles/load (median)
+stream N= 16384 step=128B after_flush  pass1 854.0  pass2 363.2 cycles/load (median)
+stream N= 16384 step=128B back_to_back pass1 363.4  pass2 363.4 cycles/load (median)
+stream N=100000 step= 16B after_flush  pass1 453.8  pass2 207.4 cycles/load (median)
+stream N=100000 step= 16B back_to_back pass1 207.4  pass2 207.4 cycles/load (median)
+stream N=100000 step=128B after_flush  pass1 853.7  pass2 363.3 cycles/load (median)
+stream N=100000 step=128B back_to_back pass1 363.4  pass2 363.4 cycles/load (median)

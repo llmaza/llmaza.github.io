@@ -1,0 +1,5 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+32.4,3832635,69,55545.4,55681.0,54560,56385,685.6,"<unnamed>::gravity_tiled(const float4 *, float4 *, int, float)"
+28.6,3388183,69,49104.1,49249.0,47425,50049,817.9,"<unnamed>::gravity_naive(const float4 *, float4 *, int, float)"
+28.2,3335415,69,48339.3,48800.0,46656,49216,884.0,"<unnamed>::gravity_naive_nocheck(const float4 *, float4 *, int, float)"
+10.8,1282411,69,18585.7,18145.0,16736,20864,1692.4,"<unnamed>::gravity_tiled_nocheck(const float4 *, float4 *, int, float)"

@@ -1,0 +1,61 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi32EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi32EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 14.067 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 9.638 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi8EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi8EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 8.753 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi4EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi4EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 9.391 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi2EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi2EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 8.389 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_tiledILi1EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_tiledILi1EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers
+ptxas info    : Compile time = 9.485 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi32EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi32EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 9.110 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi16EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi16EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 6.009 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi8EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi8EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 5.950 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi4EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi4EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 6.534 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi2EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi2EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers
+ptxas info    : Compile time = 8.071 ms
+ptxas info    : Compiling entry function '_ZN3e0610coop_naiveILi1EEEvPK6float4PS1_if' for 'sm_120'
+ptxas info    : Function properties for _ZN3e0610coop_naiveILi1EEEvPK6float4PS1_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 7.523 ms

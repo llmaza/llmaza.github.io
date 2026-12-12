@@ -1,0 +1,5 @@
+racecheck: exit 0
+synccheck: exit 0
+memcheck: exit 0
+initcheck: exit 0
+memcheck challenge: exit 0

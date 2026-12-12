@@ -1,0 +1,11 @@
+naive64   N= 16384 kernel median 0.8522 ms p05 0.8505 p95 0.8591  e2e 0.8794 ms  314.96 Ginter/s  regs=40 smem=0 occ=1.00
+naive128  N= 16384 kernel median 0.8656 ms p05 0.8624 p95 0.8673  e2e 0.8940 ms  310.08 Ginter/s  regs=40 smem=0 occ=1.00
+naive256  N= 16384 kernel median 0.8675 ms p05 0.8627 p95 0.8707  e2e 0.8990 ms  309.43 Ginter/s  regs=40 smem=0 occ=1.00
+tiled64   N= 16384 kernel median 0.9165 ms p05 0.9153 p95 0.9171  e2e 0.9490 ms  292.87 Ginter/s  regs=25 smem=1024 occ=1.00
+tiled128  N= 16384 kernel median 0.9106 ms p05 0.9097 p95 0.9114  e2e 0.9395 ms  294.77 Ginter/s  regs=25 smem=2048 occ=1.00
+tiled256  N= 16384 kernel median 0.8793 ms p05 0.8785 p95 0.8807  e2e 0.9114 ms  305.27 Ginter/s  regs=25 smem=4096 occ=1.00
+Collecting data...
+Generating '/tmp/nsys-report-abd2.qdstrm'
+[1/1] [0%                          ] e01_n16384.nsys-rep[1/1] [0%                          ] e01_n16384.nsys-rep[1/1] [===========51%              ] e01_n16384.nsys-rep[1/1] [========================100%] e01_n16384.nsys-rep[1/1] [========================100%] e01_n16384.nsys-rep
+Generated:
+	/workspace/cosmos-exp03/results/e01/nsys/e01_n16384.nsys-rep

@@ -1,0 +1,11 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN9k_default21gravity_tiled_nocheckEPK6float4PS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN9k_default21gravity_tiled_nocheckEPK6float4PS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers
+ptxas info    : Compile time = 10.003 ms
+ptxas info    : Compiling entry function '_ZN9k_default21gravity_naive_nocheckEPK6float4PS0_if' for 'sm_120'
+ptxas info    : Function properties for _ZN9k_default21gravity_naive_nocheckEPK6float4PS0_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 6.165 ms

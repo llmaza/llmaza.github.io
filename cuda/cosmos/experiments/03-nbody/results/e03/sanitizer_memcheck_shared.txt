@@ -1,0 +1,7 @@
+========= COMPUTE-SANITIZER
+lds32_1thread_random                 median 1139.37 cycles/load
+lds32_warp_broadcast_random          median 1139.38 cycles/load
+lds32_warp_distinct_conflictfree     median 1139.38 cycles/load
+lds128_warp_broadcast_seq_tile256    median 1141.62 cycles/load
+lds128_1thread_seq_tile256           median 1142.50 cycles/load
+========= ERROR SUMMARY: 0 errors

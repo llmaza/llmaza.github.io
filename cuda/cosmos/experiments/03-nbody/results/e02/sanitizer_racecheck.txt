@@ -1,0 +1,20 @@
+========= COMPUTE-SANITIZER
+naive64/two_body/gpu_vs_exact                                     2.216e-07  tol  4.0e-06  PASS
+naive128/two_body/gpu_vs_exact                                    2.216e-07  tol  4.0e-06  PASS
+naive256/two_body/gpu_vs_exact                                    2.216e-07  tol  4.0e-06  PASS
+naive_nc64/two_body/gpu_vs_exact                                  2.216e-07  tol  4.0e-06  PASS
+naive_nc128/two_body/gpu_vs_exact                                 2.216e-07  tol  4.0e-06  PASS
+naive_nc256/two_body/gpu_vs_exact                                 2.216e-07  tol  4.0e-06  PASS
+tiled64/two_body/gpu_vs_exact                                     2.216e-07  tol  4.0e-06  PASS
+tiled128/two_body/gpu_vs_exact                                    2.216e-07  tol  4.0e-06  PASS
+tiled256/two_body/gpu_vs_exact                                    2.216e-07  tol  4.0e-06  PASS
+tiled_nc64/two_body/gpu_vs_exact                                  2.216e-07  tol  4.0e-06  PASS
+tiled_nc128/two_body/gpu_vs_exact                                 2.216e-07  tol  4.0e-06  PASS
+tiled_nc256/two_body/gpu_vs_exact                                 2.216e-07  tol  4.0e-06  PASS
+analytic + partial-tile checks: 528, all pass: yes
+N=   257  substantive bitwise differences across the 2x2 pairs: 0
+N=   257  tiled_nc256 vs fp64: rel_l2=2.399e-07 max_abs=4.487e-07  (0.3s)
+N=  1000  substantive bitwise differences across the 2x2 pairs: 0
+N=  1000  tiled_nc256 vs fp64: rel_l2=4.802e-07 max_abs=8.761e-07  (2.2s)
+substantive bitwise differences (all pairs, all inputs): 0
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

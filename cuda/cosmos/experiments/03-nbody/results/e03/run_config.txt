@@ -1,0 +1,4 @@
+repeats=3 (whole suite, in order: control, shared, sweeps, cache ops, ilp, tlp, stream)
+sizes(random, default+nc)=4K,8K,16K,24K,32K,48K,64K,96K,128K,192K,256K,384K,512K,768K,1M,2M,4M,8M,16M,24M,32M,40M,48M,56M,64M,80M,96M,128M,256M,512M
+seq=16K,128K,1M,8M,32M,128M,512M page64k=1M,4M,16M,64M,128M,256M,512M page2m=4M,16M,64M,128M,256M,512M ops=16K,256K,4M,32M,256M
+clock locking: not attempted (no nvidia-smi -lgc on a shared pod); SM MHz derived per sample from clock64/globaltimer and telemetry

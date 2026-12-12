@@ -1,0 +1,1 @@
+Nsight Compute: unavailable (ERR_NVGPUCTRPERM on this pod; not bypassed). No cache hit-rate counters exist for E03.

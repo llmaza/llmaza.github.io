@@ -1,0 +1,11 @@
+freeglut3-dev_3.4.0-1build1_amd64.deb
+libgl-dev_1.7.0-1build1_amd64.deb
+libglew-dev_2.2.0-4build1_amd64.deb
+libglew2.2_2.2.0-4build1_amd64.deb
+libglu1-mesa-dev_9.0.2-1.1build1_amd64.deb
+libglu1-mesa_9.0.2-1.1build1_amd64.deb
+libglut-dev_3.4.0-1build1_amd64.deb
+libglut3.12_3.4.0-1build1_amd64.deb
+libglx-dev_1.7.0-1build1_amd64.deb
+libopengl-dev_1.7.0-1build1_amd64.deb
+libopengl0_1.7.0-1build1_amd64.deb

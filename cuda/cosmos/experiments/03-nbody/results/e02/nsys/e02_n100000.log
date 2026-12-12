@@ -1,0 +1,17 @@
+naive64     N=100000 kernel median 12.2785 ms p05 12.2476 p95 12.2884  e2e 12.4213 ms  814.42 Ginter/s  regs=40 smem=0 occ=1.00
+naive128    N=100000 kernel median 12.3011 ms p05 12.2589 p95 12.3292  e2e 12.4297 ms  812.93 Ginter/s  regs=40 smem=0 occ=1.00
+naive256    N=100000 kernel median 12.3703 ms p05 12.3441 p95 12.4089  e2e 12.5171 ms  808.38 Ginter/s  regs=40 smem=0 occ=1.00
+naive_nc64  N=100000 kernel median 12.0619 ms p05 12.0436 p95 12.0861  e2e 12.1875 ms  829.05 Ginter/s  regs=40 smem=0 occ=1.00
+naive_nc128 N=100000 kernel median 12.0284 ms p05 12.0035 p95 12.0523  e2e 12.1580 ms  831.36 Ginter/s  regs=40 smem=0 occ=1.00
+naive_nc256 N=100000 kernel median 12.1019 ms p05 12.0876 p95 12.1307  e2e 12.2382 ms  826.31 Ginter/s  regs=40 smem=0 occ=1.00
+tiled64     N=100000 kernel median 13.5070 ms p05 13.4866 p95 13.5230  e2e 13.6305 ms  740.35 Ginter/s  regs=25 smem=1024 occ=1.00
+tiled128    N=100000 kernel median 13.2974 ms p05 13.2621 p95 13.3120  e2e 13.4242 ms  752.02 Ginter/s  regs=25 smem=2048 occ=1.00
+tiled256    N=100000 kernel median 12.6980 ms p05 12.6497 p95 12.7161  e2e 12.8244 ms  787.52 Ginter/s  regs=25 smem=4096 occ=1.00
+tiled_nc64  N=100000 kernel median 9.8110 ms p05 9.7674 p95 9.8310  e2e 9.9392 ms  1019.25 Ginter/s  regs=40 smem=1024 occ=1.00
+tiled_nc128 N=100000 kernel median 9.6089 ms p05 9.5780 p95 9.6433  e2e 9.7352 ms  1040.70 Ginter/s  regs=40 smem=2048 occ=1.00
+tiled_nc256 N=100000 kernel median 9.2978 ms p05 9.2619 p95 9.3121  e2e 9.4224 ms  1075.52 Ginter/s  regs=40 smem=4096 occ=1.00
+Collecting data...
+Generating '/tmp/nsys-report-cc3a.qdstrm'
+[1/1] [0%                          ] e02_n100000.nsys-rep[1/1] [0%                          ] e02_n100000.nsys-rep[1/1] [===========50%              ] e02_n100000.nsys-rep[1/1] [===========51%              ] e02_n100000.nsys-rep[1/1] [========================100%] e02_n100000.nsys-rep[1/1] [========================100%] e02_n100000.nsys-rep
+Generated:
+	/workspace/cosmos-exp03/results/e02/nsys/e02_n100000.nsys-rep

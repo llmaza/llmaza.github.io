@@ -1,0 +1,5 @@
+external/nvidia_cuda_samples_nbody/bodysystemcuda.cu: OK
+external/nvidia_cuda_samples_nbody/bodysystem.h: OK
+types:  26 lines, sha256 90d763b897e9e3832d0ac62e8d995e701b7c5bfccd2ba3e40fb792b2369e5399
+kernel: 156 lines, sha256 e9705d4cb763126268c354ffd05d6285dd8217e79de414277682599b9983d96a, last line: '}'
+kernel extract is a contiguous verbatim substring of bodysystemcuda.cu: yes

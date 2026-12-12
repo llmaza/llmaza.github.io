@@ -1,0 +1,23 @@
+/usr/bin/cmake -S/root/e08ext/cuda-samples/cpp/5_Domain_Specific/nbody -B/root/e08ext/build_orig --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /root/e08ext/build_orig/CMakeFiles /root/e08ext/build_orig//CMakeFiles/progress.marks
+make  -f CMakeFiles/Makefile2 all
+make[1]: Entering directory '/root/e08ext/build_orig'
+make  -f CMakeFiles/nbody.dir/build.make CMakeFiles/nbody.dir/depend
+make[2]: Entering directory '/root/e08ext/build_orig'
+cd /root/e08ext/build_orig && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /root/e08ext/cuda-samples/cpp/5_Domain_Specific/nbody /root/e08ext/cuda-samples/cpp/5_Domain_Specific/nbody /root/e08ext/build_orig /root/e08ext/build_orig /root/e08ext/build_orig/CMakeFiles/nbody.dir/DependInfo.cmake "--color="
+make[2]: Leaving directory '/root/e08ext/build_orig'
+make  -f CMakeFiles/nbody.dir/build.make CMakeFiles/nbody.dir/build
+make[2]: Entering directory '/root/e08ext/build_orig'
+[ 25%] Building CUDA object CMakeFiles/nbody.dir/bodysystemcuda.cu.o
+/usr/local/cuda/bin/nvcc -forward-unknown-to-host-compiler  --options-file CMakeFiles/nbody.dir/includes_CUDA.rsp -Wno-deprecated-gpu-targets -lineinfo -O3 -DNDEBUG -std=c++17 "--generate-code=arch=compute_120,code=[compute_120,sm_120]" --extended-lambda -MD -MT CMakeFiles/nbody.dir/bodysystemcuda.cu.o -MF CMakeFiles/nbody.dir/bodysystemcuda.cu.o.d -x cu -c /root/e08ext/cuda-samples/cpp/5_Domain_Specific/nbody/bodysystemcuda.cu -o CMakeFiles/nbody.dir/bodysystemcuda.cu.o
+[ 50%] Building CXX object CMakeFiles/nbody.dir/render_particles.cpp.o
+/usr/bin/c++  -I/root/e08ext/cuda-samples/cpp/5_Domain_Specific/nbody/../../../Common -I/root/e08ext/sysroot/usr/include -I/usr/local/cuda/targets/x86_64-linux/include -O3 -DNDEBUG -MD -MT CMakeFiles/nbody.dir/render_particles.cpp.o -MF CMakeFiles/nbody.dir/render_particles.cpp.o.d -o CMakeFiles/nbody.dir/render_particles.cpp.o -c /root/e08ext/cuda-samples/cpp/5_Domain_Specific/nbody/render_particles.cpp
+[ 75%] Building CXX object CMakeFiles/nbody.dir/nbody.cpp.o
+/usr/bin/c++  -I/root/e08ext/cuda-samples/cpp/5_Domain_Specific/nbody/../../../Common -I/root/e08ext/sysroot/usr/include -I/usr/local/cuda/targets/x86_64-linux/include -O3 -DNDEBUG -MD -MT CMakeFiles/nbody.dir/nbody.cpp.o -MF CMakeFiles/nbody.dir/nbody.cpp.o.d -o CMakeFiles/nbody.dir/nbody.cpp.o -c /root/e08ext/cuda-samples/cpp/5_Domain_Specific/nbody/nbody.cpp
+[100%] Linking CXX executable nbody
+/usr/bin/cmake -E cmake_link_script CMakeFiles/nbody.dir/link.txt --verbose=1
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/nbody.dir/bodysystemcuda.cu.o CMakeFiles/nbody.dir/render_particles.cpp.o CMakeFiles/nbody.dir/nbody.cpp.o -o nbody   -L/usr/local/cuda/targets/x86_64-linux/lib/stubs  -L/usr/local/cuda/targets/x86_64-linux/lib  -Wl,-rpath,/root/e08ext/linklib:/root/e08ext/sysroot/usr/lib/x86_64-linux-gnu /root/e08ext/linklib/libGL.so /root/e08ext/sysroot/usr/lib/x86_64-linux-gnu/libGLU.so.1 /root/e08ext/linklib/libglut.so -lcudadevrt -lcudart_static -lrt -lpthread -ldl 
+make[2]: Leaving directory '/root/e08ext/build_orig'
+[100%] Built target nbody
+make[1]: Leaving directory '/root/e08ext/build_orig'
+/usr/bin/cmake -E cmake_progress_start /root/e08ext/build_orig/CMakeFiles 0

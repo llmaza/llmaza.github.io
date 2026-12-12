@@ -1,0 +1,11 @@
+gpu  N=   256 kernel median 0.0108 ms p95 0.0118  e2e median 0.0215 ms  6.03 Ginter/s  regs=40 occ=1.00
+gpu  N=   512 kernel median 0.0231 ms p95 0.0250  e2e median 0.0337 ms  11.32 Ginter/s  regs=40 occ=1.00
+gpu  N=  1024 kernel median 0.0497 ms p95 0.0517  e2e median 0.0588 ms  21.07 Ginter/s  regs=40 occ=1.00
+gpu  N=  2048 kernel median 0.1029 ms p95 0.1039  e2e median 0.1100 ms  40.73 Ginter/s  regs=40 occ=1.00
+gpu  N=  4096 kernel median 0.2115 ms p95 0.2128  e2e median 0.2220 ms  79.30 Ginter/s  regs=40 occ=1.00
+gpu  N=  8192 kernel median 0.4305 ms p95 0.4320  e2e median 0.4449 ms  155.87 Ginter/s  regs=40 occ=1.00
+gpu  N= 16384 kernel median 0.8627 ms p95 0.8665  e2e median 0.8929 ms  311.13 Ginter/s  regs=40 occ=1.00
+gpu  N= 32768 kernel median 1.7801 ms p95 1.7854  e2e median 1.8348 ms  603.18 Ginter/s  regs=40 occ=1.00
+gpu  N= 65536 kernel median 5.0467 ms p95 5.1459  e2e median 5.2384 ms  851.04 Ginter/s  regs=40 occ=1.00
+gpu  N=100000 kernel median 11.8730 ms p95 11.9299  e2e median 12.0569 ms  842.24 Ginter/s  regs=40 occ=1.00
+gpu  N=100000 kernel median 11.9954 ms p95 12.0309  e2e median 12.1355 ms  833.65 Ginter/s  regs=40 occ=1.00

@@ -1,0 +1,5 @@
+lattice16              N= 4096 within-K substantive 0  P1 1.15e-06 P2 6.35e-07 P4 4.20e-07 P8 2.95e-07 P16 1.40e-07 P32 7.84e-08  (0.5s)
+shell4096_interior64   N= 4160 within-K substantive 0  P1 1.31e-06 P2 5.86e-07 P4 3.23e-07 P8 2.12e-07 P16 1.50e-07 P32 1.15e-07  (0.3s)
+plummer16384           N=16384 within-K substantive 0  P1 1.87e-06 P2 9.28e-07 P4 4.67e-07 P8 2.38e-07 P16 1.23e-07 P32 7.13e-08  (2.1s)
+two_clusters16384      N=16384 within-K substantive 0  P1 6.86e-05 P2 3.65e-05 P4 4.15e-06 P8 1.57e-06 P16 1.30e-06 P32 9.75e-07  (2.3s)
+inversion16384         N=16384 within-K substantive 0  P1 1.86e-06 P2 9.42e-07 P4 4.81e-07 P8 2.50e-07 P16 1.39e-07 P32 8.57e-08  (2.4s)
