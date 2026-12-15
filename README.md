@@ -5,7 +5,7 @@ Personal research portfolio of Azamat Ryskulbekov, served by GitHub Pages from `
 | file | purpose |
 |---|---|
 | `index.html` | homepage |
-| `research/<slug>/index.html` | case studies: `reposhield`, `pii-masking`, `smart-turn` (standalone pages that share the header, CSS and script) |
+| `research/<slug>/index.html` | case studies: `reposhield` (standalone pages that share the header, CSS and script) |
 | `site.js` | dark-theme switch; reveals the CV links once `cv.pdf` exists |
 | `style.css` | typography, layout, chart bars |
 | `favicon.svg` | site icon |
